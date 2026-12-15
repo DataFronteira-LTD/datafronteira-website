@@ -42,10 +42,12 @@ SITE=$(env_get PUBLIC_ORIGIN || true)
 SITE=${SITE:-https://datafronteira.com}
 SECRET=$(env_get CRON_SECRET || true)
 if [ -n "$SECRET" ]; then
-  curl -s -m 60 -X POST -H "Authorization: Bearer $SECRET" "$SITE/api/cron/offsite" > /dev/null || true
+  START=$(curl -s -m 60 -X POST -H "Authorization: Bearer $SECRET" "$SITE/api/cron/offsite" || true)
+  case "$START" in *'"running":true'*) ;; *) exit 0 ;; esac
   for _ in $(seq 1 360); do   # up to 2 hours
     sleep 20
     STATUS=$(curl -s -m 60 -H "Authorization: Bearer $SECRET" "$SITE/api/cron/offsite" || true)
-    case "$STATUS" in *'"running":false'*) break ;; esac
+    # Stop as soon as the site no longer reports a running copy (finished, failed, or no answer).
+    case "$STATUS" in *'"running":true'*) ;; *) break ;; esac
   done
 fi
