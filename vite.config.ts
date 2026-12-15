@@ -1,21 +1,13 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+// @lovable.dev/vite-tanstack-config already includes tanstackStart, viteReact, tailwindcss,
+// tsConfigPaths, VITE_* env injection, the @ path alias and React/TanStack dedupe.
+// Do NOT add those plugins manually.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
-    },
+// Self-hosted build: Nitro "node-server" preset produces .output/server/index.mjs,
+// which runs as a cPanel "Setup Node.js App" (Phusion Passenger) application.
+export default defineConfig({
+  tanstackStart: {
+    server: { entry: "server" },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-}));
+  nitro: { preset: "node-server" },
+});

@@ -1,0 +1,301 @@
+-- DataFronteira CMS — MySQL / MariaDB schema.
+-- Safe to re-run: every statement is CREATE ... IF NOT EXISTS.
+-- Apply with: bun scripts/migrate.ts
+
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS users (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  email VARCHAR(320) NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
+  display_name VARCHAR(200) NULL,
+  role ENUM('admin','editor','author') NOT NULL DEFAULT 'author',
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  last_login_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY users_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Session tokens are stored hashed (sha256); the raw token only lives in the user's cookie.
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) NOT NULL PRIMARY KEY,
+  user_id CHAR(36) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  ip VARCHAR(64) NULL,
+  user_agent VARCHAR(400) NULL,
+  KEY sessions_user (user_id),
+  CONSTRAINT sessions_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash CHAR(64) NOT NULL PRIMARY KEY,
+  user_id CHAR(36) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT password_resets_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Brute-force protection for the login form.
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  k VARCHAR(400) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY login_attempts_k (k, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  k VARCHAR(100) NOT NULL PRIMARY KEY,
+  v LONGTEXT NOT NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Block-based pages. `blocks` is a JSON array of { id, type, hidden, props }.
+CREATE TABLE IF NOT EXISTS pages (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  slug VARCHAR(200) NOT NULL,
+  title VARCHAR(300) NOT NULL,
+  meta_description TEXT NULL,
+  og_image VARCHAR(1000) NULL,
+  blocks LONGTEXT NOT NULL,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by CHAR(36) NULL,
+  UNIQUE KEY pages_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Snapshot history so editors can undo a bad save.
+CREATE TABLE IF NOT EXISTS revisions (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  entity VARCHAR(50) NOT NULL,
+  entity_id CHAR(36) NOT NULL,
+  data LONGTEXT NOT NULL,
+  user_id CHAR(36) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY revisions_entity (entity, entity_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS blog_posts (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  slug VARCHAR(250) NOT NULL,
+  title VARCHAR(400) NOT NULL,
+  excerpt TEXT NULL,
+  content LONGTEXT NOT NULL,
+  cover_image VARCHAR(1000) NULL,
+  author_id CHAR(36) NULL,
+  author_name VARCHAR(200) NULL,
+  tags TEXT NULL,
+  published TINYINT(1) NOT NULL DEFAULT 0,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY blog_posts_slug (slug),
+  KEY blog_posts_pub (published, published_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS documents (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  description TEXT NULL,
+  category VARCHAR(200) NULL,
+  file_url VARCHAR(1000) NOT NULL,
+  file_size BIGINT NULL,
+  mime_type VARCHAR(200) NULL,
+  year INT NULL,
+  tags TEXT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY documents_cat (category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS publications (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  authors VARCHAR(500) NULL,
+  abstract TEXT NULL,
+  year INT NULL,
+  category VARCHAR(200) NULL,
+  cover_image VARCHAR(1000) NULL,
+  file_url VARCHAR(1000) NULL,
+  external_url VARCHAR(1000) NULL,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS events (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  slug VARCHAR(250) NOT NULL,
+  description TEXT NULL,
+  cover_image VARCHAR(1000) NULL,
+  location VARCHAR(300) NULL,
+  starts_at DATETIME NOT NULL,
+  ends_at DATETIME NULL,
+  registration_url VARCHAR(1000) NULL,
+  recording_url VARCHAR(1000) NULL,
+  slides_url VARCHAR(1000) NULL,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY events_slug (slug),
+  KEY events_starts (starts_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  role VARCHAR(200) NULL,
+  bio TEXT NULL,
+  photo VARCHAR(1000) NULL,
+  linkedin VARCHAR(1000) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS partners (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  logo VARCHAR(1000) NULL,
+  url VARCHAR(1000) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS media (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  file_path VARCHAR(600) NOT NULL,
+  file_url VARCHAR(1000) NOT NULL,
+  original_name VARCHAR(400) NULL,
+  alt VARCHAR(500) NULL,
+  mime_type VARCHAR(200) NULL,
+  file_size BIGINT NULL,
+  uploaded_by CHAR(36) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY media_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  subject VARCHAR(300) NULL,
+  message TEXT NOT NULL,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS members (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  phone VARCHAR(40) NULL,
+  organization VARCHAR(200) NULL,
+  role VARCHAR(200) NULL,
+  state VARCHAR(100) NULL,
+  motivation TEXT NULL,
+  approved TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  email VARCHAR(320) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY newsletter_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------- v2 additions (safe to re-run)
+
+-- Trash: deleted items keep a timestamp and are purged automatically after 30 days.
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+ALTER TABLE partners ADD COLUMN IF NOT EXISTS deleted_at DATETIME NULL;
+
+-- Two-step login (TOTP authenticator apps).
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(64) NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_enabled TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_last_step BIGINT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_codes TEXT NULL;
+
+-- Newsletter unsubscribe support.
+ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS unsub_token CHAR(32) NULL;
+ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS unsubscribed_at DATETIME NULL;
+
+-- Old web addresses that should forward somewhere else (checked only when a page isn't found).
+CREATE TABLE IF NOT EXISTS redirects (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  from_path VARCHAR(500) NOT NULL,
+  to_url VARCHAR(1000) NOT NULL,
+  code SMALLINT NOT NULL DEFAULT 301,
+  hits INT NOT NULL DEFAULT 0,
+  last_hit_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY redirects_from (from_path)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Who changed what, and when.
+CREATE TABLE IF NOT EXISTS activity_log (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id CHAR(36) NULL,
+  user_label VARCHAR(320) NULL,
+  action VARCHAR(40) NOT NULL,
+  entity VARCHAR(50) NULL,
+  entity_id VARCHAR(64) NULL,
+  label VARCHAR(400) NULL,
+  ip VARCHAR(64) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY activity_created (created_at),
+  KEY activity_user (user_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS newsletter_campaigns (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  subject VARCHAR(300) NOT NULL,
+  html LONGTEXT NOT NULL,
+  status ENUM('draft','sending','sent','cancelled') NOT NULL DEFAULT 'draft',
+  total INT NOT NULL DEFAULT 0,
+  sent INT NOT NULL DEFAULT 0,
+  failed INT NOT NULL DEFAULT 0,
+  created_by CHAR(36) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  started_at DATETIME NULL,
+  finished_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS newsletter_queue (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  campaign_id CHAR(36) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  token CHAR(32) NOT NULL,
+  status ENUM('pending','sent','failed') NOT NULL DEFAULT 'pending',
+  error VARCHAR(300) NULL,
+  sent_at DATETIME NULL,
+  KEY queue_campaign (campaign_id, status),
+  KEY queue_sent (status, sent_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------- v3 security (safe to re-run)
+-- Newsletter double opt-in: new sign-ups get a confirm link by email and only receive
+-- newsletters once they click it. Rows that existed before this (no confirm_token) count as confirmed.
+ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirmed_at DATETIME NULL;
+ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_token CHAR(32) NULL;
+ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_sent_at DATETIME NULL;
+UPDATE newsletter_subscribers SET confirmed_at = created_at WHERE confirmed_at IS NULL AND confirm_token IS NULL;
+-- 2-step secrets are stored encrypted now, which needs more room.
+ALTER TABLE users MODIFY COLUMN totp_secret VARCHAR(255) NULL;
+
+-- ---------------------------------------------------------------- DataFronteira
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS category VARCHAR(100) NULL;

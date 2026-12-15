@@ -1,0 +1,224 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DataFronteira — colours from the logo: crimson red #D22027, gold #C9A94E, navy #2B3C72.
+ * Roles: "primary" = navy (admin, dark bands), "accent" = red (buttons, highlights), "gold" = third colour.
+ * Light and dark mode for the public site.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-soft: var(--brand-navy-soft);
+  --color-brand-red: var(--brand-red);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-deep: var(--brand-deep);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --brand-navy: hsl(224 44% 31%);
+  --brand-navy-soft: hsl(224 44% 40%);
+  --brand-red: hsl(358 75% 48%);
+  --brand-cream: hsl(220 14% 96%);
+  --brand-deep: hsl(224 44% 21%);
+  --gold: hsl(43 52% 55%);
+  --gold-foreground: hsl(224 40% 15%);
+
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(224 40% 25%);
+  --card: hsl(0 0% 98%);
+  --card-foreground: hsl(224 40% 25%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(224 40% 25%);
+  --primary: var(--brand-navy);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220 14% 96%);
+  --secondary-foreground: var(--brand-navy);
+  --muted: hsl(220 14% 96%);
+  --muted-foreground: hsl(220 9% 46%);
+  --accent: var(--brand-red);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 91%);
+  --ring: var(--brand-red);
+
+  --gradient-accent: linear-gradient(135deg, var(--brand-red) 0%, hsl(358 75% 38%) 100%);
+  --gradient-gold: linear-gradient(135deg, hsl(43 52% 55%) 0%, hsl(43 52% 45%) 100%);
+  --gradient-mesh: radial-gradient(at 40% 20%, hsl(358 75% 48% / 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsl(224 44% 31% / 0.06) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsl(43 52% 55% / 0.05) 0px, transparent 50%);
+  --shadow-glow: 0 0 40px -10px hsl(358 75% 48% / 0.3);
+  --shadow-card: 0 10px 40px -10px hsl(224 44% 31% / 0.1);
+  --glass-bg: hsl(0 0% 100% / 0.85);
+  --glass-border: hsl(220 13% 91% / 0.5);
+
+  --sidebar: var(--brand-navy);
+  --sidebar-foreground: hsl(220 30% 97%);
+  --sidebar-primary: var(--brand-red);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(224 44% 26%);
+  --sidebar-accent-foreground: hsl(220 30% 97%);
+  --sidebar-border: hsl(224 44% 24%);
+  --sidebar-ring: var(--brand-red);
+}
+
+/* Dark mode (public site only — the admin always stays light). */
+.dark {
+  --background: hsl(224 47% 8%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(224 47% 11%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(224 47% 13%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(224 44% 40%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(224 30% 15%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(224 30% 15%);
+  --muted-foreground: hsl(215 20% 65%);
+  --accent: hsl(358 75% 55%);
+  --accent-foreground: hsl(0 0% 100%);
+  --border: hsl(224 30% 20%);
+  --input: hsl(224 30% 18%);
+  --ring: hsl(358 75% 55%);
+  --brand-deep: hsl(224 47% 5%);
+  --gradient-accent: linear-gradient(135deg, hsl(358 75% 58%) 0%, hsl(358 75% 46%) 100%);
+  --gradient-mesh: radial-gradient(at 40% 20%, hsl(358 75% 55% / 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsl(224 44% 40% / 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsl(43 52% 55% / 0.08) 0px, transparent 50%);
+  --shadow-glow: 0 0 60px -15px hsl(358 75% 55% / 0.4);
+  --shadow-card: 0 25px 50px -12px hsl(224 47% 3% / 0.8);
+  --glass-bg: hsl(224 47% 11% / 0.8);
+  --glass-border: hsl(224 30% 25% / 0.5);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+}
+
+@layer utilities {
+  .text-gradient { background-image: var(--gradient-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-gradient-gold { background-image: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-mesh { background-image: var(--gradient-mesh); }
+  .glow { box-shadow: var(--shadow-glow); }
+  .card-shadow { box-shadow: var(--shadow-card); }
+  .glass { backdrop-filter: blur(24px); background: var(--glass-bg); border: 1px solid var(--glass-border); }
+  .bg-hero-gradient {
+    background-image: linear-gradient(180deg, oklch(0.18 0.07 265 / 0.85), oklch(0.16 0.06 265 / 0.92));
+  }
+  .text-balance { text-wrap: balance; }
+  .container-narrow { max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .normal-case-force { text-transform: none !important; }
+  .nav-link {
+    position: relative;
+    padding-block: 4px;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: -2px;
+    height: 2px; background: var(--accent);
+    transition: right 0.25s ease;
+  }
+  .nav-link:hover::after, .nav-link[data-active="true"]::after { right: 0; }
+}
+
+/* Formatted text from the CMS editor (pages, blog posts). */
+@layer components {
+  .rich-text { line-height: 1.75; overflow-wrap: anywhere; }
+  .rich-text > * + * { margin-top: 1em; }
+  .rich-text h2 { font-size: 1.75rem; line-height: 1.2; margin-top: 1.6em; }
+  .rich-text h3 { font-size: 1.35rem; line-height: 1.3; margin-top: 1.4em; }
+  .rich-text h4 { font-size: 1.1rem; margin-top: 1.2em; }
+  .rich-text h2:first-child, .rich-text h3:first-child { margin-top: 0; }
+  .rich-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .rich-text ul { list-style: disc; padding-left: 1.4em; }
+  .rich-text ol { list-style: decimal; padding-left: 1.4em; }
+  .rich-text li + li { margin-top: 0.35em; }
+  .rich-text li > p { margin: 0; }
+  .rich-text blockquote { border-left: 3px solid var(--accent); padding-left: 1em; font-style: italic; opacity: 0.9; }
+  .rich-text img { border-radius: 0.75rem; max-width: 100%; height: auto; }
+  .rich-text iframe, .rich-text div[data-youtube-video] iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 0.75rem; }
+  .rich-text video { width: 100%; border-radius: 0.75rem; }
+  .rich-text hr { border-color: var(--border); margin-block: 2em; }
+  .rich-text pre { background: var(--muted); padding: 1em; border-radius: 0.5rem; overflow-x: auto; font-size: 0.9em; }
+  .rich-text table { width: 100%; border-collapse: collapse; }
+  .rich-text th, .rich-text td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
+  .rich-text-invert, .rich-text-invert a { color: inherit; }
+  /* Editor placeholder */
+  .rich-text p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--muted-foreground); float: left; height: 0; pointer-events: none; }
+}
+
+/* Motion: gentle float for hero decorations and fade-up as sections scroll into view.
+   Content is only hidden once JavaScript has started (html.js), so it never disappears without JS. */
+@keyframes df-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes df-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@layer utilities {
+  .animate-float { animation: df-float 8s ease-in-out infinite; }
+  .animate-float-slow { animation: df-float 11s ease-in-out infinite reverse; }
+  .animate-grow { transform-origin: bottom; animation: df-grow 0.7s ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+  html.js .no-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-float-slow, .animate-grow { animation: none; }
+}

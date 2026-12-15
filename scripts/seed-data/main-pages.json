@@ -1,0 +1,632 @@
+[
+  {
+    "slug": "home",
+    "title": "Home",
+    "meta_description": "DataFronteira Ltd - A dynamic consulting firm dedicated to transforming data into actionable insights.",
+    "blocks": [
+      {
+        "type": "heroSplit",
+        "props": {
+          "badge": "Pioneering Data Excellence",
+          "title": "Transform Your Data Into",
+          "highlight": "Actionable Insights",
+          "text": "Unlock the full potential of your data with our advanced analytics and management platform. Visualize trends, predict outcomes, and make data-driven decisions that propel your business forward.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Explore Services",
+          "secondaryUrl": "/services",
+          "stats": [
+            {
+              "value": "10+",
+              "label": "Years Experience"
+            },
+            {
+              "value": "500+",
+              "label": "Clients Served"
+            },
+            {
+              "value": "99%",
+              "label": "Client Satisfaction"
+            }
+          ],
+          "visual": "dashboard",
+          "dashTitle": "Analytics Dashboard",
+          "dashSubtitle": "Real-time insights",
+          "metrics": [
+            {
+              "icon": "TrendingUp",
+              "label": "Revenue Growth",
+              "value": "+42%"
+            },
+            {
+              "icon": "Database",
+              "label": "Data Processed",
+              "value": "2.4TB"
+            }
+          ],
+          "floatLabel": "Conversion Rate",
+          "floatValue": "+37%"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "eyebrow": "Our Services",
+          "title": "Comprehensive Data Solutions",
+          "highlight": "",
+          "intro": "We offer end-to-end data solutions tailored to your business needs, helping you make informed decisions and drive sustainable growth.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "BarChart3",
+              "title": "Data Analytics & Insights",
+              "text": "Uncover hidden patterns and trends with our advanced analytics services, transforming complex data into actionable business intelligence.",
+              "url": "/services/data-analytics"
+            },
+            {
+              "icon": "Database",
+              "title": "Data Management Solutions",
+              "text": "Streamline your data infrastructure with comprehensive management solutions that organize, secure, and optimize your valuable information.",
+              "url": "/services/data-management"
+            },
+            {
+              "icon": "LineChart",
+              "title": "Predictive Modeling",
+              "text": "Leverage machine learning and statistical models to forecast trends, predict outcomes, and stay ahead of market changes."
+            },
+            {
+              "icon": "Shield",
+              "title": "Data Governance",
+              "text": "Implement robust data governance frameworks that ensure quality, compliance, and security across your organization."
+            },
+            {
+              "icon": "Lightbulb",
+              "title": "Strategy Consulting",
+              "text": "Develop comprehensive data strategies aligned with your business objectives to drive digital transformation and growth.",
+              "url": "/services/data-strategy"
+            },
+            {
+              "icon": "GraduationCap",
+              "title": "Training & Support",
+              "text": "Empower your teams with expert training and ongoing support to build internal data capabilities and self-sufficiency.",
+              "url": "/services/training-support"
+            }
+          ],
+          "buttonLabel": "View All Services",
+          "buttonUrl": "/services",
+          "background": "plain"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "eyebrow": "Who We Are",
+          "title": "Your Partner in",
+          "highlight": "Data Excellence",
+          "text": "<p>At DataFronteira Ltd, we're a dynamic consulting firm dedicated to transforming data into actionable insights. With a deep commitment to excellence, our team specializes in expert data analytics and comprehensive data management services.</p>",
+          "items": [
+            {
+              "title": "Innovation",
+              "text": "Pushing boundaries with cutting-edge solutions"
+            },
+            {
+              "title": "Excellence",
+              "text": "Highest standards in every project we deliver"
+            },
+            {
+              "title": "Collaboration",
+              "text": "True partnerships for transformative outcomes"
+            },
+            {
+              "title": "Impact",
+              "text": "Measurable results that drive real business growth"
+            }
+          ],
+          "listColumns": "2",
+          "buttonLabel": "Learn More About Us",
+          "buttonUrl": "/about",
+          "side": "steps",
+          "steps": [
+            {
+              "title": "Discover",
+              "text": "Understanding your business challenges and data landscape"
+            },
+            {
+              "title": "Analyze",
+              "text": "Applying advanced analytics to extract meaningful patterns"
+            },
+            {
+              "title": "Transform",
+              "text": "Converting insights into strategic recommendations"
+            },
+            {
+              "title": "Implement",
+              "text": "Integrating data-driven strategies into operations"
+            }
+          ],
+          "background": "mesh"
+        }
+      },
+      {
+        "type": "testimonials",
+        "props": {
+          "eyebrow": "Testimonials",
+          "title": "What Our Clients Say",
+          "highlight": "",
+          "intro": "Don't just take our word for it. Here's what business leaders have to say about working with DataFronteira.",
+          "items": [
+            {
+              "quote": "DataFronteira transformed our approach to customer data. Their insights helped us increase conversion rates by 37% and customer retention by 42% in just six months.",
+              "author": "Anthony Onu",
+              "role": "Chief Executive Officer",
+              "company": "Kulengalabs Ltd.",
+              "rating": 5
+            },
+            {
+              "quote": "The team's expertise in predictive analytics gave us a competitive edge. We now make decisions backed by data, not guesswork, and the results speak for themselves.",
+              "author": "Sarah Mitchell",
+              "role": "Director of Operations",
+              "company": "TechVentures Inc.",
+              "rating": 5
+            },
+            {
+              "quote": "Working with DataFronteira was a game-changer. Their data governance framework helped us achieve compliance while improving our data quality across all departments.",
+              "author": "James Adebayo",
+              "role": "CTO",
+              "company": "FinanceFirst Group",
+              "rating": 5
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "latestPosts",
+        "props": {
+          "eyebrow": "Insights",
+          "title": "Latest from the",
+          "highlight": "Blog",
+          "count": 3,
+          "background": "plain"
+        }
+      },
+      {
+        "type": "cta",
+        "props": {
+          "icon": "Sparkles",
+          "title": "Ready to Transform Your",
+          "highlight": "Data Strategy?",
+          "text": "Let's discuss how our expertise can help you unlock the full potential of your data. Schedule a free consultation with our team today.",
+          "primaryLabel": "Schedule a Consultation",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Explore Our Services",
+          "secondaryUrl": "/services",
+          "note": "Join 500+ businesses accelerating their growth with DataFronteira"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "about",
+    "title": "About Us",
+    "meta_description": "Transforming Data into Actionable Insights for a Smarter Future",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "About Us",
+          "badgeIcon": "Users",
+          "title": "About",
+          "highlight": "DataFronteira Ltd",
+          "text": "Transforming Data into Actionable Insights for a Smarter Future",
+          "align": "left"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Who We Are",
+          "highlight": "",
+          "text": "<p>At DataFronteira Ltd, we are a dynamic consulting firm dedicated to transforming data into actionable insights. With a deep commitment to excellence, our team specializes in expert data analytics and comprehensive data management services.</p><p>We empower businesses across diverse industries to harness the power of data, enabling smarter decision-making and innovative strategies. Our passion for technology and data drives us to continually refine our methods and deliver measurable results for our clients.</p>",
+          "items": [],
+          "side": "stats",
+          "steps": [
+            {
+              "title": "10+",
+              "text": "Years Combined Experience"
+            },
+            {
+              "title": "500+",
+              "text": "Clients Served"
+            },
+            {
+              "title": "50+",
+              "text": "Data Projects Delivered"
+            },
+            {
+              "title": "99%",
+              "text": "Client Satisfaction Rate"
+            }
+          ],
+          "background": "plain"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "align": "center",
+          "columns": "2",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Target",
+              "title": "Our Mission",
+              "text": "To provide unparalleled data analytics and management solutions that empower organizations to unlock the full potential of their objectives. We strive to transform complex data into clear, actionable insights, enabling our clients to make confident, data-driven decisions that foster growth and innovation."
+            },
+            {
+              "icon": "Eye",
+              "title": "Our Vision",
+              "text": "We envision a world where every business, regardless of size or industry, can leverage data to drive success. By pioneering cutting-edge analytics and fostering a culture of continuous improvement, DataFronteira aims to be recognized as the leading partner in shaping a future where data fuels strategic evolution and sustainable competitive advantage."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "eyebrow": "Our Values",
+          "title": "Core Values That Drive Us",
+          "highlight": "",
+          "intro": "These principles guide everything we do, from how we work with clients to how we develop solutions.",
+          "align": "center",
+          "columns": "4",
+          "style": "centered",
+          "items": [
+            {
+              "icon": "Shield",
+              "title": "Integrity",
+              "text": "We operate with the highest ethical standards, ensuring data is managed responsibly and transparently."
+            },
+            {
+              "icon": "Lightbulb",
+              "title": "Innovation",
+              "text": "Driven to continuously explore and implement emerging technologies and methodologies."
+            },
+            {
+              "icon": "Award",
+              "title": "Excellence",
+              "text": "We maintain the highest standards in all our work, ensuring precision and quality."
+            },
+            {
+              "icon": "Users",
+              "title": "Collaboration",
+              "text": "Working closely with clients to form partnerships that lead to transformative outcomes."
+            }
+          ],
+          "background": "plain"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "eyebrow": "Why Choose Us",
+          "title": "What Sets Us Apart",
+          "highlight": "",
+          "text": "",
+          "items": [
+            {
+              "title": "End-to-End Solutions",
+              "text": "From data strategy to implementation and ongoing support"
+            },
+            {
+              "title": "Industry-Specific Expertise",
+              "text": "Deep knowledge across healthcare, finance, retail, and manufacturing"
+            },
+            {
+              "title": "Cutting-Edge Technology",
+              "text": "Leveraging the latest tools and platforms for innovation"
+            },
+            {
+              "title": "Proven Methodology",
+              "text": "Structured approach ensuring consistent, high-quality results"
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Get in Touch",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Handshake",
+          "cardTitle": "Ready to Partner with Us?",
+          "cardText": "Let's discuss how our expertise can help transform your data strategy and drive meaningful business outcomes.",
+          "background": "tint"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "services",
+    "title": "Services",
+    "meta_description": "From analytics and management to strategy and training—we provide end-to-end solutions to help your organization thrive in a data-driven world.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "BarChart3",
+          "title": "Comprehensive",
+          "highlight": "Data Solutions",
+          "text": "From analytics and management to strategy and training—we provide end-to-end solutions to help your organization thrive in a data-driven world.",
+          "align": "center"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "align": "center",
+          "columns": "2",
+          "style": "card",
+          "items": [
+            {
+              "icon": "BarChart3",
+              "title": "Data Analytics & Insights",
+              "text": "Uncover hidden patterns and trends with our advanced analytics services.",
+              "points": "Descriptive & diagnostic analytics\nCustom KPI dashboards\nBusiness intelligence reporting\nData exploration & discovery",
+              "url": "/services/data-analytics"
+            },
+            {
+              "icon": "Database",
+              "title": "Data Management Solutions",
+              "text": "Streamline your data infrastructure with comprehensive management solutions.",
+              "points": "Data architecture design\nData integration & ETL\nMaster data management\nData warehousing",
+              "url": "/services/data-management"
+            },
+            {
+              "icon": "LineChart",
+              "title": "Predictive Modeling & Forecasting",
+              "text": "Leverage machine learning to forecast trends and predict outcomes.",
+              "points": "Machine learning models\nTime series forecasting\nRisk assessment models\nCustomer behavior prediction"
+            },
+            {
+              "icon": "Shield",
+              "title": "Data Governance & Quality",
+              "text": "Implement robust frameworks ensuring quality, compliance, and security.",
+              "points": "Data quality management\nCompliance frameworks\nData lineage tracking\nSecurity protocols"
+            },
+            {
+              "icon": "PieChart",
+              "title": "Reporting & Visualization",
+              "text": "Communicate insights effectively with custom visualization tools.",
+              "points": "Interactive dashboards\nAutomated reporting\nCustom visualizations\nReal-time data displays",
+              "url": "/services/reporting-visualization"
+            },
+            {
+              "icon": "Lightbulb",
+              "title": "Data Strategy Consulting",
+              "text": "Develop comprehensive data strategies aligned with your business objectives.",
+              "points": "Data maturity assessment\nRoadmap development\nTechnology selection\nChange management",
+              "url": "/services/data-strategy"
+            },
+            {
+              "icon": "GraduationCap",
+              "title": "Training & Support",
+              "text": "Empower your teams with expert training and ongoing support.",
+              "points": "Analytics tool training\nBest practices workshops\nOngoing technical support\nKnowledge transfer",
+              "url": "/services/training-support"
+            },
+            {
+              "icon": "Search",
+              "title": "Research & Market Analysis",
+              "text": "Gain competitive intelligence through comprehensive market research.",
+              "points": "Market research & analysis\nCompetitive intelligence\nCustomer insights\nTrend analysis"
+            }
+          ],
+          "background": "plain"
+        }
+      },
+      {
+        "type": "steps",
+        "props": {
+          "eyebrow": "Our Process",
+          "title": "How We Work",
+          "highlight": "",
+          "intro": "A proven methodology that delivers consistent results.",
+          "items": [
+            {
+              "title": "Discover",
+              "text": "We begin by understanding your business challenges and data landscape."
+            },
+            {
+              "title": "Analyze",
+              "text": "Our experts apply advanced analytics to extract meaningful patterns."
+            },
+            {
+              "title": "Transform",
+              "text": "We convert insights into strategic recommendations and solutions."
+            },
+            {
+              "title": "Implement",
+              "text": "We help integrate data-driven strategies into your operations."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "cta",
+        "props": {
+          "title": "Your Partner in",
+          "highlight": "Data Excellence",
+          "text": "Whether you need cutting-edge analytics, robust data management, strategic insights, or comprehensive training—our team is here to help.",
+          "primaryLabel": "Request a Consultation",
+          "primaryUrl": "/contact"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "contact",
+    "title": "Contact Us",
+    "meta_description": "We're here to help you harness the power of data. Get in touch to discuss your needs, request a service, or share feedback.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Contact Us",
+          "badgeIcon": "MessageSquare",
+          "title": "Let's",
+          "highlight": "Connect",
+          "text": "We're here to help you harness the power of data. Get in touch to discuss your needs, request a service, or share feedback.",
+          "align": "center"
+        }
+      },
+      {
+        "type": "contactSection",
+        "props": {
+          "formTitle": "Get in Touch",
+          "formText": "Fill out the form below and our team will get back to you as soon as possible.",
+          "subjects": "General Enquiry\nService Request\nRequest Demo\nTraining\nPartnership",
+          "infoTitle": "Other Ways to Reach Us",
+          "infoText": "If you prefer not to use the form, we're available through these channels.",
+          "hours": "Monday – Friday: 9AM – 5PM (GMT)"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "meta_description": "DataFronteira Ltd (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "title": "Privacy Policy",
+          "highlight": "",
+          "text": "Last updated: January 23, 2026",
+          "align": "center"
+        }
+      },
+      {
+        "type": "richText",
+        "props": {
+          "html": "<h2>Introduction</h2><p>DataFronteira Ltd (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.</p><h2>Information We Collect</h2><h3>Personal Information</h3><p>We may collect personal information that you voluntarily provide to us when you:</p><ul><li>Register for an account or request our services</li><li>Subscribe to our newsletter or marketing communications</li><li>Contact us through our website or email</li><li>Participate in surveys or provide feedback</li></ul><p>This information may include your name, email address, phone number, company name, job title, and any other information you choose to provide.</p><h3>Automatically Collected Information</h3><p>When you visit our website, we may automatically collect certain information about your device, including:</p><ul><li>IP address and location data</li><li>Browser type and version</li><li>Operating system</li><li>Pages visited and time spent on pages</li><li>Referring website addresses</li><li>Device identifiers</li></ul><h2>How We Use Your Information</h2><p>We use the information we collect for various purposes, including:</p><ul><li>To provide, maintain, and improve our services</li><li>To process your requests and transactions</li><li>To send you marketing and promotional communications (with your consent)</li><li>To respond to your inquiries and provide customer support</li><li>To analyze website usage and trends</li><li>To detect, prevent, and address technical issues</li><li>To comply with legal obligations</li><li>To protect our rights and prevent fraud</li></ul><h2>Information Sharing and Disclosure</h2><p>We do not sell, trade, or rent your personal information to third parties. We may share your information in the following circumstances:</p><ul><li><strong>Service Providers:</strong> We may share information with third-party service providers who perform services on our behalf, such as hosting, analytics, and email delivery.</li><li><strong>Legal Requirements:</strong> We may disclose information if required by law or in response to valid requests by public authorities.</li><li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, your information may be transferred.</li><li><strong>With Your Consent:</strong> We may share information with your explicit consent.</li></ul><h2>Data Security</h2><p>We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p><h2>Your Rights</h2><p>Depending on your location, you may have certain rights regarding your personal information, including:</p><ul><li>The right to access your personal information</li><li>The right to correct inaccurate information</li><li>The right to request deletion of your information</li><li>The right to object to processing of your information</li><li>The right to data portability</li><li>The right to withdraw consent</li></ul><p>To exercise these rights, please contact us at <a href=\"mailto:email@datafronteira.com\">email@datafronteira.com</a> or <a href=\"mailto:datafronteira@gmail.com\">datafronteira@gmail.com</a>.</p><h2>Cookies and Tracking Technologies</h2><p>We use cookies and similar tracking technologies to track activity on our website and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our website.</p><h2>Third-Party Links</h2><p>Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.</p><h2>Children's Privacy</h2><p>Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children. If you believe we have collected information from a child, please contact us immediately.</p><h2>Changes to This Privacy Policy</h2><p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date. You are advised to review this Privacy Policy periodically for any changes.</p><h2>Contact Us</h2><p>If you have any questions about this Privacy Policy, please contact us:</p><p><strong>Email:</strong> <a href=\"mailto:email@datafronteira.com\">email@datafronteira.com</a> or <a href=\"mailto:datafronteira@gmail.com\">datafronteira@gmail.com</a></p><p><strong>Phone:</strong> <a href=\"tel:+2347041300104\">+234 704 130 0104</a></p><p><strong>Address:</strong> No. 10 Durban Street, Wuse 2, Abuja, Nigeria</p>",
+          "width": "narrow",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "terms-of-service",
+    "title": "Terms of Service",
+    "meta_description": "By accessing or using the services of DataFronteira Ltd (\"we,\" \"our,\" or \"us\"), you agree to be bound by these Terms of Service (\"Terms\").",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "title": "Terms of Service",
+          "highlight": "",
+          "text": "Last updated: January 23, 2026",
+          "align": "center"
+        }
+      },
+      {
+        "type": "richText",
+        "props": {
+          "html": "<h2>Agreement to Terms</h2><p>By accessing or using the services of DataFronteira Ltd (\"we,\" \"our,\" or \"us\"), you agree to be bound by these Terms of Service (\"Terms\"). If you disagree with any part of these terms, then you may not access our services. These Terms apply to all visitors, users, and others who access or use our services.</p><h2>Description of Services</h2><p>DataFronteira Ltd provides data analytics, data management, business intelligence, and consulting services. Our services include but are not limited to:</p><ul><li>Data analytics and insights</li><li>Data management solutions</li><li>Predictive modeling and forecasting</li><li>Data governance and quality management</li><li>Reporting and visualization</li><li>Data strategy consulting</li><li>Training and support services</li></ul><h2>Use of Services</h2><h3>Eligibility</h3><p>You must be at least 18 years old and have the legal capacity to enter into contracts to use our services. By using our services, you represent and warrant that you meet these requirements.</p><h3>Acceptable Use</h3><p>You agree to use our services only for lawful purposes and in accordance with these Terms. You agree not to:</p><ul><li>Use our services in any way that violates any applicable law or regulation</li><li>Infringe upon the rights of others</li><li>Transmit any malicious code, viruses, or harmful data</li><li>Attempt to gain unauthorized access to our systems or networks</li><li>Interfere with or disrupt our services or servers</li><li>Use our services to collect or store personal data about other users</li><li>Impersonate any person or entity</li></ul><h2>Intellectual Property</h2><p>All content, features, and functionality of our services, including but not limited to text, graphics, logos, images, and software, are owned by DataFronteira Ltd and are protected by international copyright, trademark, and other intellectual property laws.</p><p>You may not reproduce, distribute, modify, create derivative works of, publicly display, or otherwise use our content without our prior written permission.</p><h2>Client Data and Confidentiality</h2><p>We understand the sensitive nature of your data and are committed to maintaining confidentiality:</p><ul><li>We will treat all client data as confidential</li><li>We will not disclose client data to third parties without consent, except as required by law</li><li>We implement appropriate security measures to protect client data</li><li>Clients retain ownership of their data</li><li>We will return or destroy client data upon request or termination of services</li></ul><h2>Service Agreements</h2><p>Specific services may be governed by separate service agreements or statements of work that detail the scope, deliverables, timelines, and fees. In the event of a conflict between these Terms and a specific service agreement, the service agreement shall prevail.</p><h2>Disclaimers and Limitations of Liability</h2><h3>Service Availability</h3><p>We strive to provide reliable services but do not guarantee that our services will be uninterrupted, secure, or error-free. We reserve the right to modify, suspend, or discontinue any part of our services at any time.</p><h3>No Warranties</h3><p>Our services are provided \"as is\" and \"as available\" without warranties of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.</p><h3>Limitation of Liability</h3><p>To the maximum extent permitted by law, DataFronteira Ltd shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of our services.</p><h2>Payment Terms</h2><p>Payment terms for our services will be specified in individual service agreements. Generally:</p><ul><li>Fees are due as specified in the service agreement</li><li>Late payments may incur interest charges</li><li>We reserve the right to suspend services for non-payment</li><li>All fees are non-refundable unless otherwise specified</li></ul><h2>Termination</h2><p>We may terminate or suspend your access to our services immediately, without prior notice, for any breach of these Terms. Upon termination, your right to use our services will cease immediately. We may also terminate services in accordance with the terms of specific service agreements.</p><h2>Indemnification</h2><p>You agree to indemnify, defend, and hold harmless DataFronteira Ltd and its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising out of or relating to your use of our services or violation of these Terms.</p><h2>Governing Law</h2><p>These Terms shall be governed by and construed in accordance with the laws of Nigeria, without regard to its conflict of law provisions. Any disputes arising from these Terms or our services shall be subject to the exclusive jurisdiction of the courts of Nigeria.</p><h2>Changes to Terms</h2><p>We reserve the right to modify these Terms at any time. We will notify you of any material changes by posting the new Terms on this page and updating the \"Last updated\" date. Your continued use of our services after any changes constitutes acceptance of the new Terms.</p><h2>Severability</h2><p>If any provision of these Terms is found to be unenforceable or invalid, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.</p><h2>Contact Information</h2><p>If you have any questions about these Terms of Service, please contact us:</p><p><strong>Email:</strong> <a href=\"mailto:email@datafronteira.com\">email@datafronteira.com</a> or <a href=\"mailto:datafronteira@gmail.com\">datafronteira@gmail.com</a></p><p><strong>Phone:</strong> <a href=\"tel:+2347041300104\">+234 704 130 0104</a></p><p><strong>Address:</strong> No. 10 Durban Street, Wuse 2, Abuja, Nigeria</p>",
+          "width": "narrow",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries",
+    "title": "Industries",
+    "meta_description": "We empower businesses across diverse industries to harness the power of data, enabling smarter decision-making and innovative strategies.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Building2",
+          "title": "Industries We",
+          "highlight": "Serve",
+          "text": "We empower businesses across diverse industries to harness the power of data, enabling smarter decision-making and innovative strategies.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Heart",
+              "title": "Healthcare",
+              "text": "Transform healthcare delivery with data-driven insights. Our solutions help healthcare organizations improve patient care, optimize operations, and ensure compliance.",
+              "url": "/industries/healthcare"
+            },
+            {
+              "icon": "Landmark",
+              "title": "Finance",
+              "text": "Drive financial excellence with data intelligence. Our solutions help financial institutions manage risk, detect fraud, and make smarter investment decisions.",
+              "url": "/industries/finance"
+            },
+            {
+              "icon": "ShoppingCart",
+              "title": "Retail",
+              "text": "Revolutionize retail with data-driven insights. Our solutions help retailers understand customers, optimize inventory, and boost sales performance.",
+              "url": "/industries/retail"
+            },
+            {
+              "icon": "Factory",
+              "title": "Manufacturing",
+              "text": "Drive manufacturing excellence with Industry 4.0 data solutions. Optimize production, predict maintenance needs, and streamline operations.",
+              "url": "/industries/manufacturing"
+            },
+            {
+              "icon": "Cpu",
+              "title": "Technology",
+              "text": "Accelerate innovation with data-powered insights. Our solutions help tech companies build better products, scale efficiently, and stay ahead of the competition.",
+              "url": "/industries/technology"
+            },
+            {
+              "icon": "Leaf",
+              "title": "Agriculture",
+              "text": "Cultivate success with precision agriculture. Our data solutions help farmers and agribusinesses maximize yields, optimize resources, and make smarter decisions.",
+              "url": "/industries/agriculture"
+            },
+            {
+              "icon": "Briefcase",
+              "title": "Other Industries",
+              "text": "Data solutions that transcend industry boundaries. Whatever your sector, we can help you harness the power of data to drive business success.",
+              "url": "/industries/others"
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "cta",
+        "props": {
+          "icon": "Briefcase",
+          "title": "Don't see your industry?",
+          "highlight": "",
+          "text": "We work with businesses across all sectors. Let's discuss how we can help transform your operations with data.",
+          "primaryLabel": "Schedule a Consultation",
+          "primaryUrl": "/contact"
+        }
+      }
+    ]
+  }
+]

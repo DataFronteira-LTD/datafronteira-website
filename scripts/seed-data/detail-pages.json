@@ -1,0 +1,1123 @@
+[
+  {
+    "slug": "services/data-analytics",
+    "title": "Data Analytics",
+    "meta_description": "Transform raw data into actionable insights that drive business growth. Our analytics solutions help you understand your past, optimize your present, and predic",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "BarChart3",
+          "title": "Data",
+          "highlight": "Analytics",
+          "text": "Transform raw data into actionable insights that drive business growth. Our analytics solutions help you understand your past, optimize your present, and predict your future.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "View All Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Analytics Capabilities",
+          "highlight": "",
+          "intro": "We offer a comprehensive suite of analytics services tailored to your business needs.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "TrendingUp",
+              "title": "Predictive Analytics",
+              "text": "Leverage machine learning to forecast trends and anticipate future outcomes."
+            },
+            {
+              "icon": "Target",
+              "title": "Descriptive Analytics",
+              "text": "Understand what happened in your business with comprehensive historical analysis."
+            },
+            {
+              "icon": "Lightbulb",
+              "title": "Prescriptive Analytics",
+              "text": "Get actionable recommendations on what actions to take based on data insights."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Why Choose Our Analytics Services?",
+          "highlight": "",
+          "text": "<p>Our data analytics solutions are designed to unlock the full potential of your data, providing you with the insights needed to make smarter, faster decisions.</p>",
+          "items": [
+            {
+              "title": "Make data-driven decisions with confidence",
+              "text": ""
+            },
+            {
+              "title": "Identify hidden patterns and trends",
+              "text": ""
+            },
+            {
+              "title": "Reduce operational costs through optimization",
+              "text": ""
+            },
+            {
+              "title": "Improve customer satisfaction and retention",
+              "text": ""
+            },
+            {
+              "title": "Accelerate time to insights",
+              "text": ""
+            },
+            {
+              "title": "Stay ahead of market changes",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "BarChart3",
+          "cardTitle": "Ready to unlock your data's potential?",
+          "cardText": "Let's discuss how our data analytics services can transform your business operations and drive growth.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "services/data-management",
+    "title": "Data Management",
+    "meta_description": "Build a solid foundation for your data operations. Our data management services ensure your data is organized, accessible, and secure.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "Server",
+          "title": "Data",
+          "highlight": "Management",
+          "text": "Build a solid foundation for your data operations. Our data management services ensure your data is organized, accessible, and secure.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "View All Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Data Management Capabilities",
+          "highlight": "",
+          "intro": "Comprehensive solutions to organize, protect, and optimize your data assets.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Database",
+              "title": "Data Integration",
+              "text": "Seamlessly connect and consolidate data from multiple sources into a unified platform."
+            },
+            {
+              "icon": "Shield",
+              "title": "Data Quality",
+              "text": "Ensure data accuracy, consistency, and reliability through robust quality controls."
+            },
+            {
+              "icon": "Workflow",
+              "title": "Data Governance",
+              "text": "Implement policies and procedures to manage data assets effectively and securely."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Benefits of Proper Data Management",
+          "highlight": "",
+          "text": "<p>Effective data management is the cornerstone of successful data-driven operations. Let us help you build a robust data foundation.</p>",
+          "items": [
+            {
+              "title": "Centralized data repository",
+              "text": ""
+            },
+            {
+              "title": "Improved data quality and accuracy",
+              "text": ""
+            },
+            {
+              "title": "Reduced data redundancy",
+              "text": ""
+            },
+            {
+              "title": "Enhanced data security and compliance",
+              "text": ""
+            },
+            {
+              "title": "Faster access to critical information",
+              "text": ""
+            },
+            {
+              "title": "Scalable data infrastructure",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Server",
+          "cardTitle": "Ready to organize your data?",
+          "cardText": "Let's discuss how our data management services can streamline your data operations.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "services/data-strategy",
+    "title": "Data Strategy",
+    "meta_description": "Define your path to becoming a data-driven organization. Our strategic consulting helps you create a comprehensive data strategy aligned with your business obje",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "Target",
+          "title": "Data",
+          "highlight": "Strategy",
+          "text": "Define your path to becoming a data-driven organization. Our strategic consulting helps you create a comprehensive data strategy aligned with your business objectives.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "View All Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Strategic Services",
+          "highlight": "",
+          "intro": "Build a comprehensive data strategy that drives business value.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Compass",
+              "title": "Data Assessment",
+              "text": "Evaluate your current data landscape and identify opportunities for improvement."
+            },
+            {
+              "icon": "Map",
+              "title": "Roadmap Development",
+              "text": "Create a clear, actionable roadmap to achieve your data-driven objectives."
+            },
+            {
+              "icon": "Rocket",
+              "title": "Implementation Planning",
+              "text": "Design practical implementation strategies that align with your business goals."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Why Data Strategy Matters",
+          "highlight": "",
+          "text": "<p>A clear data strategy ensures your data initiatives deliver real business value and competitive advantage.</p>",
+          "items": [
+            {
+              "title": "Aligned data initiatives with business goals",
+              "text": ""
+            },
+            {
+              "title": "Clear prioritization of data projects",
+              "text": ""
+            },
+            {
+              "title": "Risk assessment and mitigation",
+              "text": ""
+            },
+            {
+              "title": "Technology recommendations",
+              "text": ""
+            },
+            {
+              "title": "ROI-focused approach",
+              "text": ""
+            },
+            {
+              "title": "Change management support",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Target",
+          "cardTitle": "Ready to define your data strategy?",
+          "cardText": "Let's discuss how we can help you create a data strategy that drives business growth.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "services/reporting-visualization",
+    "title": "Reporting & Visualization",
+    "meta_description": "Transform complex data into clear, compelling visual stories. Our reporting solutions make it easy to understand and share insights across your organization.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "FileText",
+          "title": "Reporting &",
+          "highlight": "Visualization",
+          "text": "Transform complex data into clear, compelling visual stories. Our reporting solutions make it easy to understand and share insights across your organization.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "View All Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Visualization Capabilities",
+          "highlight": "",
+          "intro": "Powerful tools to present your data in meaningful, actionable formats.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "PieChart",
+              "title": "Interactive Dashboards",
+              "text": "Create dynamic, real-time dashboards that bring your data to life with intuitive visualizations."
+            },
+            {
+              "icon": "LineChart",
+              "title": "Custom Reports",
+              "text": "Generate tailored reports that communicate insights effectively to stakeholders."
+            },
+            {
+              "icon": "Presentation",
+              "title": "Executive Reporting",
+              "text": "High-level summaries and KPI tracking designed for leadership decision-making."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Why Visualization Matters",
+          "highlight": "",
+          "text": "<p>Data without context is just numbers. Our visualization solutions help you tell compelling stories with your data.</p>",
+          "items": [
+            {
+              "title": "Real-time data visualization",
+              "text": ""
+            },
+            {
+              "title": "Automated report generation",
+              "text": ""
+            },
+            {
+              "title": "Custom KPI dashboards",
+              "text": ""
+            },
+            {
+              "title": "Interactive exploration tools",
+              "text": ""
+            },
+            {
+              "title": "Mobile-friendly reports",
+              "text": ""
+            },
+            {
+              "title": "Easy data sharing and collaboration",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "FileText",
+          "cardTitle": "Ready to visualize your data?",
+          "cardText": "Let's discuss how our reporting solutions can help you communicate insights more effectively.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "services/training-support",
+    "title": "Training & Support",
+    "meta_description": "Empower your team with the knowledge and skills they need to harness the power of data. Our training programs are designed to maximize your data capabilities.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Our Services",
+          "badgeIcon": "BookOpen",
+          "title": "Training &",
+          "highlight": "Support",
+          "text": "Empower your team with the knowledge and skills they need to harness the power of data. Our training programs are designed to maximize your data capabilities.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "View All Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Training & Support Services",
+          "highlight": "",
+          "intro": "Comprehensive programs designed to empower your team with data skills.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "GraduationCap",
+              "title": "Professional Training",
+              "text": "Comprehensive training programs to upskill your team in data analysis and interpretation."
+            },
+            {
+              "icon": "Users",
+              "title": "Hands-on Workshops",
+              "text": "Interactive sessions that provide practical experience with real-world data scenarios."
+            },
+            {
+              "icon": "Headphones",
+              "title": "Ongoing Support",
+              "text": "Dedicated support team available to assist with questions and troubleshooting."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Why Invest in Training?",
+          "highlight": "",
+          "text": "<p>A well-trained team is your greatest asset. Our training programs ensure your organization can fully leverage data capabilities.</p>",
+          "items": [
+            {
+              "title": "Customized training programs for your team",
+              "text": ""
+            },
+            {
+              "title": "Expert instructors with industry experience",
+              "text": ""
+            },
+            {
+              "title": "Flexible scheduling options",
+              "text": ""
+            },
+            {
+              "title": "Certification upon completion",
+              "text": ""
+            },
+            {
+              "title": "24/7 technical support",
+              "text": ""
+            },
+            {
+              "title": "Regular updates and refresher courses",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "BookOpen",
+          "cardTitle": "Ready to upskill your team?",
+          "cardText": "Let's discuss a customized training program that meets your organization's specific needs.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/agriculture",
+    "title": "Agriculture",
+    "meta_description": "Cultivate success with precision agriculture. Our data solutions help farmers and agribusinesses maximize yields, optimize resources, and make smarter decisions",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Leaf",
+          "title": "Agriculture",
+          "highlight": "",
+          "text": "Cultivate success with precision agriculture. Our data solutions help farmers and agribusinesses maximize yields, optimize resources, and make smarter decisions.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Agriculture Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the agriculture industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Sun",
+              "title": "Crop Analytics",
+              "text": "Monitor crop health, predict yields, and optimize planting strategies with precision agriculture."
+            },
+            {
+              "icon": "Droplets",
+              "title": "Resource Management",
+              "text": "Optimize water usage, fertilizer application, and other resources for sustainable farming."
+            },
+            {
+              "icon": "BarChart",
+              "title": "Market Intelligence",
+              "text": "Track market prices, demand trends, and optimize your go-to-market strategy."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Smart Agriculture",
+          "highlight": "",
+          "text": "<p>Embrace precision agriculture with data-driven insights that improve productivity and sustainability.</p>",
+          "items": [
+            {
+              "title": "Increased crop yields",
+              "text": ""
+            },
+            {
+              "title": "Reduced resource waste",
+              "text": ""
+            },
+            {
+              "title": "Better weather preparedness",
+              "text": ""
+            },
+            {
+              "title": "Optimized supply chain",
+              "text": ""
+            },
+            {
+              "title": "Sustainable farming practices",
+              "text": ""
+            },
+            {
+              "title": "Data-driven farm management",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Leaf",
+          "cardTitle": "Ready to modernize your agriculture?",
+          "cardText": "Let's discuss how our agriculture data solutions can boost your yields and efficiency.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/finance",
+    "title": "Finance",
+    "meta_description": "Drive financial excellence with data intelligence. Our solutions help financial institutions manage risk, detect fraud, and make smarter investment decisions.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Landmark",
+          "title": "Finance",
+          "highlight": "",
+          "text": "Drive financial excellence with data intelligence. Our solutions help financial institutions manage risk, detect fraud, and make smarter investment decisions.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Financial Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the financial services industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "TrendingUp",
+              "title": "Risk Analytics",
+              "text": "Advanced risk modeling and assessment to protect your financial assets and investments."
+            },
+            {
+              "icon": "Shield",
+              "title": "Fraud Detection",
+              "text": "AI-powered fraud detection systems that identify and prevent suspicious activities in real-time."
+            },
+            {
+              "icon": "PieChart",
+              "title": "Portfolio Analytics",
+              "text": "Comprehensive portfolio analysis and optimization for better investment decisions."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Data-Driven Finance",
+          "highlight": "",
+          "text": "<p>Stay ahead in the competitive financial landscape with advanced analytics and data-driven insights.</p>",
+          "items": [
+            {
+              "title": "Enhanced risk management",
+              "text": ""
+            },
+            {
+              "title": "Real-time fraud detection",
+              "text": ""
+            },
+            {
+              "title": "Regulatory compliance automation",
+              "text": ""
+            },
+            {
+              "title": "Customer behavior insights",
+              "text": ""
+            },
+            {
+              "title": "Optimized trading strategies",
+              "text": ""
+            },
+            {
+              "title": "Improved credit scoring",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Landmark",
+          "cardTitle": "Ready to transform your financial operations?",
+          "cardText": "Let's discuss how our financial data solutions can drive growth and reduce risk.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/healthcare",
+    "title": "Healthcare",
+    "meta_description": "Transform healthcare delivery with data-driven insights. Our solutions help healthcare organizations improve patient care, optimize operations, and ensure compl",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Heart",
+          "title": "Healthcare",
+          "highlight": "",
+          "text": "Transform healthcare delivery with data-driven insights. Our solutions help healthcare organizations improve patient care, optimize operations, and ensure compliance.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Healthcare Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the healthcare industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Activity",
+              "title": "Patient Analytics",
+              "text": "Track patient outcomes, monitor health trends, and improve care quality through data-driven insights."
+            },
+            {
+              "icon": "Shield",
+              "title": "Compliance & Security",
+              "text": "Ensure HIPAA compliance and protect sensitive patient data with robust security measures."
+            },
+            {
+              "icon": "Users",
+              "title": "Operational Efficiency",
+              "text": "Optimize hospital operations, reduce wait times, and improve resource allocation."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Data-Driven Healthcare",
+          "highlight": "",
+          "text": "<p>Leverage the power of data to improve patient outcomes and operational efficiency in your healthcare organization.</p>",
+          "items": [
+            {
+              "title": "Improved patient outcomes",
+              "text": ""
+            },
+            {
+              "title": "Reduced operational costs",
+              "text": ""
+            },
+            {
+              "title": "Enhanced regulatory compliance",
+              "text": ""
+            },
+            {
+              "title": "Better resource utilization",
+              "text": ""
+            },
+            {
+              "title": "Predictive health analytics",
+              "text": ""
+            },
+            {
+              "title": "Streamlined clinical workflows",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Heart",
+          "cardTitle": "Ready to transform healthcare delivery?",
+          "cardText": "Let's discuss how our healthcare data solutions can benefit your organization.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/manufacturing",
+    "title": "Manufacturing",
+    "meta_description": "Drive manufacturing excellence with Industry 4.0 data solutions. Optimize production, predict maintenance needs, and streamline operations.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Factory",
+          "title": "Manufacturing",
+          "highlight": "",
+          "text": "Drive manufacturing excellence with Industry 4.0 data solutions. Optimize production, predict maintenance needs, and streamline operations.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Manufacturing Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the manufacturing industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Gauge",
+              "title": "Production Analytics",
+              "text": "Monitor production efficiency, identify bottlenecks, and optimize manufacturing processes."
+            },
+            {
+              "icon": "Wrench",
+              "title": "Predictive Maintenance",
+              "text": "Anticipate equipment failures before they occur and minimize costly downtime."
+            },
+            {
+              "icon": "Cog",
+              "title": "Supply Chain Optimization",
+              "text": "Streamline your supply chain with real-time visibility and demand forecasting."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Smart Manufacturing",
+          "highlight": "",
+          "text": "<p>Embrace Industry 4.0 with data-driven manufacturing that increases efficiency and reduces costs.</p>",
+          "items": [
+            {
+              "title": "Reduced production downtime",
+              "text": ""
+            },
+            {
+              "title": "Optimized manufacturing processes",
+              "text": ""
+            },
+            {
+              "title": "Lower maintenance costs",
+              "text": ""
+            },
+            {
+              "title": "Improved quality control",
+              "text": ""
+            },
+            {
+              "title": "Enhanced supply chain visibility",
+              "text": ""
+            },
+            {
+              "title": "Increased operational efficiency",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Factory",
+          "cardTitle": "Ready to modernize your manufacturing?",
+          "cardText": "Let's discuss how our manufacturing data solutions can transform your operations.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/retail",
+    "title": "Retail",
+    "meta_description": "Revolutionize retail with data-driven insights. Our solutions help retailers understand customers, optimize inventory, and boost sales performance.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "ShoppingCart",
+          "title": "Retail",
+          "highlight": "",
+          "text": "Revolutionize retail with data-driven insights. Our solutions help retailers understand customers, optimize inventory, and boost sales performance.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Retail Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the retail industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Users",
+              "title": "Customer Analytics",
+              "text": "Understand customer behavior, preferences, and buying patterns to personalize experiences."
+            },
+            {
+              "icon": "Package",
+              "title": "Inventory Optimization",
+              "text": "Optimize stock levels, reduce waste, and ensure products are available when customers need them."
+            },
+            {
+              "icon": "TrendingUp",
+              "title": "Sales Forecasting",
+              "text": "Accurately predict demand and sales trends to make informed business decisions."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Data-Driven Retail",
+          "highlight": "",
+          "text": "<p>Transform your retail operations with actionable insights that drive customer satisfaction and revenue growth.</p>",
+          "items": [
+            {
+              "title": "Personalized customer experiences",
+              "text": ""
+            },
+            {
+              "title": "Optimized inventory management",
+              "text": ""
+            },
+            {
+              "title": "Increased sales conversion",
+              "text": ""
+            },
+            {
+              "title": "Reduced operational costs",
+              "text": ""
+            },
+            {
+              "title": "Better demand forecasting",
+              "text": ""
+            },
+            {
+              "title": "Enhanced customer loyalty",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "ShoppingCart",
+          "cardTitle": "Ready to transform your retail business?",
+          "cardText": "Let's discuss how our retail data solutions can boost your sales and customer satisfaction.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/technology",
+    "title": "Technology",
+    "meta_description": "Accelerate innovation with data-powered insights. Our solutions help tech companies build better products, scale efficiently, and stay ahead of the competition.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Cpu",
+          "title": "Technology",
+          "highlight": "",
+          "text": "Accelerate innovation with data-powered insights. Our solutions help tech companies build better products, scale efficiently, and stay ahead of the competition.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Technology Solutions",
+          "highlight": "",
+          "intro": "Purpose-built data solutions for the technology industry.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Code",
+              "title": "Product Analytics",
+              "text": "Understand user behavior, track feature adoption, and optimize product experiences."
+            },
+            {
+              "icon": "Cloud",
+              "title": "Infrastructure Insights",
+              "text": "Monitor system performance, identify bottlenecks, and ensure high availability."
+            },
+            {
+              "icon": "Zap",
+              "title": "Growth Analytics",
+              "text": "Track key metrics, analyze user journeys, and accelerate business growth."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Data-Driven Tech",
+          "highlight": "",
+          "text": "<p>Stay competitive in the fast-paced tech industry with actionable data insights.</p>",
+          "items": [
+            {
+              "title": "Improved product decisions",
+              "text": ""
+            },
+            {
+              "title": "Enhanced user experiences",
+              "text": ""
+            },
+            {
+              "title": "Optimized infrastructure costs",
+              "text": ""
+            },
+            {
+              "title": "Faster time to market",
+              "text": ""
+            },
+            {
+              "title": "Data-driven growth strategies",
+              "text": ""
+            },
+            {
+              "title": "Competitive market insights",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Cpu",
+          "cardTitle": "Ready to accelerate your tech growth?",
+          "cardText": "Let's discuss how our technology data solutions can drive innovation and growth.",
+          "background": "plain"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "industries/others",
+    "title": "Other Industries",
+    "meta_description": "Data solutions that transcend industry boundaries. Whatever your sector, we can help you harness the power of data to drive business success.",
+    "blocks": [
+      {
+        "type": "pageHero",
+        "props": {
+          "badge": "Industries",
+          "badgeIcon": "Briefcase",
+          "title": "Other",
+          "highlight": "Industries",
+          "text": "Data solutions that transcend industry boundaries. Whatever your sector, we can help you harness the power of data to drive business success.",
+          "primaryLabel": "Let's Talk",
+          "primaryUrl": "/contact",
+          "secondaryLabel": "Our Services",
+          "secondaryUrl": "/services",
+          "align": "left"
+        }
+      },
+      {
+        "type": "iconCards",
+        "props": {
+          "title": "Industries We Serve",
+          "highlight": "",
+          "intro": "Our expertise extends across multiple sectors and industries.",
+          "align": "center",
+          "columns": "3",
+          "style": "card",
+          "items": [
+            {
+              "icon": "Building2",
+              "title": "Real Estate",
+              "text": "Optimize property management, predict market trends, and enhance tenant experiences."
+            },
+            {
+              "icon": "GraduationCap",
+              "title": "Education",
+              "text": "Improve student outcomes, optimize resource allocation, and enhance learning experiences."
+            },
+            {
+              "icon": "Truck",
+              "title": "Logistics",
+              "text": "Streamline supply chains, optimize routes, and reduce delivery times."
+            },
+            {
+              "icon": "Briefcase",
+              "title": "Professional Services",
+              "text": "Enhance client services, optimize project delivery, and improve profitability."
+            }
+          ],
+          "background": "tint"
+        }
+      },
+      {
+        "type": "checklistSplit",
+        "props": {
+          "title": "Why Partner With Us?",
+          "highlight": "",
+          "text": "<p>No matter your industry, we bring expertise, proven methodologies, and a commitment to delivering measurable results.</p>",
+          "items": [
+            {
+              "title": "Tailored solutions for your industry",
+              "text": ""
+            },
+            {
+              "title": "Deep domain expertise",
+              "text": ""
+            },
+            {
+              "title": "Proven methodologies",
+              "text": ""
+            },
+            {
+              "title": "Scalable implementations",
+              "text": ""
+            },
+            {
+              "title": "Continuous support and optimization",
+              "text": ""
+            },
+            {
+              "title": "Measurable business outcomes",
+              "text": ""
+            }
+          ],
+          "listColumns": "1",
+          "buttonLabel": "Schedule a Consultation",
+          "buttonUrl": "/contact",
+          "side": "card",
+          "cardIcon": "Briefcase",
+          "cardTitle": "Don't see your industry?",
+          "cardText": "We work with businesses across all sectors. Let's discuss how we can help transform your operations with data.",
+          "background": "plain"
+        }
+      }
+    ]
+  }
+]

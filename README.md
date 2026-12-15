@@ -1,147 +1,48 @@
-# DataFronteira Website
+# DataFronteira website + admin
 
-A modern, responsive website for DataFronteira Ltd - a dynamic consulting firm dedicated to transforming data into actionable insights. This website showcases the company's data analytics, data management, and business intelligence services.
+The public website for DataFronteira Ltd, with an admin panel at `/admin` where staff edit every page, the blog, menus, colours and settings without touching code.
 
-## 🌐 Live Website
+## What's inside
 
-Visit the website at: [https://datafronteira.com](https://datafronteira.com)
+- **Public site**: home, about, services, industries, blog, contact, privacy and terms. Every page is built from sections (blocks) that you edit in the admin. Light/dark mode, Tawk.to live chat, newsletter sign-up and site search are included.
+- **Admin (`/admin`)**:
+  - Page builder with live preview, drafts, scheduling and history.
+  - Blog with categories and tags.
+  - Media library, menus, redirects, team, and clients & partners.
+  - Contact-form inbox (messages are also emailed) and newsletter sending.
+  - Users and roles, 2-step login, activity log, trash and backups.
+- **Stack**:
+  - TanStack Start (React 19, server functions) and Tailwind v4.
+  - MySQL/MariaDB through `mysql2`.
+  - Runs as a cPanel Node.js app; there are no outside services to pay for.
 
-## ✨ Features
+## Run it locally
 
-- **Modern UI/UX**: Beautiful, responsive design with dark/light theme support
-- **Service Showcase**: Detailed pages for all services including:
-  - Data Analytics & Insights
-  - Data Management Solutions
-  - Predictive Modeling & Forecasting
-  - Data Governance & Quality
-  - Reporting & Visualization
-  - Data Strategy Consulting
-  - Training & Support
-- **Industry Pages**: Dedicated pages for various industries (Healthcare, Finance, Retail, Manufacturing, Technology, Agriculture)
-- **Contact Form**: Integrated EmailJS contact form that sends emails directly to the company
-- **SEO Optimized**: Complete SEO setup with meta tags, Open Graph, structured data, and sitemap
-- **Live Chat**: Tawk.to integration for real-time customer support
-- **Privacy & Terms**: Complete Privacy Policy and Terms of Service pages
-
-## 🛠️ Tech Stack
-
-- **Framework**: React 18 with TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui (Radix UI primitives)
-- **Routing**: React Router DOM
-- **Animations**: Framer Motion
-- **Email Service**: EmailJS
-- **Live Chat**: Tawk.to
-- **Icons**: Lucide React
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm (or use [nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/Lantid-Creative/frontier-forge.git
-cd frontier-forge
+bun install
+cp deploy/env.example .env      # fill in DATABASE_*, SESSION_SECRET (32+ random chars), PUBLIC_ORIGIN=http://localhost:3000
+bun scripts/migrate.ts --admin you@example.com   # creates the tables, prints the first admin password
+bun scripts/seed.ts                               # pages, the 20 blog articles, the logo
+bun run dev
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+On Windows, if `bun run build` fails, use `node node_modules/vite/bin/vite.js build`.
 
-3. Start the development server:
-```bash
-npm run dev
-```
+## Where things live
 
-4. Open your browser and navigate to `http://localhost:5173` (or the port shown in terminal)
+| Path | What |
+| --- | --- |
+| `src/blocks/schema.ts` | Section types and their admin fields (pure data) |
+| `src/blocks/render.tsx` | How each section looks on the site |
+| `src/lib/site-settings.ts` | Default settings: menus, contact details, socials, colours, chat |
+| `src/routes/_authenticated/admin.*` | Admin screens |
+| `src/server/*` | Database, auth, mail, uploads, backups, newsletter (server only) |
+| `db/schema.sql` | Database tables (`bun scripts/migrate.ts` applies it) |
+| `scripts/seed-data/` | Starting content converted from the original React site |
+| `deploy/` | cPanel startup file, env example, nightly backup script, [deploy guide](deploy/README.md) |
 
-## 📁 Project Structure
+## Notes
 
-```
-frontier-forge/
-├── public/                 # Static assets
-│   ├── favicon.png         # Site favicon
-│   ├── robots.txt          # Search engine directives
-│   └── sitemap.xml         # Site map for SEO
-├── src/
-│   ├── components/         # React components
-│   │   ├── layout/         # Layout components (Navbar, Footer, Layout)
-│   │   ├── home/           # Homepage sections
-│   │   └── ui/             # Reusable UI components (shadcn/ui)
-│   ├── pages/              # Page components
-│   │   ├── services/      # Service detail pages
-│   │   └── industries/     # Industry-specific pages
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Utility functions
-│   └── main.tsx           # Application entry point
-├── index.html              # HTML template
-└── package.json            # Dependencies and scripts
-```
-
-## 🔧 Configuration
-
-### EmailJS Setup
-
-The contact form uses EmailJS to send emails. Configuration is in `src/pages/Contact.tsx`:
-
-- **Public Key**: `#`
-- **Service ID**: `#`
-- **Template ID**: `#`
-- **Recipient Email**: `#@gmail.com`
-
-### Tawk.to Chat Widget
-
-Live chat is configured in `index.html` with Tawk.to integration.
-
-## 📝 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm test` - Run tests
-
-## 🌍 SEO Features
-
-- Complete meta tags (title, description, keywords)
-- Open Graph tags for social media sharing
-- Twitter Card meta tags
-- Structured data (JSON-LD) for Organization schema
-- XML sitemap for search engines
-- Robots.txt configuration
-- Semantic HTML structure
-
-## 📧 Contact Information
-
-- **Email**: email@datafronteira.com or datafronteira@gmail.com
-- **Phone**: +234 704 130 0104
-- **Address**: No. 10 Durban Street, Wuse 2, Abuja, Nigeria
-- **Business Hours**: Monday – Friday: 9AM – 5PM (GMT)
-
-## 🔗 Social Media
-
-- [LinkedIn](https://www.linkedin.com/company/datafronteira/)
-- [Twitter/X](https://x.com/datafronteira)
-- [Instagram](https://www.instagram.com/datafronteira/)
-- [Facebook](https://web.facebook.com/people/Datafronteira/)
-- [YouTube](https://www.youtube.com/@datafronteira)
-- [Medium](https://medium.com/@datafronteira)
-- [TikTok](https://www.tiktok.com/@datafronteira)
-
-## 📄 License
-
-© 2026 DataFronteira Ltd. All rights reserved.
-
-## 🤝 Contributing
-
-This is a private project for DataFronteira Ltd. For inquiries, please contact email@datafronteira.com or datafronteira@gmail.com.
-
----
-
-Built with ❤️ by DataFronteira Ltd
+- **Newsletter**: sign-ups are kept in Admin → Newsletter by default. To send them to Mailchimp instead, paste the Mailchimp form URL in Settings → Chat, newsletter & analytics.
+- **Live chat**: the Tawk.to widget address is in the same Settings tab. Clear it to hide the chat bubble.
+- **Contact form**: messages go to Admin → Messages and are emailed to the "form notifications" address in Settings. EmailJS is no longer used.
