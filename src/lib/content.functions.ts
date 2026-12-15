@@ -10,6 +10,18 @@ export type Post = {
   id: string; slug: string; title: string; excerpt: string | null; content: string; cover_image: string | null;
   author_name: string | null; category: string | null; tags: string[]; published: boolean; published_at: string | null; updated_at: string;
 };
+export type EventRow = {
+  id: string; slug: string; title: string; description: string | null; cover_image: string | null; location: string | null;
+  starts_at: string; ends_at: string | null; registration_url: string | null; recording_url: string | null; slides_url: string | null;
+};
+export type DocumentRow = {
+  id: string; title: string; description: string | null; category: string | null; file_url: string; file_size: number | null;
+  mime_type: string | null; year: number | null; tags: string[]; created_at: string;
+};
+export type Publication = {
+  id: string; title: string; authors: string | null; abstract: string | null; year: number | null; category: string | null;
+  cover_image: string | null; file_url: string | null; external_url: string | null;
+};
 export type TeamMember = { id: string; name: string; role: string | null; bio: string | null; photo: string | null; linkedin: string | null };
 export type Partner = { id: string; name: string; logo: string | null; url: string | null };
 export type Page = { id: string; slug: string; title: string; meta_description: string | null; og_image: string | null; blocks: Block[]; published: boolean; updated_at: string };
@@ -17,8 +29,11 @@ export type Page = { id: string; slug: string; title: string; meta_description: 
 /** Data that dynamic blocks need, fetched together with the page so everything renders server-side. */
 export type BlockData = {
   posts?: Post[];
+  upcoming?: EventRow[];
+  past?: EventRow[];
   partners?: Partner[];
   team?: TeamMember[];
+  documents?: Record<string, DocumentRow[]>;
 };
 
 const POST_COLS = "id, slug, title, excerpt, cover_image, author_name, category, tags, published, published_at, updated_at";
@@ -48,6 +63,15 @@ async function latestPosts(limit: number) {
   return rows.map((r) => fromDb(r, ["published"], ["tags"]) as unknown as Post);
 }
 
+async function eventsSplit(limit: number) {
+  const upcoming = await query("SELECT * FROM events WHERE published = 1 AND deleted_at IS NULL AND starts_at >= UTC_TIMESTAMP() ORDER BY starts_at ASC LIMIT ?", [limit]);
+  const past = await query("SELECT * FROM events WHERE published = 1 AND deleted_at IS NULL AND starts_at < UTC_TIMESTAMP() ORDER BY starts_at DESC LIMIT ?", [limit]);
+  return {
+    upcoming: upcoming.map((r) => fromDb(r) as unknown as EventRow),
+    past: past.map((r) => fromDb(r) as unknown as EventRow),
+  };
+}
+
 async function resolveBlockData(blocks: Block[]): Promise<BlockData> {
   const data: BlockData = {};
   const visible = blocks.filter((b) => !b.hidden);
@@ -56,11 +80,27 @@ async function resolveBlockData(blocks: Block[]): Promise<BlockData> {
     const n = Math.max(...visible.filter((b) => b.type === "latestPosts").map((b) => Number(b.props.count) || 3));
     data.posts = await latestPosts(Math.min(n, 24));
   }
+  if (has("eventsBlock")) {
+    const n = Math.max(...visible.filter((b) => b.type === "eventsBlock").map((b) => Number(b.props.count) || 3));
+    Object.assign(data, await eventsSplit(Math.min(n, 12)));
+  }
   if (has("partnersStrip")) {
     data.partners = (await query("SELECT id, name, logo, url FROM partners WHERE deleted_at IS NULL ORDER BY sort_order, name")) as Partner[];
   }
   if (has("teamGrid")) {
     data.team = (await query("SELECT id, name, role, bio, photo, linkedin FROM team_members WHERE deleted_at IS NULL ORDER BY sort_order, name")) as TeamMember[];
+  }
+  // At most 10 different document lists per page, so one request can't trigger hundreds of queries.
+  for (const b of visible.filter((x) => x.type === "documentsList").slice(0, 10)) {
+    const cat = String(b.props.category ?? "").trim();
+    const limit = Number(b.props.limit) || 0;
+    data.documents ??= {};
+    if (data.documents[cat]) continue;
+    const rows = await query(
+      `SELECT * FROM documents WHERE published = 1 AND deleted_at IS NULL ${cat ? "AND category = ?" : ""} ORDER BY sort_order, created_at DESC ${limit ? "LIMIT " + Math.min(limit, 500) : ""}`,
+      cat ? [cat] : [],
+    );
+    data.documents[cat] = rows.map((r) => fromDb(r, [], ["tags"]) as unknown as DocumentRow);
   }
   return data;
 }
@@ -103,16 +143,37 @@ export const getPost = createServerFn({ method: "GET" })
     return post;
   });
 
+export const listEvents = createServerFn({ method: "GET" }).handler(async () => {
+  const rows = await query("SELECT * FROM events WHERE published = 1 AND deleted_at IS NULL ORDER BY starts_at DESC");
+  return rows.map((r) => fromDb(r) as unknown as EventRow);
+});
+
+export const listDocuments = createServerFn({ method: "GET" }).handler(async () => {
+  const rows = await query("SELECT * FROM documents WHERE published = 1 AND deleted_at IS NULL ORDER BY sort_order, year DESC, created_at DESC");
+  return rows.map((r) => fromDb(r, [], ["tags"]) as unknown as DocumentRow);
+});
+
+export const listPublications = createServerFn({ method: "GET" }).handler(async () => {
+  const rows = await query("SELECT * FROM publications WHERE published = 1 AND deleted_at IS NULL ORDER BY year DESC, created_at DESC");
+  return rows.map((r) => fromDb(r) as unknown as Publication);
+});
+
 export const searchSite = createServerFn({ method: "GET" })
   .inputValidator((input) => z.object({ q: z.string().trim().min(2).max(100) }).parse(input))
   .handler(async ({ data }) => {
     const like = `%${data.q.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
-    const [posts, pages] = await Promise.all([
+    const [posts, pubs, docs, pages, events] = await Promise.all([
       query<Row>(`SELECT id, title, slug, excerpt FROM blog_posts WHERE ${LIVE_POST} AND (title LIKE ? OR excerpt LIKE ? OR content LIKE ?) ORDER BY published_at DESC LIMIT 15`, [like, like, like]),
+      query<Row>("SELECT id, title, authors, year, file_url, external_url FROM publications WHERE published = 1 AND deleted_at IS NULL AND (title LIKE ? OR authors LIKE ? OR abstract LIKE ?) LIMIT 15", [like, like, like]),
+      query<Row>("SELECT id, title, description, file_url, category FROM documents WHERE published = 1 AND deleted_at IS NULL AND (title LIKE ? OR description LIKE ? OR category LIKE ?) LIMIT 25", [like, like, like]),
       query<Row>("SELECT slug, title, meta_description FROM pages WHERE published = 1 AND deleted_at IS NULL AND (title LIKE ? OR blocks LIKE ?) LIMIT 10", [like, like]),
+      query<Row>("SELECT id, title, starts_at FROM events WHERE published = 1 AND deleted_at IS NULL AND (title LIKE ? OR description LIKE ?) ORDER BY starts_at DESC LIMIT 10", [like, like]),
     ]);
     return {
       posts: posts.map((r) => fromDb(r)),
+      pubs: pubs.map((r) => fromDb(r)),
+      docs: docs.map((r) => fromDb(r)),
       pages: pages.map((r) => fromDb(r)),
+      events: events.map((r) => fromDb(r)),
     };
   });

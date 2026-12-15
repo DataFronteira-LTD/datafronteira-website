@@ -63,8 +63,11 @@ const TABS: { id: string; label: string; fields: F[] }[] = [
     ],
   },
   {
-    id: "listings", label: "Blog page", fields: [
-      { key: "blog_eyebrow", label: "Small label" }, { key: "blog_title", label: "Title" }, { key: "blog_subtitle", label: "Subtitle", type: "textarea" },
+    id: "listings", label: "Listing pages", fields: [
+      { key: "blog_eyebrow", label: "Blog — small label" }, { key: "blog_title", label: "Blog — title" }, { key: "blog_subtitle", label: "Blog — subtitle", type: "textarea" },
+      { key: "events_eyebrow", label: "Events — small label" }, { key: "events_title", label: "Events — title" }, { key: "events_subtitle", label: "Events — subtitle", type: "textarea" },
+      { key: "documents_eyebrow", label: "Resources — small label" }, { key: "documents_title", label: "Resources — title" }, { key: "documents_subtitle", label: "Resources — subtitle", type: "textarea" },
+      { key: "publications_eyebrow", label: "Publications — small label" }, { key: "publications_title", label: "Publications — title" }, { key: "publications_subtitle", label: "Publications — subtitle", type: "textarea" },
     ],
   },
   {

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { FileText, Image as ImageIcon, Mail, Pencil, Plus, Send } from "lucide-react";
+import { Calendar, FileText, FolderOpen, Image as ImageIcon, Mail, Pencil, Plus, Send } from "lucide-react";
 import { AdminPage } from "@/components/admin/AdminSidebar";
 import { adminStats } from "@/lib/admin.functions";
 import { useAuth } from "@/lib/use-auth";
@@ -15,6 +15,8 @@ function Dashboard() {
   const cards = [
     { label: "Pages", n: data?.pages, icon: FileText, to: "/admin/pages" },
     { label: "Blog posts", n: data?.posts, icon: Pencil, to: "/admin/posts" },
+    { label: "Resources", n: data?.documents, icon: FolderOpen, to: "/admin/documents" },
+    { label: "Events", n: data?.events, icon: Calendar, to: "/admin/events" },
     { label: "Unread messages", n: data?.unread, icon: Mail, to: "/admin/messages", hot: (data?.unread ?? 0) > 0 },
     { label: "Newsletter subscribers", n: data?.subscribers, icon: Send, to: "/admin/newsletter" },
     { label: "Media files", n: data?.media, icon: ImageIcon, to: "/admin/media" },
@@ -24,10 +26,12 @@ function Dashboard() {
       {isEditor && (
         <div className="mb-6 flex flex-wrap gap-2">
           <Link to="/admin/posts/$id" params={{ id: "new" }} className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:opacity-90"><Plus className="h-4 w-4" /> New blog post</Link>
+          <Link to="/admin/events" className="inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2 text-sm font-semibold hover:border-accent"><Calendar className="h-4 w-4" /> Add an event</Link>
+          <Link to="/admin/documents" className="inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2 text-sm font-semibold hover:border-accent"><FolderOpen className="h-4 w-4" /> Upload resources</Link>
           <Link to="/admin/pages" className="inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2 text-sm font-semibold hover:border-accent"><FileText className="h-4 w-4" /> Edit pages</Link>
         </div>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
           <Link key={c.label} to={c.to as never} className={`group rounded-2xl border bg-card p-5 transition hover:border-accent ${c.hot ? "border-accent/60" : ""}`}>
             <div className="flex items-center justify-between">

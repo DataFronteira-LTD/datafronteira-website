@@ -3,11 +3,11 @@ import { useServerFn } from "@tanstack/react-start";
 import { createContext, useContext, useState } from "react";
 import { toast } from "sonner";
 import { ICON_COMPONENTS } from "./icons";
-import { ArrowRight, Calendar, CheckCircle2, ChevronDown, Clock, Mail, MapPin, Phone, Quote, Send, Star, Video } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, ChevronDown, Clock, Download, FileText, Mail, MapPin, Phone, Quote, Send, Star, Video } from "lucide-react";
 import { submitContactMessage, subscribeNewsletter } from "@/lib/forms.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import type { Block } from "./schema";
-import type { BlockData, Post } from "@/lib/content.functions";
+import type { BlockData, DocumentRow, EventRow, Post } from "@/lib/content.functions";
 
 // ---------------------------------------------------------------- helpers
 type P = Record<string, unknown>;
@@ -555,6 +555,104 @@ function LatestPosts({ p }: { p: P }) {
   );
 }
 
+export function EventItem({ e, past }: { e: EventRow; past?: boolean }) {
+  const href = past ? (e.recording_url ? `/events#${e.slug}` : e.slides_url || "/events") : e.registration_url || "/events";
+  return (
+    <SmartLink to={href} className="glass group flex gap-5 rounded-2xl p-5 transition hover:border-accent/50">
+      {past ? (
+        e.cover_image ? <img src={e.cover_image} alt="" loading="lazy" className="h-20 w-28 shrink-0 rounded-xl object-cover" /> : <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><Video className="h-6 w-6" /></div>
+      ) : (
+        <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl bg-accent/10 text-accent">
+          <span className="text-xs font-semibold uppercase">{new Date(e.starts_at).toLocaleDateString("en-US", { month: "short" })}</span>
+          <span className="font-display text-2xl font-bold">{new Date(e.starts_at).getDate()}</span>
+        </div>
+      )}
+      <div className="min-w-0 flex-1">
+        <h3 className="font-display text-lg font-semibold leading-snug group-hover:text-accent">{e.title}</h3>
+        <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" />{fmtDate(e.starts_at)}</span>
+          {e.location && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{e.location}</span>}
+        </p>
+        {e.description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{e.description}</p>}
+        {past && e.recording_url && <span className="mt-2 inline-block text-xs font-semibold text-accent">Watch the recording →</span>}
+        {!past && e.registration_url && <span className="mt-2 inline-block text-xs font-semibold text-accent">Register →</span>}
+      </div>
+    </SmartLink>
+  );
+}
+
+function EventsBlock({ p }: { p: P }) {
+  const { data } = useContext(BlockCtx);
+  const n = Number(p.count) || 3;
+  const upcoming = (data.upcoming ?? []).slice(0, n);
+  const past = (data.past ?? []).slice(0, n);
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="reveal">
+          <div className="mb-5 flex items-center gap-3"><span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-accent" /><p className="text-sm font-semibold uppercase tracking-wider">Upcoming</p></div>
+          <div className="space-y-4">
+            {upcoming.map((e) => <EventItem key={e.id} e={e} />)}
+            {upcoming.length === 0 && <div className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No upcoming events right now — check back soon.</div>}
+          </div>
+        </div>
+        <div className="reveal">
+          <div className="mb-5 flex items-center gap-3"><Video className="h-4 w-4 text-muted-foreground" /><p className="text-sm font-semibold uppercase tracking-wider">Past sessions</p></div>
+          <div className="space-y-4">
+            {past.map((e) => <EventItem key={e.id} e={e} past />)}
+            {past.length === 0 && <div className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">Recordings of past webinars will appear here.</div>}
+          </div>
+        </div>
+      </div>
+      <div className="mt-12 text-center"><Link to={"/events" as never} className={BTN_ALT}>All events <ArrowRight className="h-4 w-4" /></Link></div>
+    </Section>
+  );
+}
+
+export function bytes(n?: number | null) {
+  if (!n) return "";
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 ** 2).toFixed(1)} MB`;
+}
+
+export function DocumentRowItem({ d }: { d: DocumentRow }) {
+  return (
+    <div className="flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between">
+      <div className="flex items-start gap-4">
+        <div className="rounded-xl bg-accent/10 p-3 text-accent"><FileText className="h-5 w-5" /></div>
+        <div>
+          <h3 className="font-display font-semibold">{d.title}</h3>
+          {d.description && <p className="mt-1 text-sm text-muted-foreground">{d.description}</p>}
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            {d.category && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent">{d.category}</span>}
+            {d.year && <span>{d.year}</span>}
+            {d.file_size ? <span>· {bytes(d.file_size)}</span> : null}
+          </div>
+        </div>
+      </div>
+      <a href={d.file_url} target="_blank" rel="noreferrer" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:opacity-90">
+        <Download className="h-4 w-4" /> Download
+      </a>
+    </div>
+  );
+}
+
+function DocumentsList({ p }: { p: P }) {
+  const { data } = useContext(BlockCtx);
+  const docs = data.documents?.[s(p.category).trim()] ?? [];
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className="glass reveal divide-y divide-border rounded-2xl">
+        {docs.map((d) => <DocumentRowItem key={d.id} d={d} />)}
+        {docs.length === 0 && <p className="p-8 text-center text-muted-foreground">Resources will appear here.</p>}
+      </div>
+    </Section>
+  );
+}
+
 function PartnersStrip({ p }: { p: P }) {
   const { data } = useContext(BlockCtx);
   const partners = data.partners ?? [];
@@ -690,7 +788,7 @@ function NewsletterSignup({ p }: { p: P }) {
 const RENDERERS: Record<string, React.ComponentType<{ p: P }>> = {
   heroSplit: HeroSplit, pageHero: PageHero, iconCards: IconCards, checklistSplit: ChecklistSplit, steps: Steps, stats: Stats,
   testimonials: Testimonials, faq: Faq, richText: RichTextBlock, imageText: ImageText, cta: Cta, video: VideoBlock, image: SingleImage,
-  latestPosts: LatestPosts, partnersStrip: PartnersStrip, teamGrid: TeamGrid, contactSection: ContactSection, newsletterSignup: NewsletterSignup,
+  latestPosts: LatestPosts, eventsBlock: EventsBlock, documentsList: DocumentsList, partnersStrip: PartnersStrip, teamGrid: TeamGrid, contactSection: ContactSection, newsletterSignup: NewsletterSignup,
 };
 
 export function BlockRenderer({ blocks, data, preview = false, selectedId, onSelect }: {

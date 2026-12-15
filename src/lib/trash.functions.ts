@@ -13,6 +13,9 @@ const KINDS = {
   pages: { label: "Page", title: "title" },
   blog_posts: { label: "Blog post", title: "title" },
   team_members: { label: "Team member", title: "name" },
+  events: { label: "Event", title: "title" },
+  documents: { label: "Resource", title: "title" },
+  publications: { label: "Publication", title: "title" },
   partners: { label: "Client", title: "name" },
 } as const;
 type Kind = keyof typeof KINDS;

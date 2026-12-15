@@ -27,11 +27,14 @@ export type CrudField = {
   /** For "file": also copy size/mime from the picked file into these columns. */
   sizeField?: string;
   mimeField?: string;
+  /** For "file": which files the picker offers, and whether a web link can be pasted instead. */
+  fileKind?: "image" | "video" | "document" | "all";
+  allowUrl?: boolean;
   half?: boolean;
 };
 
 type Row = Record<string, unknown>;
-type Table = "blog_posts" | "team_members" | "partners";
+type Table = "blog_posts" | "events" | "documents" | "publications" | "team_members" | "partners";
 
 function toLocalInput(v: unknown): string {
   if (!v) return "";
@@ -68,7 +71,9 @@ export function CrudForm({ fields, value, onChange }: { fields: CrudField[]; val
           case "image": return wrap(<ImageField value={str} onChange={(v) => set(f.name, v)} />);
           case "file":
             return wrap(
+              <div className="space-y-2">
               <FileField
+                kind={f.fileKind}
                 value={str}
                 onChange={(v) => set(f.name, v)}
                 onPicked={(m: PickedMedia) => onChange({
@@ -78,7 +83,9 @@ export function CrudForm({ fields, value, onChange }: { fields: CrudField[]; val
                   ...(f.mimeField ? { [f.mimeField]: m.mime } : {}),
                   ...(!value.title && m.name ? { title: m.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") } : {}),
                 })}
-              />,
+              />
+              {f.allowUrl && <Input value={str} placeholder="…or paste a link (https://youtube.com/…)" onChange={(e) => set(f.name, e.target.value)} />}
+              </div>,
             );
           case "datetime": return wrap(<Input type="datetime-local" value={toLocalInput(val)} onChange={(e) => set(f.name, e.target.value ? new Date(e.target.value).toISOString() : null)} />);
           case "number": return wrap(<Input type="number" value={str} onChange={(e) => set(f.name, e.target.value === "" ? null : Number(e.target.value))} />);

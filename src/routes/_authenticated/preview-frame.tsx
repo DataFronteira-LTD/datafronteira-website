@@ -37,7 +37,7 @@ function PreviewFrame() {
 
   // Re-fetch live data (posts, events, documents…) only when the dynamic sections change.
   useEffect(() => {
-    const dynamic = blocks.filter((b) => ["latestPosts", "partnersStrip", "teamGrid"].includes(b.type) && !b.hidden);
+    const dynamic = blocks.filter((b) => ["latestPosts", "eventsBlock", "partnersStrip", "teamGrid", "documentsList"].includes(b.type) && !b.hidden);
     const key = JSON.stringify(dynamic.map((b) => [b.type, b.props.count, b.props.category, b.props.limit]));
     if (key === dataKey.current) return;
     dataKey.current = key;

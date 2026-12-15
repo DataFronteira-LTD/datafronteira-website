@@ -81,7 +81,7 @@ function Menus() {
           <p className="text-sm font-semibold">Your pages</p>
           <p className="mb-3 text-xs text-muted-foreground">Copy a link into a menu item.</p>
           <ul className="space-y-1 text-sm">
-            {[...(pages ?? []).map((p) => ({ t: p.title, u: p.slug === "home" ? "/" : `/${p.slug}` })), { t: "Blog", u: "/blog" }, { t: "Search", u: "/search" }].map((x) => (
+            {[...(pages ?? []).map((p) => ({ t: p.title, u: p.slug === "home" ? "/" : `/${p.slug}` })), { t: "Blog", u: "/blog" }, { t: "Events & Webinars", u: "/events" }, { t: "Resources", u: "/resources" }, { t: "Publications", u: "/publications" }, { t: "Search", u: "/search" }].map((x) => (
               <li key={x.u}>
                 <button type="button" className="w-full truncate rounded px-2 py-1 text-left hover:bg-muted" title="Click to copy" onClick={() => { navigator.clipboard.writeText(x.u); toast.success(`Copied ${x.u}`); }}>
                   {x.t} <span className="text-xs text-muted-foreground">{x.u}</span>

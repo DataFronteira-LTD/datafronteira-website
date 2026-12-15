@@ -17,6 +17,18 @@ export const TABLES = {
     cols: { title: "text", slug: "slug", excerpt: "text", content: "html", cover_image: "text", author_name: "text", category: "text", tags: "tags", published: "bool", published_at: "datetime" },
     order: "COALESCE(published_at, created_at) DESC", bools: ["published"], json: ["tags"],
   },
+  events: {
+    cols: { title: "text", slug: "slug", description: "text", cover_image: "text", location: "text", starts_at: "datetime", ends_at: "datetime", registration_url: "text", recording_url: "text", slides_url: "text", published: "bool" },
+    order: "starts_at DESC", bools: ["published"],
+  },
+  documents: {
+    cols: { title: "text", description: "text", category: "text", file_url: "text", file_size: "int", mime_type: "text", year: "int", tags: "tags", sort_order: "int", published: "bool" },
+    order: "sort_order, created_at DESC", bools: ["published"], json: ["tags"], fileCols: ["file_url"],
+  },
+  publications: {
+    cols: { title: "text", authors: "text", abstract: "text", year: "int", category: "text", cover_image: "text", file_url: "text", external_url: "text", published: "bool" },
+    order: "year DESC, created_at DESC", bools: ["published"],
+  },
   team_members: {
     cols: { name: "text", role: "text", bio: "text", photo: "text", linkedin: "text", sort_order: "int" },
     order: "sort_order, name",
@@ -103,6 +115,7 @@ export const adminSave = createServerFn({ method: "POST" })
       if (isAuthor) { delete values.published_at; values.published = false; }
       if (values.content == null) values.content = "";
     }
+    if (data.table === "events" && !values.starts_at && !id) throw new Error("Please set a start date.");
 
     const label = String(values.title ?? values.name ?? data.row.title ?? data.row.name ?? "");
     if (id) {
@@ -171,9 +184,9 @@ export const listPostRevisions = createServerFn({ method: "POST" })
     });
   });
 
-/** Drag-and-drop ordering for team / clients. */
+/** Drag-and-drop ordering for team / clients / resources. */
 export const adminReorder = createServerFn({ method: "POST" })
-  .inputValidator((input) => z.object({ table: z.enum(["team_members", "partners"]), ids: z.array(z.string().uuid()).max(2000) }).parse(input))
+  .inputValidator((input) => z.object({ table: z.enum(["team_members", "partners", "documents"]), ids: z.array(z.string().uuid()).max(2000) }).parse(input))
   .handler(async ({ data }) => {
     await requireUser("editor");
     for (const [i, id] of data.ids.entries()) await exec(`UPDATE ${data.table} SET sort_order = ? WHERE id = ?`, [i, id]);
@@ -182,7 +195,7 @@ export const adminReorder = createServerFn({ method: "POST" })
 
 // ---------------------------------------------------------------- pages (block builder)
 const blockSchema = z.object({ id: z.string().max(40), type: z.string().max(60), hidden: z.boolean().optional(), props: z.record(z.string(), z.any()) });
-const RESERVED = ["admin", "auth", "api", "uploads", "blog", "search", "newsletter", "unsubscribe", "sitemap.xml", "reset-password", "forgot-password", "robots.txt"];
+const RESERVED = ["admin", "auth", "api", "uploads", "blog", "events", "publications", "resources", "search", "newsletter", "unsubscribe", "sitemap.xml", "reset-password", "forgot-password", "robots.txt"];
 
 const stripKeys = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(stripKeys)
@@ -353,6 +366,9 @@ async function findMediaUses(url: string): Promise<MediaUse[]> {
   await look("pages", ["blocks", "og_image"], "title", "Page", (r) => `/admin/pages/${r.id}`);
   await look("blog_posts", ["content", "cover_image"], "title", "Blog post", (r) => `/admin/posts/${r.id}`);
   await look("team_members", ["photo"], "name", "Team member", () => "/admin/team");
+  await look("events", ["cover_image", "slides_url", "recording_url", "description"], "title", "Event", () => "/admin/events");
+  await look("documents", ["file_url"], "title", "Resource", () => "/admin/documents");
+  await look("publications", ["file_url", "cover_image"], "title", "Publication", () => "/admin/publications");
   await look("partners", ["logo"], "name", "Client", () => "/admin/partners");
   const settings = await query<{ k: string }>("SELECT k FROM site_settings WHERE INSTR(v, ?) > 0", [url]);
   for (const s of settings) uses.push({ where: "Site settings", label: s.k === "nav" || s.k === "footer_columns" ? "Menus" : s.k.replace(/_/g, " "), link: s.k === "nav" || s.k === "footer_columns" ? "/admin/menus" : "/admin/settings" });
@@ -422,16 +438,18 @@ export const deleteSubscriber = createServerFn({ method: "POST" })
 export const adminStats = createServerFn({ method: "POST" }).handler(async () => {
   await requireUser("author");
   const count = async (sql: string) => Number((await one<{ n: number }>(sql))?.n ?? 0);
-  const [pages, posts, unread, subscribers, media] = await Promise.all([
+  const [pages, posts, documents, events, unread, subscribers, media] = await Promise.all([
     count("SELECT COUNT(*) n FROM pages WHERE deleted_at IS NULL"),
     count("SELECT COUNT(*) n FROM blog_posts WHERE deleted_at IS NULL"),
+    count("SELECT COUNT(*) n FROM documents WHERE deleted_at IS NULL"),
+    count("SELECT COUNT(*) n FROM events WHERE deleted_at IS NULL"),
     count("SELECT COUNT(*) n FROM contact_messages WHERE is_read = 0"),
     count("SELECT COUNT(*) n FROM newsletter_subscribers WHERE unsubscribed_at IS NULL AND confirmed_at IS NOT NULL"),
     count("SELECT COUNT(*) n FROM media"),
   ]);
   const recentMessages = (await query("SELECT id, name, subject, created_at, is_read FROM contact_messages ORDER BY created_at DESC LIMIT 5")).map((r) => fromDb(r, ["is_read"]));
   const recentPages = (await query("SELECT id, title, slug, updated_at FROM pages WHERE deleted_at IS NULL ORDER BY updated_at DESC LIMIT 5")).map((r) => fromDb(r));
-  return { pages, posts, unread, subscribers, media, recentMessages, recentPages };
+  return { pages, posts, documents, events, unread, subscribers, media, recentMessages, recentPages };
 });
 
 // ---------------------------------------------------------------- users

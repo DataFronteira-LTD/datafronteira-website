@@ -7,7 +7,7 @@ export const sitemapEntries = async () => {
   ]);
   return [
     ...pages.map((p) => ({ path: p.slug === "home" ? "/" : `/${p.slug}`, lastmod: p.updated_at })),
-    ...["/blog"].map((path) => ({ path, lastmod: null })),
+    ...["/blog", "/events", "/publications", "/resources"].map((path) => ({ path, lastmod: null })),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated_at })),
   ];
 };

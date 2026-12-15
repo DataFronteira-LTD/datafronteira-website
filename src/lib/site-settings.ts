@@ -90,6 +90,15 @@ export const DEFAULT_SETTINGS = {
   blog_title: "Insights & Resources",
   blog_eyebrow: "Our Blog",
   blog_subtitle: "Expert insights on data analytics, management, and business intelligence to help you make better decisions.",
+  events_title: "Webinars & Events",
+  events_eyebrow: "Learn With Us",
+  events_subtitle: "Live webinars, workshops and training sessions, plus recordings of past sessions.",
+  documents_title: "Free Resources",
+  documents_eyebrow: "Downloads",
+  documents_subtitle: "Guides, case studies, templates and reports you can download and use.",
+  publications_title: "Research & Publications",
+  publications_eyebrow: "Publications",
+  publications_subtitle: "White papers and research from the DataFronteira team.",
 
   // Google Analytics 4 measurement ID (G-XXXXXXX). Empty = no tracking.
   ga_id: "",

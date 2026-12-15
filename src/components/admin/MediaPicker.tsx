@@ -15,7 +15,7 @@ const ACCEPT: Record<Kind, string> = {
   image: "image/jpeg,image/png,image/gif,image/webp,image/avif",
   video: "video/mp4,video/webm,video/quicktime",
   document: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip",
-  all: "image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.mp3",
+  all: "image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.mp3,.m4a,.wav",
 };
 
 export type PickedMedia = { url: string; mime: string | null; name: string | null; size: number | null; alt?: string | null };

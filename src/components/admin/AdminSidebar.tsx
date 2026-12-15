@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  ExternalLink, FileText, Handshake, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu as MenuIcon,
+  BookOpen, Calendar, ExternalLink, FileText, FolderOpen, Handshake, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu as MenuIcon,
   Palette, Pencil, Send, UserCog, Users, UserSquare, X, ListTree, Trash2, Waypoints, History, DatabaseBackup,
 } from "lucide-react";
 import { useState } from "react";
@@ -24,6 +24,9 @@ const groups: { title: string; items: Item[] }[] = [
     title: "Content",
     items: [
       { to: "/admin/posts", icon: Pencil, label: "Blog Posts" },
+      { to: "/admin/events", icon: Calendar, label: "Events & Webinars", min: "editor" },
+      { to: "/admin/documents", icon: FolderOpen, label: "Resources", min: "editor" },
+      { to: "/admin/publications", icon: BookOpen, label: "Publications", min: "editor" },
       { to: "/admin/team", icon: UserSquare, label: "Team", min: "editor" },
       { to: "/admin/partners", icon: Handshake, label: "Clients & Partners", min: "editor" },
       { to: "/admin/trash", icon: Trash2, label: "Trash", min: "editor" },
