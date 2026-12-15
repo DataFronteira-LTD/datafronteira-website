@@ -5,6 +5,7 @@ import { PostCard, Rich } from "@/blocks/render";
 import { getPost, listPosts } from "@/lib/content.functions";
 import { useAuth } from "@/lib/use-auth";
 import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
+import { longDate } from "@/lib/dates";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -69,7 +70,7 @@ function BlogPost() {
             <h1 className="mb-6 text-balance font-display text-4xl font-bold leading-tight md:text-5xl">{post.title}</h1>
             <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{post.author_name || "DataFronteira Team"}</span>
-              {post.published_at && <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{new Date(post.published_at).toLocaleDateString(undefined, { dateStyle: "long" })}</span>}
+              {post.published_at && <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{longDate(post.published_at)}</span>}
               <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{minutes} min read</span>
             </div>
           </div>

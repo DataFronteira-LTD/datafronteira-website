@@ -8,6 +8,7 @@ import { submitContactMessage, subscribeNewsletter } from "@/lib/forms.functions
 import { useSiteSettings } from "@/lib/use-site-settings";
 import type { Block } from "./schema";
 import type { BlockData, DocumentRow, EventRow, Post } from "@/lib/content.functions";
+import { dayOfMonth, monthShort, shortDate } from "@/lib/dates";
 
 // ---------------------------------------------------------------- helpers
 type P = Record<string, unknown>;
@@ -100,7 +101,7 @@ export function videoEmbed(url: string): { kind: "iframe" | "file"; src: string 
   return { kind: "file", src: url };
 }
 
-const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const fmtDate = (d: string) => shortDate(d);
 
 // ---------------------------------------------------------------- forms (shared)
 function useFormSubmit<T extends Record<string, string>>(fn: (args: { data: T }) => Promise<unknown>, initial: T, okMsg: string) {
@@ -563,8 +564,8 @@ export function EventItem({ e, past }: { e: EventRow; past?: boolean }) {
         e.cover_image ? <img src={e.cover_image} alt="" loading="lazy" className="h-20 w-28 shrink-0 rounded-xl object-cover" /> : <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><Video className="h-6 w-6" /></div>
       ) : (
         <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl bg-accent/10 text-accent">
-          <span className="text-xs font-semibold uppercase">{new Date(e.starts_at).toLocaleDateString("en-US", { month: "short" })}</span>
-          <span className="font-display text-2xl font-bold">{new Date(e.starts_at).getDate()}</span>
+          <span className="text-xs font-semibold uppercase">{monthShort(e.starts_at)}</span>
+          <span className="font-display text-2xl font-bold">{dayOfMonth(e.starts_at)}</span>
         </div>
       )}
       <div className="min-w-0 flex-1">

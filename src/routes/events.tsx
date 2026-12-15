@@ -7,6 +7,7 @@ import { ListingHeader } from "@/components/site/ListingHeader";
 import { listEvents } from "@/lib/content.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
+import { longDate } from "@/lib/dates";
 
 export const Route = createFileRoute("/events")({
   loader: () => listEvents(),
@@ -71,7 +72,7 @@ function EventsPage() {
               {e.cover_image && <img src={e.cover_image} alt="" loading="lazy" className="mb-4 aspect-square w-full rounded-lg object-cover" />}
               <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 <Calendar className="mr-1 inline h-3.5 w-3.5" />
-                {new Date(e.starts_at).toLocaleDateString(undefined, { dateStyle: "long" })}
+                {longDate(e.starts_at)}
               </p>
               <h2 className="mt-3 font-display text-xl font-bold">{e.title}</h2>
               {e.location && <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="h-3.5 w-3.5" /> {e.location}</p>}

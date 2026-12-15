@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, Calendar, FileText, FolderOpen, LayoutTemplate, Search as SearchIcon } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { searchSite } from "@/lib/content.functions";
+import { longDate } from "@/lib/dates";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => ({ q: typeof s.q === "string" && s.q ? s.q : undefined }),
@@ -87,7 +88,7 @@ function SearchPage() {
             {data.events.map((e) => (
               <li key={str(e.id)} className="glass rounded-xl p-5">
                 <Link to="/events" className="font-semibold hover:text-accent">{str(e.title)}</Link>
-                <p className="mt-1 text-sm text-muted-foreground">{new Date(str(e.starts_at)).toLocaleDateString(undefined, { dateStyle: "long" })}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{longDate(str(e.starts_at))}</p>
               </li>
             ))}
           </Section>
