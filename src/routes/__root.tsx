@@ -6,6 +6,7 @@ import { themeCss, DEFAULT_SETTINGS, validGaId, validTawkUrl, type SiteSettings 
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { applyTheme } from "@/components/site/ThemeToggle";
+import { CONSENT_KEY, CookieBanner, needsConsent } from "@/components/site/CookieBanner";
 
 // Runs before the page paints: marks JS as available (for scroll animations) and applies the
 // visitor's light/dark choice on public pages, so there's no flash of the wrong theme.
@@ -75,15 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       styles: [{ children: themeCss(s) }],
       scripts: [
         { children: THEME_BOOT },
-        ...(tawk
-          ? [{ children: `if(!/^\\/(admin|auth|preview-frame)/.test(location.pathname)){window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();var s1=document.createElement('script');s1.async=true;s1.src=${JSON.stringify(tawk)};s1.charset='UTF-8';s1.setAttribute('crossorigin','*');document.head.appendChild(s1)}` }]
-          : []),
-        ...(ga
-          ? [
-              { src: `https://www.googletagmanager.com/gtag/js?id=${ga}`, async: true },
-              { children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());if(!/^\\/(admin|auth|preview-frame|reset-password|forgot-password|unsubscribe)/.test(location.pathname))gtag('config','${ga}',{page_location:location.origin+location.pathname});` },
-            ]
-          : []),
+        ...(tawk || ga ? [{ children: trackersScript(ga, tawk, needsConsent(s)) }] : []),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -108,6 +101,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/**
+ * Defines window.__dfTrackers() (loads Google Analytics and the Tawk.to chat) and runs it straight away
+ * unless the cookie notice is on and the visitor hasn't clicked "Accept" yet.
+ */
+function trackersScript(ga: string | null, tawk: string | null, askFirst: boolean) {
+  const staffPages = "/^\\/(admin|auth|preview-frame|reset-password|forgot-password|unsubscribe)/";
+  return `(function(){window.__dfTrackers=function(){if(window.__dfOn)return;window.__dfOn=1;var p=location.pathname;${
+    tawk ? `if(!/^\\/(admin|auth|preview-frame)/.test(p)){window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();var s1=document.createElement('script');s1.async=true;s1.src=${JSON.stringify(tawk)};s1.charset='UTF-8';s1.setAttribute('crossorigin','*');document.head.appendChild(s1)}` : ""
+  }${
+    ga ? `if(!${staffPages}.test(p)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${ga}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${ga}',{page_location:location.origin+p})}` : ""
+  }};var c=null;try{c=localStorage.getItem('${CONSENT_KEY}')}catch(e){}if(!${askFirst ? 1 : 0}||c==='all')window.__dfTrackers()})();`;
+}
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -125,6 +131,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <CookieBanner />
       <Toaster />
     </QueryClientProvider>
   );

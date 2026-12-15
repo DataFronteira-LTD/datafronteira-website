@@ -34,3 +34,18 @@ tar -czf "$OUT/df-uploads-$STAMP.tar.gz.part" -C "$(dirname "$UPLOADS")" "$(base
 mv "$OUT/df-uploads-$STAMP.tar.gz.part" "$OUT/df-uploads-$STAMP.tar.gz"
 
 find "$OUT" -maxdepth 1 -name 'df-*' -mtime +$KEEP_DAYS -delete
+
+# Copy the newest backup off this server: Google Drive if an admin connected it (Admin → Backups),
+# otherwise by email. The website does the work; this asks it to start and waits until it's done
+# (the polling also keeps the app awake during a long upload). Failures are emailed by the site.
+SITE=$(env_get PUBLIC_ORIGIN || true)
+SITE=${SITE:-https://datafronteira.com}
+SECRET=$(env_get CRON_SECRET || true)
+if [ -n "$SECRET" ]; then
+  curl -s -m 60 -X POST -H "Authorization: Bearer $SECRET" "$SITE/api/cron/offsite" > /dev/null || true
+  for _ in $(seq 1 360); do   # up to 2 hours
+    sleep 20
+    STATUS=$(curl -s -m 60 -H "Authorization: Bearer $SECRET" "$SITE/api/cron/offsite" || true)
+    case "$STATUS" in *'"running":false'*) break ;; esac
+  done
+fi

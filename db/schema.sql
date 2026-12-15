@@ -299,3 +299,33 @@ ALTER TABLE users MODIFY COLUMN totp_secret VARCHAR(255) NULL;
 
 -- ---------------------------------------------------------------- DataFronteira
 ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS category VARCHAR(100) NULL;
+
+-- Private server-side state (Google Drive connection, backup/alert status, security policy).
+-- Never sent to the browser as a whole; secrets inside are encrypted with SESSION_SECRET.
+CREATE TABLE IF NOT EXISTS system_state (
+  k VARCHAR(100) NOT NULL PRIMARY KEY,
+  v LONGTEXT NOT NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Browsers each staff member has signed in from (for "new sign-in" alert emails).
+CREATE TABLE IF NOT EXISTS known_devices (
+  user_id CHAR(36) NOT NULL,
+  device_hash CHAR(64) NOT NULL,
+  ip VARCHAR(64) NULL,
+  user_agent VARCHAR(400) NULL,
+  first_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, device_hash),
+  CONSTRAINT known_devices_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Server errors (HTTP 5xx), so the hourly health check can warn the admins.
+CREATE TABLE IF NOT EXISTS server_errors (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  path VARCHAR(500) NOT NULL,
+  status SMALLINT NOT NULL,
+  message VARCHAR(500) NULL,
+  KEY server_errors_at (at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

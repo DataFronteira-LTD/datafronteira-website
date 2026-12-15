@@ -16,7 +16,9 @@ function transport() {
 
 let shared: ReturnType<typeof transport> | undefined;
 
-type MailOpts = { to: string; subject: string; text: string; html?: string; replyTo?: string; headers?: Record<string, string>; from?: string };
+type MailOpts = { to: string; subject: string; text: string; html?: string; replyTo?: string; headers?: Record<string, string>; from?: string;
+  attachments?: { filename: string; path?: string; content?: string | Buffer; contentType?: string }[];
+};
 
 export async function sendMail(opts: MailOpts) {
   return (await sendMailOrError(opts)) === null;

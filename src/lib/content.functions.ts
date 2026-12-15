@@ -116,7 +116,7 @@ export const getPage = createServerFn({ method: "GET" })
     if (!Array.isArray(page.blocks)) page.blocks = [];
     if (!page.published) {
       const user = await getSessionUser();
-      if (!user) return null;
+      if (!user || user.needs2fa) return null;
     }
     return { page, blockData: await resolveBlockData(page.blocks) };
   });
@@ -139,7 +139,10 @@ export const getPost = createServerFn({ method: "GET" })
     const post = fromDb(row, ["published"], ["tags"]) as unknown as Post;
     const scheduled = post.published_at && new Date(post.published_at).getTime() > Date.now();
     // Drafts and scheduled posts are only visible to signed-in staff (for previewing).
-    if ((!post.published || scheduled) && !(await getSessionUser())) return null;
+    if (!post.published || scheduled) {
+      const user = await getSessionUser();
+      if (!user || user.needs2fa) return null;
+    }
     return post;
   });
 

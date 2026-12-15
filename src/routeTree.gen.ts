@@ -26,10 +26,13 @@ import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
 import { Route as NewsletterConfirmRouteImport } from './routes/newsletter.confirm'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiUnsubscribeRouteImport } from './routes/api/unsubscribe'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as AuthenticatedPreviewFrameRouteImport } from './routes/_authenticated/preview-frame'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as ApiCronOffsiteRouteImport } from './routes/api/cron/offsite'
 import { Route as ApiCronNewsletterRouteImport } from './routes/api/cron/newsletter'
+import { Route as ApiCronMaintenanceRouteImport } from './routes/api/cron/maintenance'
 import { Route as ApiAdminUploadRouteImport } from './routes/api/admin/upload'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedAdminTrashRouteImport } from './routes/_authenticated/admin.trash'
@@ -49,6 +52,8 @@ import { Route as AuthenticatedAdminActivityRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminAccountRouteImport } from './routes/_authenticated/admin.account'
 import { Route as AuthenticatedAdminPostsIndexRouteImport } from './routes/_authenticated/admin.posts.index'
 import { Route as AuthenticatedAdminPagesIndexRouteImport } from './routes/_authenticated/admin.pages.index'
+import { Route as ApiAdminGoogleStartRouteImport } from './routes/api/admin/google/start'
+import { Route as ApiAdminGoogleCallbackRouteImport } from './routes/api/admin/google/callback'
 import { Route as ApiAdminBackupNameRouteImport } from './routes/api/admin/backup/$name'
 import { Route as AuthenticatedAdminPostsIdRouteImport } from './routes/_authenticated/admin.posts.$id'
 import { Route as AuthenticatedAdminPagesIdRouteImport } from './routes/_authenticated/admin.pages.$id'
@@ -137,6 +142,11 @@ const ApiUnsubscribeRoute = ApiUnsubscribeRouteImport.update({
   path: '/api/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedPreviewFrameRoute =
   AuthenticatedPreviewFrameRouteImport.update({
     id: '/preview-frame',
@@ -153,9 +163,19 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const ApiCronOffsiteRoute = ApiCronOffsiteRouteImport.update({
+  id: '/api/cron/offsite',
+  path: '/api/cron/offsite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronNewsletterRoute = ApiCronNewsletterRouteImport.update({
   id: '/api/cron/newsletter',
   path: '/api/cron/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronMaintenanceRoute = ApiCronMaintenanceRouteImport.update({
+  id: '/api/cron/maintenance',
+  path: '/api/cron/maintenance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminUploadRoute = ApiAdminUploadRouteImport.update({
@@ -266,6 +286,16 @@ const AuthenticatedAdminPagesIndexRoute =
     path: '/pages/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiAdminGoogleStartRoute = ApiAdminGoogleStartRouteImport.update({
+  id: '/api/admin/google/start',
+  path: '/api/admin/google/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminGoogleCallbackRoute = ApiAdminGoogleCallbackRouteImport.update({
+  id: '/api/admin/google/callback',
+  path: '/api/admin/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminBackupNameRoute = ApiAdminBackupNameRouteImport.update({
   id: '/api/admin/backup/$name',
   path: '/api/admin/backup/$name',
@@ -298,6 +328,7 @@ export interface FileRoutesByFullPath {
   '/unsubscribe': typeof UnsubscribeRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -320,11 +351,15 @@ export interface FileRoutesByFullPath {
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/cron/newsletter': typeof ApiCronNewsletterRoute
+  '/api/cron/offsite': typeof ApiCronOffsiteRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
+  '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
   '/admin/pages/': typeof AuthenticatedAdminPagesIndexRoute
   '/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -341,6 +376,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -363,11 +399,15 @@ export interface FileRoutesByTo {
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/cron/newsletter': typeof ApiCronNewsletterRoute
+  '/api/cron/offsite': typeof ApiCronOffsiteRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
+  '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
   '/admin/pages': typeof AuthenticatedAdminPagesIndexRoute
   '/admin/posts': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -387,6 +427,7 @@ export interface FileRoutesById {
   '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -409,11 +450,15 @@ export interface FileRoutesById {
   '/_authenticated/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/cron/newsletter': typeof ApiCronNewsletterRoute
+  '/api/cron/offsite': typeof ApiCronOffsiteRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/_authenticated/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
+  '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
   '/_authenticated/admin/pages/': typeof AuthenticatedAdminPagesIndexRoute
   '/_authenticated/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -433,6 +478,7 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/admin'
     | '/preview-frame'
+    | '/api/health'
     | '/api/unsubscribe'
     | '/blog/$slug'
     | '/newsletter/confirm'
@@ -455,11 +501,15 @@ export interface FileRouteTypes {
     | '/admin/trash'
     | '/admin/users'
     | '/api/admin/upload'
+    | '/api/cron/maintenance'
     | '/api/cron/newsletter'
+    | '/api/cron/offsite'
     | '/admin/'
     | '/admin/pages/$id'
     | '/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/google/callback'
+    | '/api/admin/google/start'
     | '/admin/pages/'
     | '/admin/posts/'
   fileRoutesByTo: FileRoutesByTo
@@ -476,6 +526,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/unsubscribe'
     | '/preview-frame'
+    | '/api/health'
     | '/api/unsubscribe'
     | '/blog/$slug'
     | '/newsletter/confirm'
@@ -498,11 +549,15 @@ export interface FileRouteTypes {
     | '/admin/trash'
     | '/admin/users'
     | '/api/admin/upload'
+    | '/api/cron/maintenance'
     | '/api/cron/newsletter'
+    | '/api/cron/offsite'
     | '/admin'
     | '/admin/pages/$id'
     | '/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/google/callback'
+    | '/api/admin/google/start'
     | '/admin/pages'
     | '/admin/posts'
   id:
@@ -521,6 +576,7 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/_authenticated/admin'
     | '/_authenticated/preview-frame'
+    | '/api/health'
     | '/api/unsubscribe'
     | '/blog/$slug'
     | '/newsletter/confirm'
@@ -543,11 +599,15 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/trash'
     | '/_authenticated/admin/users'
     | '/api/admin/upload'
+    | '/api/cron/maintenance'
     | '/api/cron/newsletter'
+    | '/api/cron/offsite'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/pages/$id'
     | '/_authenticated/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/google/callback'
+    | '/api/admin/google/start'
     | '/_authenticated/admin/pages/'
     | '/_authenticated/admin/posts/'
   fileRoutesById: FileRoutesById
@@ -565,14 +625,19 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  ApiHealthRoute: typeof ApiHealthRoute
   ApiUnsubscribeRoute: typeof ApiUnsubscribeRoute
   BlogSlugRoute: typeof BlogSlugRoute
   NewsletterConfirmRoute: typeof NewsletterConfirmRoute
   UploadsSplatRoute: typeof UploadsSplatRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminUploadRoute: typeof ApiAdminUploadRoute
+  ApiCronMaintenanceRoute: typeof ApiCronMaintenanceRoute
   ApiCronNewsletterRoute: typeof ApiCronNewsletterRoute
+  ApiCronOffsiteRoute: typeof ApiCronOffsiteRoute
   ApiAdminBackupNameRoute: typeof ApiAdminBackupNameRoute
+  ApiAdminGoogleCallbackRoute: typeof ApiAdminGoogleCallbackRoute
+  ApiAdminGoogleStartRoute: typeof ApiAdminGoogleStartRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -696,6 +761,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/preview-frame': {
       id: '/_authenticated/preview-frame'
       path: '/preview-frame'
@@ -717,11 +789,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/cron/offsite': {
+      id: '/api/cron/offsite'
+      path: '/api/cron/offsite'
+      fullPath: '/api/cron/offsite'
+      preLoaderRoute: typeof ApiCronOffsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/newsletter': {
       id: '/api/cron/newsletter'
       path: '/api/cron/newsletter'
       fullPath: '/api/cron/newsletter'
       preLoaderRoute: typeof ApiCronNewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/maintenance': {
+      id: '/api/cron/maintenance'
+      path: '/api/cron/maintenance'
+      fullPath: '/api/cron/maintenance'
+      preLoaderRoute: typeof ApiCronMaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/upload': {
@@ -857,6 +943,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPagesIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/admin/google/start': {
+      id: '/api/admin/google/start'
+      path: '/api/admin/google/start'
+      fullPath: '/api/admin/google/start'
+      preLoaderRoute: typeof ApiAdminGoogleStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/google/callback': {
+      id: '/api/admin/google/callback'
+      path: '/api/admin/google/callback'
+      fullPath: '/api/admin/google/callback'
+      preLoaderRoute: typeof ApiAdminGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/backup/$name': {
       id: '/api/admin/backup/$name'
       path: '/api/admin/backup/$name'
@@ -959,14 +1059,19 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  ApiHealthRoute: ApiHealthRoute,
   ApiUnsubscribeRoute: ApiUnsubscribeRoute,
   BlogSlugRoute: BlogSlugRoute,
   NewsletterConfirmRoute: NewsletterConfirmRoute,
   UploadsSplatRoute: UploadsSplatRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminUploadRoute: ApiAdminUploadRoute,
+  ApiCronMaintenanceRoute: ApiCronMaintenanceRoute,
   ApiCronNewsletterRoute: ApiCronNewsletterRoute,
+  ApiCronOffsiteRoute: ApiCronOffsiteRoute,
   ApiAdminBackupNameRoute: ApiAdminBackupNameRoute,
+  ApiAdminGoogleCallbackRoute: ApiAdminGoogleCallbackRoute,
+  ApiAdminGoogleStartRoute: ApiAdminGoogleStartRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createUserAdmin, deleteUserAdmin, listUsers, updateUserAdmin } from "@/lib/admin.functions";
+import { getSecurityPolicy, saveSecurityPolicy } from "@/lib/safety.functions";
 import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({ component: Users });
@@ -51,6 +52,7 @@ function Users() {
       <div className="mb-4 grid gap-2 text-xs text-muted-foreground md:grid-cols-3">
         {ROLES.map((r) => <div key={r.v} className="rounded-lg border bg-card p-3"><strong className="text-foreground">{r.l}:</strong> {r.d}</div>)}
       </div>
+      <SignInSecurity />
       <div className="divide-y rounded-2xl border bg-card">
         {data?.map((u) => (
           <div key={u.id} className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
@@ -101,5 +103,47 @@ function Users() {
         </DialogContent>
       </Dialog>
     </AdminPage>
+  );
+}
+
+const POLICY = [
+  { v: "off", l: "Optional for everyone" },
+  { v: "admin", l: "Required for Admins" },
+  { v: "editor", l: "Required for Admins and Editors" },
+  { v: "all", l: "Required for everyone" },
+] as const;
+
+function SignInSecurity() {
+  const get = useServerFn(getSecurityPolicy);
+  const save = useServerFn(saveSecurityPolicy);
+  const qc = useQueryClient();
+  const { data } = useQuery({ queryKey: ["security-policy"], queryFn: () => get() });
+  if (!data) return null;
+  const update = async (next: typeof data) => {
+    try {
+      await save({ data: next });
+      toast.success("Saved");
+      qc.invalidateQueries({ queryKey: ["security-policy"] });
+      qc.invalidateQueries({ queryKey: ["me"] });
+    } catch (e) { toast.error((e as Error).message); }
+  };
+  return (
+    <div className="mb-6 grid gap-4 rounded-2xl border bg-card p-5 md:grid-cols-2">
+      <div>
+        <Label>Two-step login (code from a phone app)</Label>
+        <Select value={data.require_2fa} onValueChange={(v) => update({ ...data, require_2fa: v as typeof data.require_2fa })}>
+          <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+          <SelectContent>{POLICY.map((p) => <SelectItem key={p.v} value={p.v}>{p.l}</SelectItem>)}</SelectContent>
+        </Select>
+        <p className="mt-1 text-xs text-muted-foreground">When required, people without it are sent to My Account to set it up before they can use the dashboard.</p>
+      </div>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <Label>Email people when they sign in from a new browser</Label>
+          <p className="mt-1 text-xs text-muted-foreground">Helps everyone notice if their password is being used by someone else.</p>
+        </div>
+        <Switch checked={data.signin_alerts} onCheckedChange={(v) => update({ ...data, signin_alerts: v })} />
+      </div>
+    </div>
   );
 }

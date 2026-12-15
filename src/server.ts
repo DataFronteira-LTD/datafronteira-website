@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { findRedirect } from "./server/redirects.server";
+import { recordServerError } from "./server/errors.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -151,9 +152,11 @@ export default {
       if (early) return withSecurityHeaders(request, early);
       const handler = await getServerEntry();
       const response = await legacyRedirect(request, await handler.fetch(request, env, ctx));
+      if (response.status >= 500) recordServerError(new URL(request.url).pathname, response.status);
       return withSecurityHeaders(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
+      recordServerError(new URL(request.url).pathname, 500, (error as Error)?.message);
       return withSecurityHeaders(request, brandedErrorResponse());
     }
   },

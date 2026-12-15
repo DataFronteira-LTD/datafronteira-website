@@ -36,9 +36,14 @@ If `db/schema.sql` changed, run `bun scripts/migrate.ts` with `.env` pointing at
 ```
 45 2 * * *   /bin/bash $HOME/df-backup.sh >/dev/null 2>&1
 */5 * * * *  curl -s -H "Authorization: Bearer <CRON_SECRET>" https://datafronteira.com/api/cron/newsletter >/dev/null
+7 * * * *    curl -s -m 120 -H "Authorization: Bearer <CRON_SECRET>" https://datafronteira.com/api/cron/maintenance >/dev/null
 ```
 
-- **Backups**: `deploy/df-backup.sh` (copied to `~/df-backup.sh`) dumps the database and archives `~/df-uploads` into `~/backups/datafronteira` every night and keeps 14 days. Admins can download them under **Admin → Backups**. Keep an off-server copy now and then.
+- **Backups**: `deploy/df-backup.sh` (copied to `~/df-backup.sh`) dumps the database and archives `~/df-uploads` into `~/backups/datafronteira` every night and keeps 14 days. Admins can download them under **Admin → Backups**.
+- **Off-server copy**: after each backup the script asks the site to copy it off the server (`/api/cron/offsite`): to **Google Drive** once an admin connects it under Admin → Backups (step-by-step guide on that page; scope `drive.file`, so the site only sees its own files; keeps 30 database copies + 4 weekly file archives), otherwise — or if Drive fails — **by email** to the backup address (default: first admin). Failures are emailed to the alert address.
+- **Health check**: the hourly `/api/cron/maintenance` job checks the https certificate, backup age, off-server copy, hosting storage and server errors, and emails the alert address (at most once a day per problem). `/api/health` returns 200 when the site and database work — point a free uptime monitor (e.g. UptimeRobot) at it.
+- **Sign-in security**: Admin → Users sets whether 2-step login is required (per role) and whether staff get "new sign-in" emails. My Account lists active sessions with "Sign out all other devices".
+- **Cookie notice**: Google Analytics and the Tawk.to chat only load after a visitor clicks Accept (Settings → Chat, newsletter & analytics).
 - **Newsletter**: sends queued emails in batches (`NEWSLETTER_BATCH`, default 25) up to `NEWSLETTER_HOURLY_LIMIT` (default 300) per hour. The admin page also sends batches while it is open.
 
 ## Restoring a backup

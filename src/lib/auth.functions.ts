@@ -1,13 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { exec, one } from "@/server/db.server";
+import { exec, one, query } from "@/server/db.server";
 import {
-  clientIp, dummyHash, createSession, destroyOtherSessions, destroySession, forgive, getSessionUser, hashPassword,
+  clientIp, currentSessionHash, dummyHash, createSession, destroyOtherSessions, destroySession, forgive, getSessionUser, hashPassword,
   loginLimits, newToken, rateLimit, requireUser, sha256, validatePasswordStrength, verifyPassword,
 } from "@/server/auth.server";
 import { sendMail } from "@/server/mail.server";
 import { siteOrigin } from "@/server/newsletter.server";
 import { logActivity } from "@/server/activity.server";
+import { describeAgent, noteSignIn } from "@/server/signin-alerts.server";
+import { roleNeeds2fa, securityPolicy } from "@/server/security-policy.server";
 import { newRecoveryCodes, newTotpSecret, openSecret, otpauthUrl, sealSecret, verifyTotp } from "@/server/totp.server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import QRCode from "qrcode";
@@ -78,6 +80,7 @@ export const login = createServerFn({ method: "POST" })
     if (user.totp_enabled) return { ok: false, twoFactor: true, ticket: makeTicket(user.id) };
     await createSession(user.id);
     await exec("UPDATE users SET last_login_at = UTC_TIMESTAMP() WHERE id = ?", [user.id]);
+    await noteSignIn({ id: user.id, email });
     logActivity({ id: user.id, email, display_name: user.display_name }, "signed in", null, null, null);
     return { ok: true, twoFactor: false, ticket: null as string | null };
   });
@@ -98,19 +101,20 @@ export const loginSecondStep = createServerFn({ method: "POST" })
     await forgive(attempts);
     await createSession(userId);
     await exec("UPDATE users SET last_login_at = UTC_TIMESTAMP() WHERE id = ?", [userId]);
+    await noteSignIn({ id: userId, email: u.email });
     logActivity({ id: userId, email: u.email, display_name: u.display_name }, how === "recovery" ? "signed in (recovery code)" : "signed in", null, null, null);
     return { ok: true };
   });
 
 // ---------------------------------------------------------------- two-step login setup (My Account)
 export const twoFactorStatus = createServerFn({ method: "POST" }).handler(async () => {
-  const me = await requireUser();
+  const me = await requireUser("author", { allowWithout2fa: true });
   const u = await one<{ totp_enabled: number; recovery_codes: string | null }>("SELECT totp_enabled, recovery_codes FROM users WHERE id = ?", [me.id]);
   return { enabled: !!u?.totp_enabled, recoveryLeft: u?.recovery_codes ? (JSON.parse(u.recovery_codes) as string[]).length : 0 };
 });
 
 export const twoFactorBegin = createServerFn({ method: "POST" }).handler(async () => {
-  const me = await requireUser();
+  const me = await requireUser("author", { allowWithout2fa: true });
   const u = await one<{ totp_enabled: number }>("SELECT totp_enabled FROM users WHERE id = ?", [me.id]);
   if (u?.totp_enabled) throw new Error("Two-step login is already on.");
   const secret = newTotpSecret();
@@ -122,7 +126,7 @@ export const twoFactorBegin = createServerFn({ method: "POST" }).handler(async (
 export const twoFactorEnable = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ code: z.string().trim().min(6).max(10) }).parse(input))
   .handler(async ({ data }) => {
-    const me = await requireUser();
+    const me = await requireUser("author", { allowWithout2fa: true });
     const u = await one<{ totp_secret: string | null }>("SELECT totp_secret FROM users WHERE id = ?", [me.id]);
     if (!u?.totp_secret) throw new Error("Start the setup again.");
     const step = verifyTotp(openSecret(u.totp_secret), data.code);
@@ -136,10 +140,11 @@ export const twoFactorEnable = createServerFn({ method: "POST" })
 export const twoFactorDisable = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ password: z.string().min(1).max(200), code: z.string().trim().min(6).max(20) }).parse(input))
   .handler(async ({ data }) => {
-    const me = await requireUser();
+    const me = await requireUser("author", { allowWithout2fa: true });
     await rateLimit([{ key: `2fa:${me.id}`, max: 5 }]);
     const row = await one<{ password_hash: string }>("SELECT password_hash FROM users WHERE id = ?", [me.id]);
     if (!row || !(await verifyPassword(data.password, row.password_hash))) throw new Error("Your password is incorrect.");
+    if (roleNeeds2fa(await securityPolicy(), me.role)) throw new Error("2-step login is required for your role on this site, so it can't be turned off.");
     if (!(await checkSecondFactor(me.id, data.code))) throw new Error("That code isn't right. Use the newest code from your app, or a recovery code.");
     await exec("UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_codes = NULL WHERE id = ?", [me.id]);
     logActivity(me, "turned off 2-step login", "user", me.id, me.email);
@@ -154,7 +159,7 @@ export const logout = createServerFn({ method: "POST" }).handler(async () => {
 export const changeMyPassword = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ current: z.string().min(1).max(200), next: z.string().min(1).max(200) }).parse(input))
   .handler(async ({ data }) => {
-    const me = await requireUser();
+    const me = await requireUser("author", { allowWithout2fa: true });
     const row = await one<{ password_hash: string }>("SELECT password_hash FROM users WHERE id = ?", [me.id]);
     if (!row || !(await verifyPassword(data.current, row.password_hash))) throw new Error("Your current password is incorrect.");
     validatePasswordStrength(data.next);
@@ -168,7 +173,7 @@ export const changeMyPassword = createServerFn({ method: "POST" })
 export const updateMyProfile = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ display_name: z.string().trim().max(200) }).parse(input))
   .handler(async ({ data }) => {
-    const me = await requireUser();
+    const me = await requireUser("author", { allowWithout2fa: true });
     await exec("UPDATE users SET display_name = ? WHERE id = ?", [data.display_name || null, me.id]);
     return { ok: true };
   });
@@ -213,3 +218,26 @@ export const resetPassword = createServerFn({ method: "POST" })
     await exec("DELETE FROM sessions WHERE user_id = ?", [row.user_id]); // sign out everywhere
     return { ok: true };
   });
+
+// ---------------------------------------------------------------- where am I signed in? (My Account)
+export const mySessions = createServerFn({ method: "POST" }).handler(async () => {
+  const me = await requireUser("author", { allowWithout2fa: true });
+  const current = currentSessionHash();
+  const rows = await query<{ token_hash: string; created_at: string; ip: string | null; user_agent: string | null }>(
+    "SELECT token_hash, created_at, ip, user_agent FROM sessions WHERE user_id = ? AND expires_at > UTC_TIMESTAMP() ORDER BY created_at DESC",
+    [me.id],
+  );
+  return rows.map((r) => ({
+    current: r.token_hash === current,
+    since: new Date(r.created_at).toISOString(),
+    ip: r.ip ?? "",
+    device: describeAgent(r.user_agent ?? ""),
+  }));
+});
+
+export const signOutOtherDevices = createServerFn({ method: "POST" }).handler(async () => {
+  const me = await requireUser("author", { allowWithout2fa: true });
+  await destroyOtherSessions(me.id);
+  logActivity(me, "signed out other devices", "user", me.id, me.email);
+  return { ok: true };
+});

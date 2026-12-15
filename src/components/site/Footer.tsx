@@ -8,6 +8,7 @@ import { subscribeNewsletter } from "@/lib/forms.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { validMailchimpUrl } from "@/lib/site-settings";
 import { safeUrl } from "@/blocks/render";
+import { needsConsent, openCookieSettings } from "@/components/site/CookieBanner";
 
 // lucide has no Medium / TikTok icons.
 const MediumIcon = ({ className }: { className?: string }) => (
@@ -124,6 +125,7 @@ export function Footer() {
           <div className="flex gap-6 text-sm text-muted-foreground">
             <Link to={"/privacy-policy" as never} className="hover:text-foreground">Privacy Policy</Link>
             <Link to={"/terms-of-service" as never} className="hover:text-foreground">Terms of Service</Link>
+            {needsConsent(s) && <button type="button" onClick={openCookieSettings} className="hover:text-foreground">Cookie settings</button>}
           </div>
         </div>
       </div>

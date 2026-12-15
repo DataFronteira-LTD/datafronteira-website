@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageField } from "@/components/admin/MediaPicker";
 import { getSettingsAdmin, saveSettings } from "@/lib/admin.functions";
@@ -16,7 +17,7 @@ import { DEFAULT_SETTINGS, cssColor, mergeSettings, type SettingKey } from "@/li
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({ component: SettingsPage });
 
-type F = { key: SettingKey; label: string; type?: "text" | "textarea" | "image" | "color"; help?: string };
+type F = { key: SettingKey; label: string; type?: "text" | "textarea" | "image" | "color" | "switch"; help?: string };
 
 const TABS: { id: string; label: string; fields: F[] }[] = [
   {
@@ -51,6 +52,8 @@ const TABS: { id: string; label: string; fields: F[] }[] = [
       { key: "tawk_url", label: "Tawk.to live-chat link", help: "In Tawk.to: Administration → Chat Widget → copy the https://embed.tawk.to/… address from the widget code. Leave empty to hide the chat bubble." },
       { key: "mailchimp_url", label: "Mailchimp sign-up form address (optional)", help: "Leave empty to keep subscribers here in the admin (Newsletter section). To send sign-ups to Mailchimp instead, paste the form action URL (https://….list-manage.com/subscribe/post?u=…&id=…)." },
       { key: "ga_id", label: "Google Analytics measurement ID", help: "Looks like G-XXXXXXXXXX. In Google Analytics: Admin → Data streams → your website. Leave empty to turn tracking off." },
+      { key: "cookie_banner", label: "Ask visitors before turning on analytics & chat (cookie notice)", type: "switch", help: "Recommended (Nigeria Data Protection Act). When on, Google Analytics and the chat bubble only load after a visitor clicks “Accept”. Visitors can change their choice from the “Cookie settings” link in the footer." },
+      { key: "cookie_text", label: "Cookie notice text", type: "textarea" },
     ],
   },
   {
@@ -134,7 +137,8 @@ function SettingsPage() {
       <div key={f.key}>
         <Label>{f.label}</Label>
         <div className="mt-1.5">
-          {f.type === "textarea" ? <Textarea rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
+          {f.type === "switch" ? <Switch checked={v !== "off"} onCheckedChange={(on) => set(f.key, on ? "on" : "off")} />
+            : f.type === "textarea" ? <Textarea rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
             : f.type === "image" ? <ImageField value={v} onChange={(x) => set(f.key, x)} />
             : f.type === "color" ? (
               <div className="flex items-center gap-2">

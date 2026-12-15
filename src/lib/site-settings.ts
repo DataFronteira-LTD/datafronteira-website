@@ -103,6 +103,10 @@ export const DEFAULT_SETTINGS = {
   // Google Analytics 4 measurement ID (G-XXXXXXX). Empty = no tracking.
   ga_id: "",
 
+  // Cookie notice (Nigeria Data Protection Act / GDPR): analytics and live chat only load after the visitor agrees.
+  cookie_banner: "on",
+  cookie_text: "We use cookies for website analytics and our live chat. They're only turned on if you agree.",
+
   // Colours (any CSS colour: #hex, rgb(), hsl()). Dark mode keeps its own palette.
   theme_primary: "#2B3C72",
   theme_accent: "#D22027",

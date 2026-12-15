@@ -7,8 +7,8 @@ import { AdminPage } from "@/components/admin/AdminSidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { changeMyPassword, twoFactorBegin, twoFactorDisable, twoFactorEnable, twoFactorStatus, updateMyProfile } from "@/lib/auth.functions";
-import { ShieldCheck } from "lucide-react";
+import { changeMyPassword, mySessions, signOutOtherDevices, twoFactorBegin, twoFactorDisable, twoFactorEnable, twoFactorStatus, updateMyProfile } from "@/lib/auth.functions";
+import { LogOut, Monitor, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/_authenticated/admin/account")({ component: Account });
@@ -24,6 +24,15 @@ function Account() {
 
   return (
     <AdminPage title="My Account" description={`Signed in as ${user?.email ?? ""} (${user?.role ?? ""})`}>
+      {user?.needs2fa && (
+        <div className="mb-6 flex max-w-3xl gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 text-amber-950">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
+          <div>
+            <p className="font-semibold">Please turn on two-step login to continue</p>
+            <p className="mt-1 text-sm">This website requires it for your account. Set it up below — it takes about a minute — and the rest of the admin will unlock.</p>
+          </div>
+        </div>
+      )}
       <div className="grid max-w-3xl gap-6 md:grid-cols-2">
         <form className="space-y-4 rounded-2xl border bg-card p-6" onSubmit={async (e) => { e.preventDefault(); try { await saveProfile({ data: { display_name: name } }); qc.invalidateQueries({ queryKey: ["me"] }); toast.success("Saved"); } catch (err) { toast.error((err as Error).message); } }}>
           <h2 className="font-semibold">Your name</h2>
@@ -43,6 +52,7 @@ function Account() {
           <Button type="submit">Change password</Button>
         </form>
         <TwoStep />
+        <Sessions />
       </div>
     </AdminPage>
   );
@@ -86,7 +96,7 @@ function TwoStep() {
       {!data?.enabled && setup && (
         <form className="grid gap-4 md:grid-cols-[220px_1fr]" onSubmit={async (e) => {
           e.preventDefault();
-          try { const r = await enable({ data: { code } }); setCodes(r.recoveryCodes); setSetup(null); qc.invalidateQueries({ queryKey: ["2fa"] }); toast.success("Two-step login is on"); } catch (x) { err(x); }
+          try { const r = await enable({ data: { code } }); setCodes(r.recoveryCodes); setSetup(null); qc.invalidateQueries({ queryKey: ["2fa"] }); qc.invalidateQueries({ queryKey: ["me"] }); toast.success("Two-step login is on"); } catch (x) { err(x); }
         }}>
           <img src={setup.qr} alt="QR code to scan with your authenticator app" className="h-[220px] w-[220px] rounded-lg border bg-white p-2" />
           <div className="space-y-3 text-sm">
@@ -111,6 +121,32 @@ function TwoStep() {
           <Button type="submit" variant="outline">Turn off</Button>
         </form>
       )}
+    </div>
+  );
+}
+
+function Sessions() {
+  const list = useServerFn(mySessions);
+  const signOutOthers = useServerFn(signOutOtherDevices);
+  const qc = useQueryClient();
+  const { data } = useQuery({ queryKey: ["my-sessions"], queryFn: () => list() });
+  const others = (data ?? []).filter((s) => !s.current).length;
+  return (
+    <div className="space-y-4 rounded-2xl border bg-card p-6 md:col-span-2">
+      <h2 className="flex items-center gap-2 font-semibold"><Monitor className="h-5 w-5 text-accent" /> Where you're signed in</h2>
+      <div className="divide-y rounded-xl border">
+        {(data ?? []).map((s, i) => (
+          <div key={i} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+            <span>{s.device}{s.current && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">This browser</span>}</span>
+            <span className="text-muted-foreground">since {new Date(s.since).toLocaleString()} · {s.ip}</span>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground">You get an email whenever your account signs in from a new browser. If you see something you don't recognise, sign out the other devices and change your password.</p>
+      <Button variant="outline" disabled={!others} onClick={async () => {
+        if (!confirm("Sign out of every other browser and device? You'll stay signed in here.")) return;
+        try { await signOutOthers(); qc.invalidateQueries({ queryKey: ["my-sessions"] }); toast.success("Signed out everywhere else"); } catch (e) { toast.error((e as Error).message); }
+      }}><LogOut className="mr-1 h-4 w-4" /> Sign out all other devices{others ? ` (${others})` : ""}</Button>
     </div>
   );
 }

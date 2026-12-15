@@ -2,9 +2,11 @@ import bcrypt from "bcryptjs";
 import { createHash, randomBytes } from "node:crypto";
 import { getCookie, setCookie, deleteCookie, getRequest } from "@tanstack/react-start/server";
 import { exec, one, uuid, query } from "./db.server";
+import { roleNeeds2fa, securityPolicy, type SecurityPolicy } from "./security-policy.server";
 
 export type Role = "admin" | "editor" | "author";
-export type SessionUser = { id: string; email: string; display_name: string | null; role: Role };
+/** needs2fa: the site requires 2-step login for this role and the user hasn't set it up yet. */
+export type SessionUser = { id: string; email: string; display_name: string | null; role: Role; needs2fa: boolean };
 
 const COOKIE = "df_session";
 const SESSION_DAYS = 14;
@@ -63,6 +65,12 @@ export async function destroySession() {
   deleteCookie(COOKIE, { path: "/" });
 }
 
+/** Hash of the current browser's session token (to mark "this device" in the sessions list). */
+export function currentSessionHash() {
+  const token = getCookie(COOKIE);
+  return token ? sha256(token) : "";
+}
+
 /** Signs the user out on every other device (keeps the current session). */
 export async function destroyOtherSessions(userId: string) {
   const token = getCookie(COOKIE);
@@ -72,22 +80,38 @@ export async function destroyOtherSessions(userId: string) {
 export async function getSessionUser(): Promise<SessionUser | null> {
   const token = getCookie(COOKIE);
   if (!token) return null;
-  const row = await one<SessionUser & { active: number }>(
-    `SELECT u.id, u.email, u.display_name, u.role, u.active
+  const row = await one<Omit<SessionUser, "needs2fa"> & { active: number; totp_enabled: number }>(
+    `SELECT u.id, u.email, u.display_name, u.role, u.active, u.totp_enabled
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP()`,
     [sha256(token)],
   );
   if (!row || !row.active) return null;
-  return { id: row.id, email: row.email, display_name: row.display_name, role: row.role };
+  const needs2fa = !row.totp_enabled && roleNeeds2fa(await cachedPolicy(), row.role);
+  return { id: row.id, email: row.email, display_name: row.display_name, role: row.role, needs2fa };
 }
+
+// The policy rarely changes; re-read it at most every 10 seconds per process.
+let policyCache: { at: number; p: SecurityPolicy } | null = null;
+async function cachedPolicy() {
+  if (!policyCache || Date.now() - policyCache.at > 10_000) {
+    try {
+      policyCache = { at: Date.now(), p: await securityPolicy() };
+    } catch {
+      return { require_2fa: "off", signin_alerts: false } as SecurityPolicy; // table missing before migration
+    }
+  }
+  return policyCache.p;
+}
+export const forgetPolicyCache = () => { policyCache = null; };
 
 const RANK: Record<Role, number> = { author: 1, editor: 2, admin: 3 };
 
 /** Throws unless the signed-in user has at least `min` role. */
-export async function requireUser(min: Role = "author"): Promise<SessionUser> {
+export async function requireUser(min: Role = "author", opts: { allowWithout2fa?: boolean } = {}): Promise<SessionUser> {
   const user = await getSessionUser();
   if (!user) throw new Error("Please sign in.");
+  if (user.needs2fa && !opts.allowWithout2fa) throw new Error("Please turn on 2-step login first (My Account) — it is required for your account.");
   if (RANK[user.role] < RANK[min]) throw new Error("You don't have permission to do that.");
   return user;
 }
