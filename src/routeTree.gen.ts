@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PublicationsRouteImport } from './routes/publications'
@@ -25,7 +26,9 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
 import { Route as NewsletterConfirmRouteImport } from './routes/newsletter.confirm'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as ApiUnsubscribeRouteImport } from './routes/api/unsubscribe'
+import { Route as ApiTrackRouteImport } from './routes/api/track'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as AuthenticatedPreviewFrameRouteImport } from './routes/_authenticated/preview-frame'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -37,6 +40,7 @@ import { Route as ApiAdminUploadRouteImport } from './routes/api/admin/upload'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedAdminTrashRouteImport } from './routes/_authenticated/admin.trash'
 import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authenticated/admin.team'
+import { Route as AuthenticatedAdminStatsRouteImport } from './routes/_authenticated/admin.stats'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminRedirectsRouteImport } from './routes/_authenticated/admin.redirects'
 import { Route as AuthenticatedAdminPublicationsRouteImport } from './routes/_authenticated/admin.publications'
@@ -45,6 +49,7 @@ import { Route as AuthenticatedAdminNewsletterRouteImport } from './routes/_auth
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminMenusRouteImport } from './routes/_authenticated/admin.menus'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
+import { Route as AuthenticatedAdminHelpRouteImport } from './routes/_authenticated/admin.help'
 import { Route as AuthenticatedAdminEventsRouteImport } from './routes/_authenticated/admin.events'
 import { Route as AuthenticatedAdminDocumentsRouteImport } from './routes/_authenticated/admin.documents'
 import { Route as AuthenticatedAdminBackupsRouteImport } from './routes/_authenticated/admin.backups'
@@ -71,6 +76,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -137,9 +147,19 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
+  id: '/authors/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiUnsubscribeRoute = ApiUnsubscribeRouteImport.update({
   id: '/api/unsubscribe',
   path: '/api/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrackRoute = ApiTrackRouteImport.update({
+  id: '/api/track',
+  path: '/api/track',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -198,6 +218,11 @@ const AuthenticatedAdminTeamRoute = AuthenticatedAdminTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminStatsRoute = AuthenticatedAdminStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminSettingsRoute =
   AuthenticatedAdminSettingsRouteImport.update({
     id: '/settings',
@@ -242,6 +267,11 @@ const AuthenticatedAdminMenusRoute = AuthenticatedAdminMenusRouteImport.update({
 const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
   id: '/media',
   path: '/media',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminHelpRoute = AuthenticatedAdminHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
 const AuthenticatedAdminEventsRoute =
@@ -323,13 +353,16 @@ export interface FileRoutesByFullPath {
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/uploads/$': typeof UploadsSplatRoute
@@ -339,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/admin/backups': typeof AuthenticatedAdminBackupsRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/help': typeof AuthenticatedAdminHelpRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -347,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -372,12 +407,15 @@ export interface FileRoutesByTo {
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/uploads/$': typeof UploadsSplatRoute
@@ -387,6 +425,7 @@ export interface FileRoutesByTo {
   '/admin/backups': typeof AuthenticatedAdminBackupsRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/help': typeof AuthenticatedAdminHelpRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -395,6 +434,7 @@ export interface FileRoutesByTo {
   '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -422,13 +462,16 @@ export interface FileRoutesById {
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/preview-frame': typeof AuthenticatedPreviewFrameRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/uploads/$': typeof UploadsSplatRoute
@@ -438,6 +481,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/backups': typeof AuthenticatedAdminBackupsRoute
   '/_authenticated/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/_authenticated/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/_authenticated/admin/help': typeof AuthenticatedAdminHelpRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -446,6 +490,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/_authenticated/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
   '/_authenticated/admin/trash': typeof AuthenticatedAdminTrashRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -473,13 +518,16 @@ export interface FileRouteTypes {
     | '/publications'
     | '/reset-password'
     | '/resources'
+    | '/rss.xml'
     | '/search'
     | '/sitemap.xml'
     | '/unsubscribe'
     | '/admin'
     | '/preview-frame'
     | '/api/health'
+    | '/api/track'
     | '/api/unsubscribe'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/newsletter/confirm'
     | '/uploads/$'
@@ -489,6 +537,7 @@ export interface FileRouteTypes {
     | '/admin/backups'
     | '/admin/documents'
     | '/admin/events'
+    | '/admin/help'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
@@ -497,6 +546,7 @@ export interface FileRouteTypes {
     | '/admin/publications'
     | '/admin/redirects'
     | '/admin/settings'
+    | '/admin/stats'
     | '/admin/team'
     | '/admin/trash'
     | '/admin/users'
@@ -522,12 +572,15 @@ export interface FileRouteTypes {
     | '/publications'
     | '/reset-password'
     | '/resources'
+    | '/rss.xml'
     | '/search'
     | '/sitemap.xml'
     | '/unsubscribe'
     | '/preview-frame'
     | '/api/health'
+    | '/api/track'
     | '/api/unsubscribe'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/newsletter/confirm'
     | '/uploads/$'
@@ -537,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin/backups'
     | '/admin/documents'
     | '/admin/events'
+    | '/admin/help'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
@@ -545,6 +599,7 @@ export interface FileRouteTypes {
     | '/admin/publications'
     | '/admin/redirects'
     | '/admin/settings'
+    | '/admin/stats'
     | '/admin/team'
     | '/admin/trash'
     | '/admin/users'
@@ -571,13 +626,16 @@ export interface FileRouteTypes {
     | '/publications'
     | '/reset-password'
     | '/resources'
+    | '/rss.xml'
     | '/search'
     | '/sitemap.xml'
     | '/unsubscribe'
     | '/_authenticated/admin'
     | '/_authenticated/preview-frame'
     | '/api/health'
+    | '/api/track'
     | '/api/unsubscribe'
+    | '/authors/$slug'
     | '/blog/$slug'
     | '/newsletter/confirm'
     | '/uploads/$'
@@ -587,6 +645,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/backups'
     | '/_authenticated/admin/documents'
     | '/_authenticated/admin/events'
+    | '/_authenticated/admin/help'
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/menus'
     | '/_authenticated/admin/messages'
@@ -595,6 +654,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/publications'
     | '/_authenticated/admin/redirects'
     | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/stats'
     | '/_authenticated/admin/team'
     | '/_authenticated/admin/trash'
     | '/_authenticated/admin/users'
@@ -622,11 +682,14 @@ export interface RootRouteChildren {
   PublicationsRoute: typeof PublicationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiTrackRoute: typeof ApiTrackRoute
   ApiUnsubscribeRoute: typeof ApiUnsubscribeRoute
+  AuthorsSlugRoute: typeof AuthorsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   NewsletterConfirmRoute: typeof NewsletterConfirmRoute
   UploadsSplatRoute: typeof UploadsSplatRoute
@@ -661,6 +724,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -754,11 +824,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/authors/$slug': {
+      id: '/authors/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof AuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/unsubscribe': {
       id: '/api/unsubscribe'
       path: '/api/unsubscribe'
       fullPath: '/api/unsubscribe'
       preLoaderRoute: typeof ApiUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/track': {
+      id: '/api/track'
+      path: '/api/track'
+      fullPath: '/api/track'
+      preLoaderRoute: typeof ApiTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -838,6 +922,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminTeamRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/stats': {
+      id: '/_authenticated/admin/stats'
+      path: '/stats'
+      fullPath: '/admin/stats'
+      preLoaderRoute: typeof AuthenticatedAdminStatsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/settings': {
       id: '/_authenticated/admin/settings'
       path: '/settings'
@@ -892,6 +983,13 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/admin/media'
       preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/help': {
+      id: '/_authenticated/admin/help'
+      path: '/help'
+      fullPath: '/admin/help'
+      preLoaderRoute: typeof AuthenticatedAdminHelpRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/events': {
@@ -987,6 +1085,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminBackupsRoute: typeof AuthenticatedAdminBackupsRoute
   AuthenticatedAdminDocumentsRoute: typeof AuthenticatedAdminDocumentsRoute
   AuthenticatedAdminEventsRoute: typeof AuthenticatedAdminEventsRoute
+  AuthenticatedAdminHelpRoute: typeof AuthenticatedAdminHelpRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminMenusRoute: typeof AuthenticatedAdminMenusRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
@@ -995,6 +1094,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminPublicationsRoute: typeof AuthenticatedAdminPublicationsRoute
   AuthenticatedAdminRedirectsRoute: typeof AuthenticatedAdminRedirectsRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminStatsRoute: typeof AuthenticatedAdminStatsRoute
   AuthenticatedAdminTeamRoute: typeof AuthenticatedAdminTeamRoute
   AuthenticatedAdminTrashRoute: typeof AuthenticatedAdminTrashRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
@@ -1011,6 +1111,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminBackupsRoute: AuthenticatedAdminBackupsRoute,
   AuthenticatedAdminDocumentsRoute: AuthenticatedAdminDocumentsRoute,
   AuthenticatedAdminEventsRoute: AuthenticatedAdminEventsRoute,
+  AuthenticatedAdminHelpRoute: AuthenticatedAdminHelpRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminMenusRoute: AuthenticatedAdminMenusRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
@@ -1019,6 +1120,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminPublicationsRoute: AuthenticatedAdminPublicationsRoute,
   AuthenticatedAdminRedirectsRoute: AuthenticatedAdminRedirectsRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminStatsRoute: AuthenticatedAdminStatsRoute,
   AuthenticatedAdminTeamRoute: AuthenticatedAdminTeamRoute,
   AuthenticatedAdminTrashRoute: AuthenticatedAdminTrashRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
@@ -1056,11 +1158,14 @@ const rootRouteChildren: RootRouteChildren = {
   PublicationsRoute: PublicationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiTrackRoute: ApiTrackRoute,
   ApiUnsubscribeRoute: ApiUnsubscribeRoute,
+  AuthorsSlugRoute: AuthorsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   NewsletterConfirmRoute: NewsletterConfirmRoute,
   UploadsSplatRoute: UploadsSplatRoute,

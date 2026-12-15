@@ -4,8 +4,29 @@ import { query, one, fromDb, type Row } from "@/server/db.server";
 import { getSessionUser, requireUser } from "@/server/auth.server";
 import { mergeSettings } from "@/lib/site-settings";
 import type { Block } from "@/blocks/schema";
+import { slugify } from "@/lib/slug";
 
 // ---------------------------------------------------------------- types shared with the UI
+export type AuthorProfile = { name: string; slug: string; job_title: string | null; bio: string | null; photo: string | null };
+
+/** Public profile for a byline: the staff account with that display name (or the post's creator). */
+async function authorProfile(name: string | null, authorId?: string | null): Promise<AuthorProfile | null> {
+  if (!name) return null;
+  const u = (await one<{ job_title: string | null; bio: string | null; photo: string | null }>(
+    "SELECT job_title, bio, photo FROM users WHERE active = 1 AND display_name = ? LIMIT 1", [name]))
+    ?? (authorId ? await one<{ job_title: string | null; bio: string | null; photo: string | null; display_name: string | null }>("SELECT job_title, bio, photo, display_name FROM users WHERE id = ? AND active = 1", [authorId]).then((r) => (r && r.display_name === name ? r : null)) : null);
+  return { name, slug: slugify(name), job_title: u?.job_title ?? null, bio: u?.bio ?? null, photo: u?.photo ?? null };
+}
+
+export const getAuthor = createServerFn({ method: "GET" })
+  .inputValidator((input) => z.object({ slug: z.string().max(200) }).parse(input))
+  .handler(async ({ data }) => {
+    const rows = await query(`SELECT ${POST_COLS} FROM blog_posts WHERE ${LIVE_POST} AND author_name IS NOT NULL ORDER BY published_at DESC LIMIT 2000`);
+    const posts = rows.map((r) => fromDb(r, ["published"], ["tags"]) as unknown as Post).filter((p) => slugify(p.author_name ?? "") === data.slug);
+    if (!posts.length) return null;
+    return { author: (await authorProfile(posts[0].author_name))!, posts };
+  });
+
 export type Post = {
   id: string; slug: string; title: string; excerpt: string | null; content: string; cover_image: string | null;
   author_name: string | null; category: string | null; tags: string[]; published: boolean; published_at: string | null; updated_at: string;
@@ -143,7 +164,7 @@ export const getPost = createServerFn({ method: "GET" })
       const user = await getSessionUser();
       if (!user || user.needs2fa) return null;
     }
-    return post;
+    return { ...post, author: await authorProfile(post.author_name, (row as { author_id?: string | null }).author_id) };
   });
 
 export const listEvents = createServerFn({ method: "GET" }).handler(async () => {

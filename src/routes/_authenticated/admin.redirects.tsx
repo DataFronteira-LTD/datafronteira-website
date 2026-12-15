@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { deleteRedirect, listRedirects, saveRedirect, type RedirectRow } from "@/lib/system.functions";
+import { ignoreNotFound, listNotFound } from "@/lib/insights.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/redirects")({ component: Redirects });
 
@@ -33,6 +34,7 @@ function Redirects() {
       toast.success("Saved");
       setForm(null);
       qc.invalidateQueries({ queryKey: ["redirects"] });
+      qc.invalidateQueries({ queryKey: ["not-found"] });
     } catch (err) {
       toast.error((err as Error).message);
     }
@@ -55,6 +57,7 @@ function Redirects() {
       description="Forward old web addresses (for example links to the previous website that are still on Google or in old emails) to the right page. A redirect only applies when nothing else exists at that address."
       actions={<Button className="bg-accent text-accent-foreground" onClick={() => setForm({ from_path: "", to_url: "", code: 301 })}><Plus className="mr-2 h-4 w-4" /> Add redirect</Button>}
     >
+      <MissingPages onCreate={(path) => setForm({ from_path: path, to_url: "", code: 301 })} />
       {(data?.length ?? 0) > 8 && (
         <div className="relative mb-4 max-w-sm">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -112,5 +115,33 @@ function Redirects() {
         </DialogContent>
       </Dialog>
     </AdminPage>
+  );
+}
+
+function MissingPages({ onCreate }: { onCreate: (path: string) => void }) {
+  const list = useServerFn(listNotFound);
+  const ignore = useServerFn(ignoreNotFound);
+  const qc = useQueryClient();
+  const { data } = useQuery({ queryKey: ["not-found"], queryFn: () => list() });
+  if (!data?.length) return null;
+  return (
+    <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+      <h2 className="font-semibold">Missing pages visitors tried to open</h2>
+      <p className="mt-1 text-sm text-muted-foreground">These addresses show “page not found”. Usually they're old links or typos — create a redirect to send visitors to the right page, or ignore the ones that don't matter.</p>
+      <div className="mt-3 divide-y rounded-xl border bg-card">
+        {data.slice(0, 50).map((r) => (
+          <div key={r.path} className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm">
+            <div className="min-w-0">
+              <p className="truncate font-mono">{r.path}</p>
+              <p className="text-xs text-muted-foreground">{r.hits} visit{r.hits === 1 ? "" : "s"} · last {new Date(r.last_seen).toLocaleDateString()}{r.referrer ? ` · from ${r.referrer.slice(0, 80)}` : ""}</p>
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" onClick={() => onCreate(r.path)}>Create redirect</Button>
+              <Button size="sm" variant="ghost" onClick={async () => { await ignore({ data: { path: r.path } }); qc.invalidateQueries({ queryKey: ["not-found"] }); }}>Ignore</Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

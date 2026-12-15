@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { applyTheme } from "@/components/site/ThemeToggle";
 import { CONSENT_KEY, CookieBanner, needsConsent } from "@/components/site/CookieBanner";
+import { markNotFound, SiteTracker } from "@/components/site/SiteTracker";
 
 // Runs before the page paints: marks JS as available (for scroll animations) and applies the
 // visitor's light/dark choice on public pages, so there's no flash of the wrong theme.
@@ -15,6 +16,7 @@ const THEME_BOOT = `(function(){var d=document.documentElement;d.classList.add('
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
+  useEffect(() => { markNotFound(); }, []);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -70,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "stylesheet", href: appCss },
         { rel: "icon", href: s.favicon || "/favicon.png" },
         { rel: "apple-touch-icon", href: s.favicon || "/favicon.png" },
+        { rel: "alternate", type: "application/rss+xml", title: `${s.site_name} Blog`, href: "/rss.xml" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
       ],
@@ -132,6 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <CookieBanner />
+      <SiteTracker />
       <Toaster />
     </QueryClientProvider>
   );

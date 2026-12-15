@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import fs from "node:fs";
 import { Readable } from "node:stream";
 import { mimeFor, resolveUpload } from "@/server/uploads.server";
+import { BOT_UA, recordStat } from "@/server/stats.server";
 
 // Serves files from the uploads folder, with HTTP range support so videos can be seeked.
 export const Route = createFileRoute("/uploads/$")({
@@ -33,6 +34,9 @@ export const Route = createFileRoute("/uploads/$")({
           base["Content-Disposition"] = `attachment; filename="${abs.split(/[\\/]/).pop()!.replace(/"/g, "")}"`;
         }
         if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers: base });
+        // Count document downloads (PDFs, Office files, archives) for Admin → Statistics.
+        const firstByte = !request.headers.get("range") || /^bytes=0-/.test(request.headers.get("range") ?? "");
+        if (!/^(image|video|audio)\//.test(mime) && firstByte && !BOT_UA.test(request.headers.get("user-agent") ?? "")) recordStat("download", "/uploads/" + rel);
 
         const range = request.headers.get("range");
         const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);

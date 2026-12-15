@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
 import { ImageField } from "@/components/admin/MediaPicker";
 import { adminGet, adminSave, listPostRevisions } from "@/lib/admin.functions";
+import { requestChanges, requestReview } from "@/lib/insights.functions";
 import { slugify } from "@/lib/slug";
 import { useAuth } from "@/lib/use-auth";
 
@@ -44,6 +45,11 @@ function PostEditor() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const revisions = useServerFn(listPostRevisions);
   const { data: revs, isLoading: revsLoading } = useQuery({ queryKey: ["post-revisions", post.id], queryFn: () => revisions({ data: { id: post.id! } }), enabled: historyOpen && !!post.id });
+  const [reviewAt, setReviewAt] = useState<string | null>(null);
+  const [changesOpen, setChangesOpen] = useState(false);
+  const [note, setNote] = useState("");
+  const askReview = useServerFn(requestReview);
+  const sendBack = useServerFn(requestChanges);
   const scheduled = !!post.published_at && new Date(post.published_at).getTime() > Date.now();
 
   useEffect(() => {
@@ -59,6 +65,7 @@ function PostEditor() {
         cover_image: String(d.cover_image ?? ""), tags: (d.tags as string[]) ?? [], category: String(d.category ?? ""), author_name: String(d.author_name ?? ""), published: Boolean(d.published),
         published_at: (d.published_at as string) ?? null,
       });
+      setReviewAt((d.review_requested_at as string) ?? null);
     }
   }, [data, isNew, user]);
 
@@ -72,6 +79,7 @@ function PostEditor() {
       const res = await save({ data: { table: "blog_posts", row: { ...post, published: publish, slug: post.slug || slugify(post.title) } } });
       setDirty(false);
       setPost((p) => ({ ...p, published: publish, id: res.id }));
+      if (publish) setReviewAt(null);
       qc.invalidateQueries({ queryKey: ["admin", "blog_posts"] });
       qc.invalidateQueries({ queryKey: ["admin-post", res.id] });
       toast.success(publish ? (scheduled ? `Scheduled — it will appear on ${new Date(post.published_at!).toLocaleString()}.` : "Published!") : "Draft saved.");
@@ -102,11 +110,49 @@ function PostEditor() {
           ) : (
             <>
               <Button variant="outline" size="sm" disabled={busy} onClick={() => submit(false)}>Save draft</Button>
-              {isEditor ? <Button size="sm" disabled={busy} onClick={() => submit(true)} className="bg-accent text-accent-foreground">{scheduled ? "Schedule" : "Publish"}</Button> : <span className="text-xs text-muted-foreground">An editor will review and publish it.</span>}
+              {isEditor ? <Button size="sm" disabled={busy} onClick={() => submit(true)} className="bg-accent text-accent-foreground">{scheduled ? "Schedule" : "Publish"}</Button>
+                : reviewAt ? <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Waiting for review</span>
+                : <Button size="sm" disabled={busy} className="bg-accent text-accent-foreground" onClick={async () => {
+                    if (!post.title.trim()) return toast.error("Please add a title.");
+                    setBusy(true);
+                    try {
+                      const res = await save({ data: { table: "blog_posts", row: { ...post, published: false, slug: post.slug || slugify(post.title) } } });
+                      setDirty(false);
+                      setPost((p) => ({ ...p, id: res.id }));
+                      const r = await askReview({ data: { id: res.id } });
+                      setReviewAt(new Date().toISOString());
+                      toast.success(`Sent for review — ${r.notified} editor${r.notified === 1 ? "" : "s"} notified by email.`);
+                      if (isNew) navigate({ to: "/admin/posts/$id", params: { id: res.id }, replace: true });
+                    } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
+                  }}>Submit for review</Button>}
             </>
           )}
         </div>
       </div>
+
+      {isEditor && reviewAt && !post.published && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+          <span><strong>{post.author_name || "The author"}</strong> asked for this post to be reviewed ({new Date(reviewAt).toLocaleString()}). Edit it if needed, then Publish — or send it back with a note.</span>
+          <Button size="sm" variant="outline" onClick={() => setChangesOpen(true)}>Request changes</Button>
+        </div>
+      )}
+      <Dialog open={changesOpen} onOpenChange={setChangesOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Request changes</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">The author gets this note by email and the post goes back to their drafts.</p>
+          <Textarea rows={5} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What should be changed?" />
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setChangesOpen(false)}>Cancel</Button>
+            <Button disabled={!note.trim()} onClick={async () => {
+              try {
+                const r = await sendBack({ data: { id: post.id!, note } });
+                setReviewAt(null); setNote(""); setChangesOpen(false);
+                toast.success(r.emailed ? "Sent back to the author." : "Marked as not ready (the author has no active account to email).");
+              } catch (e) { toast.error((e as Error).message); }
+            }}>Send to author</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
         <div className="space-y-4">

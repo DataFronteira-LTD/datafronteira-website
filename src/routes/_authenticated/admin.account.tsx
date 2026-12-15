@@ -7,7 +7,9 @@ import { AdminPage } from "@/components/admin/AdminSidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { changeMyPassword, mySessions, signOutOtherDevices, twoFactorBegin, twoFactorDisable, twoFactorEnable, twoFactorStatus, updateMyProfile } from "@/lib/auth.functions";
+import { Textarea } from "@/components/ui/textarea";
+import { ImageField } from "@/components/admin/MediaPicker";
+import { changeMyPassword, getMyProfile, mySessions, signOutOtherDevices, twoFactorBegin, twoFactorDisable, twoFactorEnable, twoFactorStatus, updateMyProfile } from "@/lib/auth.functions";
 import { LogOut, Monitor, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/use-auth";
 
@@ -19,6 +21,10 @@ function Account() {
   const saveProfile = useServerFn(updateMyProfile);
   const qc = useQueryClient();
   const [name, setName] = useState("");
+  const profileFn = useServerFn(getMyProfile);
+  const { data: profile } = useQuery({ queryKey: ["my-profile"], queryFn: () => profileFn() });
+  const [extra, setExtra] = useState({ job_title: "", bio: "", photo: "" });
+  useEffect(() => { if (profile) setExtra({ job_title: profile.job_title, bio: profile.bio, photo: profile.photo }); }, [profile]);
   const [pw, setPw] = useState({ current: "", next: "", again: "" });
   useEffect(() => setName(user?.display_name ?? ""), [user]);
 
@@ -34,9 +40,12 @@ function Account() {
         </div>
       )}
       <div className="grid max-w-3xl gap-6 md:grid-cols-2">
-        <form className="space-y-4 rounded-2xl border bg-card p-6" onSubmit={async (e) => { e.preventDefault(); try { await saveProfile({ data: { display_name: name } }); qc.invalidateQueries({ queryKey: ["me"] }); toast.success("Saved"); } catch (err) { toast.error((err as Error).message); } }}>
-          <h2 className="font-semibold">Your name</h2>
+        <form className="space-y-4 rounded-2xl border bg-card p-6" onSubmit={async (e) => { e.preventDefault(); try { await saveProfile({ data: { display_name: name, ...extra } }); qc.invalidateQueries({ queryKey: ["me"] }); toast.success("Saved"); } catch (err) { toast.error((err as Error).message); } }}>
+          <h2 className="font-semibold">Your profile</h2>
           <div><Label>Display name</Label><Input value={name} onChange={(e) => setName(e.target.value)} /><p className="mt-1 text-xs text-muted-foreground">Used as the default author on blog posts.</p></div>
+          <div><Label>Job title</Label><Input value={extra.job_title} onChange={(e) => setExtra({ ...extra, job_title: e.target.value })} placeholder="Data Analyst" /></div>
+          <div><Label>Short bio</Label><Textarea rows={3} value={extra.bio} onChange={(e) => setExtra({ ...extra, bio: e.target.value })} placeholder="Two or three sentences about you." /><p className="mt-1 text-xs text-muted-foreground">Shown under your blog posts and on your author page.</p></div>
+          <div><Label>Photo</Label><ImageField value={extra.photo} onChange={(v) => setExtra({ ...extra, photo: v })} /></div>
           <Button type="submit">Save</Button>
         </form>
         <form className="space-y-4 rounded-2xl border bg-card p-6" onSubmit={async (e) => {

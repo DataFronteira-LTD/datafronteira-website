@@ -1,15 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen, Calendar, ExternalLink, FileText, FolderOpen, Handshake, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu as MenuIcon,
-  Palette, Pencil, Send, UserCog, Users, UserSquare, X, ListTree, Trash2, Waypoints, History, DatabaseBackup,
-} from "lucide-react";
+  Palette, Pencil, Send, UserCog, Users, UserSquare, X, ListTree, Trash2, Waypoints, History, DatabaseBackup, BarChart3, LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
 import { useAuth, type AppRole } from "@/lib/use-auth";
 
 type Item = { to: string; icon: React.ComponentType<{ className?: string }>; label: string; exact?: boolean; min?: AppRole };
 const groups: { title: string; items: Item[] }[] = [
-  { title: "", items: [{ to: "/admin", icon: LayoutDashboard, label: "Dashboard", exact: true }] },
+  { title: "", items: [{ to: "/admin", icon: LayoutDashboard, label: "Dashboard", exact: true }, { to: "/admin/stats", icon: BarChart3, label: "Statistics", min: "editor" }] },
   {
     title: "Website",
     items: [
@@ -46,6 +45,7 @@ const groups: { title: string; items: Item[] }[] = [
       { to: "/admin/activity", icon: History, label: "Activity log", min: "admin" },
       { to: "/admin/backups", icon: DatabaseBackup, label: "Backups", min: "admin" },
       { to: "/admin/account", icon: UserCog, label: "My Account" },
+      { to: "/admin/help", icon: LifeBuoy, label: "Help & guides" },
     ],
   },
 ];

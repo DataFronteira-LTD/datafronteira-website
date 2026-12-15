@@ -329,3 +329,43 @@ CREATE TABLE IF NOT EXISTS server_errors (
   message VARCHAR(500) NULL,
   KEY server_errors_at (at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Visitor statistics (no cookies, no IP addresses: only daily counts per page / referring site / file).
+CREATE TABLE IF NOT EXISTS stats_daily (
+  day DATE NOT NULL,
+  kind ENUM('view','referrer','download') NOT NULL,
+  item VARCHAR(500) NOT NULL,
+  n INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind, item),
+  KEY stats_kind_day (kind, day)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Addresses visitors tried that don't exist (Admin → Redirects shows them with a "Create redirect" button).
+CREATE TABLE IF NOT EXISTS not_found_log (
+  path VARCHAR(500) NOT NULL PRIMARY KEY,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  referrer VARCHAR(500) NULL,
+  first_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Inbox workflow
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS status ENUM('new','in_progress','replied','closed') NOT NULL DEFAULT 'new';
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS notes TEXT NULL;
+UPDATE contact_messages SET status = 'in_progress' WHERE is_read = 1 AND status = 'new';
+CREATE TABLE IF NOT EXISTS message_replies (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  message_id CHAR(36) NOT NULL,
+  user_id CHAR(36) NULL,
+  user_name VARCHAR(200) NULL,
+  body TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY message_replies_msg (message_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Author profiles, first-login checklist, review requests
+ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS photo VARCHAR(1000) NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS job_title VARCHAR(200) NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS checklist_dismissed TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS review_requested_at DATETIME NULL;

@@ -171,12 +171,26 @@ export const changeMyPassword = createServerFn({ method: "POST" })
   });
 
 export const updateMyProfile = createServerFn({ method: "POST" })
-  .inputValidator((input) => z.object({ display_name: z.string().trim().max(200) }).parse(input))
+  .inputValidator((input) => z.object({
+    display_name: z.string().trim().max(200),
+    job_title: z.string().trim().max(200).optional(),
+    bio: z.string().trim().max(1500).optional(),
+    photo: z.string().trim().max(1000).regex(/^$|^\/uploads\/|^https:\/\//, "Choose a photo from the media library.").optional(),
+  }).parse(input))
   .handler(async ({ data }) => {
     const me = await requireUser("author", { allowWithout2fa: true });
     await exec("UPDATE users SET display_name = ? WHERE id = ?", [data.display_name || null, me.id]);
+    if (data.bio !== undefined || data.job_title !== undefined || data.photo !== undefined) {
+      await exec("UPDATE users SET job_title = ?, bio = ?, photo = ? WHERE id = ?", [data.job_title || null, data.bio || null, data.photo || null, me.id]);
+    }
     return { ok: true };
   });
+
+export const getMyProfile = createServerFn({ method: "POST" }).handler(async () => {
+  const me = await requireUser("author", { allowWithout2fa: true });
+  const u = await one<{ display_name: string | null; job_title: string | null; bio: string | null; photo: string | null }>("SELECT display_name, job_title, bio, photo FROM users WHERE id = ?", [me.id]);
+  return { display_name: u?.display_name ?? "", job_title: u?.job_title ?? "", bio: u?.bio ?? "", photo: u?.photo ?? "" };
+});
 
 export const requestPasswordReset = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ email: z.string().trim().email().max(320) }).parse(input))

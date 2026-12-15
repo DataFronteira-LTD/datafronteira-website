@@ -6,6 +6,7 @@ import { getPost, listPosts } from "@/lib/content.functions";
 import { useAuth } from "@/lib/use-auth";
 import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
 import { longDate } from "@/lib/dates";
+import { AuthorBox, ShareButtons } from "@/components/site/ShareButtons";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -69,7 +70,7 @@ function BlogPost() {
             {post.category && <span className="mb-5 block w-fit rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">{post.category}</span>}
             <h1 className="mb-6 text-balance font-display text-4xl font-bold leading-tight md:text-5xl">{post.title}</h1>
             <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{post.author_name || "DataFronteira Team"}</span>
+              <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{post.author ? <Link to={"/authors/$slug" as never} params={{ slug: post.author.slug } as never} className="hover:text-accent">{post.author.name}</Link> : "DataFronteira Team"}</span>
               {post.published_at && <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{longDate(post.published_at)}</span>}
               <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{minutes} min read</span>
             </div>
@@ -83,6 +84,8 @@ function BlogPost() {
               {post.tags.map((t) => <span key={t} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">#{t}</span>)}
             </div>
           )}
+          <div className="mt-10"><ShareButtons url={`${SITE_ORIGIN}/blog/${post.slug}`} title={post.title} /></div>
+          {post.author && <AuthorBox a={post.author} />}
           <div className="glass card-shadow mt-12 rounded-2xl p-8 text-center md:p-10">
             <h2 className="mb-3 font-display text-2xl font-bold">Need help with your <span className="text-gradient">data strategy?</span></h2>
             <p className="mb-6 text-muted-foreground">Our experts can help you turn these ideas into results for your organisation.</p>

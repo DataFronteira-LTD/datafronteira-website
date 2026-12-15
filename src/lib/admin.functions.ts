@@ -5,6 +5,7 @@ import { createUser, hashPassword, requireUser, validatePasswordStrength, type R
 import { cleanHtml, cleanText } from "@/server/sanitize.server";
 import { deleteUploadByUrl } from "@/server/uploads.server";
 import { logActivity } from "@/server/activity.server";
+import { notifyPublished } from "@/server/review.server";
 import { mapRichText, type Block } from "@/blocks/schema";
 import { slugify } from "@/lib/slug";
 
@@ -118,6 +119,7 @@ export const adminSave = createServerFn({ method: "POST" })
     if (data.table === "events" && !values.starts_at && !id) throw new Error("Please set a start date.");
 
     const label = String(values.title ?? values.name ?? data.row.title ?? data.row.name ?? "");
+    const wasPublished = data.table === "blog_posts" && id ? !!(await one<{ p: number }>("SELECT published AS p FROM blog_posts WHERE id = ?", [id]))?.p : false;
     if (id) {
       const cols = Object.keys(values);
       if (data.table === "blog_posts") await snapshotPost(id, me.id);
@@ -125,6 +127,7 @@ export const adminSave = createServerFn({ method: "POST" })
         await exec(`UPDATE ${data.table} SET ${cols.map((c) => `${c} = ?`).join(", ")} WHERE id = ?`, [...cols.map((c) => toDb(values[c])), id]);
       }
       logActivity(me, data.table === "blog_posts" && values.published ? "published" : "updated", data.table, id, label);
+      if (data.table === "blog_posts" && values.published && !wasPublished) await notifyPublished(id, me.id);
       return { id };
     }
     const newId = uuid();
