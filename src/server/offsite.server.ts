@@ -63,7 +63,7 @@ export async function startOffsite(): Promise<boolean> {
   const conn = await db().getConnection();
   let locked = false;
   try {
-    const [rows] = await conn.query("SELECT GET_LOCK('offsite_backup', 0) AS ok");
+    const [rows] = await conn.query("SELECT GET_LOCK(CONCAT('offsite_', DATABASE()), 0) AS ok");
     locked = (rows as { ok: number }[])[0]?.ok === 1;
   } catch { /* fall through */ }
   if (!locked) {
@@ -76,7 +76,7 @@ export async function startOffsite(): Promise<boolean> {
   void runOffsite()
     .catch((err) => console.error("[offsite]", err))
     .finally(async () => {
-      try { await conn.query("SELECT RELEASE_LOCK('offsite_backup')"); } catch { /* ignore */ }
+      try { await conn.query("SELECT RELEASE_LOCK(CONCAT('offsite_', DATABASE()))"); } catch { /* ignore */ }
       conn.release();
     });
   return true;
