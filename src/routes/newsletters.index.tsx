@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ListingHeader } from "@/components/site/ListingHeader";
-import { newsletterArchive, type ArchiveEntry } from "@/lib/engage.functions";
+import { newsletterArchive } from "@/lib/engage.functions";
+import { SubscribeBox } from "@/components/site/Engage";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
 import { shortDate } from "@/lib/dates";
@@ -22,10 +23,7 @@ function ArchivePage() {
   return (
     <SiteShell>
       <ListingHeader eyebrow={s.archive_eyebrow} title={s.archive_title} subtitle={s.archive_subtitle}>
-        <form action="/" className="mx-auto mt-8 flex max-w-md gap-2">
-          <input type="email" required placeholder="you@example.com" className="h-12 flex-1 rounded-lg border border-input bg-background px-4 text-sm" />
-          <button type="submit" className="h-12 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground">Subscribe</button>
-        </form>
+        <SubscribeBox className="mt-8" />
       </ListingHeader>
       <section className="container-narrow py-14">
         {!data.length && <p className="text-center text-muted-foreground">Past newsletters will appear here once they're sent and added to the archive.</p>}

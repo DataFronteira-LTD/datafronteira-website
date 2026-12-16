@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Briefcase, Calendar, CheckCircle2, Loader2, MapPin, Send, Upload } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Rich } from "@/blocks/render";
-import { getJob, type Job } from "@/lib/growth.functions";
+import { getJob } from "@/lib/growth.functions";
 import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
 import { longDate, eventWhen } from "@/lib/dates";
 import { ShareButtons } from "@/components/site/ShareButtons";

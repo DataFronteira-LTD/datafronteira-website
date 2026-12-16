@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Calendar, CalendarX, CheckCircle2, ExternalLink, MapPin } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
-import { cancelRegistration, getRegistration, type RegDetails } from "@/lib/engage.functions";
+import { cancelRegistration, getRegistration } from "@/lib/engage.functions";
 import { AddToCalendar } from "@/components/site/Engage";
 import { SITE_NAME } from "@/lib/site-origin";
 import { eventWhen } from "@/lib/dates";

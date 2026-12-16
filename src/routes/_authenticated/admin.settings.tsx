@@ -79,6 +79,10 @@ const TABS: { id: string; label: string; fields: F[] }[] = [
       { key: "events_eyebrow", label: "Events — small label" }, { key: "events_title", label: "Events — title" }, { key: "events_subtitle", label: "Events — subtitle", type: "textarea" },
       { key: "documents_eyebrow", label: "Resources — small label" }, { key: "documents_title", label: "Resources — title" }, { key: "documents_subtitle", label: "Resources — subtitle", type: "textarea" },
       { key: "publications_eyebrow", label: "Publications — small label" }, { key: "publications_title", label: "Publications — title" }, { key: "publications_subtitle", label: "Publications — subtitle", type: "textarea" },
+      { key: "case_studies_eyebrow", label: "Case studies — small label" }, { key: "case_studies_title", label: "Case studies — title" }, { key: "case_studies_subtitle", label: "Case studies — subtitle", type: "textarea" },
+      { key: "careers_eyebrow", label: "Careers — small label" }, { key: "careers_title", label: "Careers — title" }, { key: "careers_subtitle", label: "Careers — subtitle", type: "textarea" },
+      { key: "news_eyebrow", label: "In the news — small label" }, { key: "news_title", label: "In the news — title" }, { key: "news_subtitle", label: "In the news — subtitle", type: "textarea" },
+      { key: "archive_eyebrow", label: "Newsletter archive — small label" }, { key: "archive_title", label: "Newsletter archive — title" }, { key: "archive_subtitle", label: "Newsletter archive — subtitle", type: "textarea" },
     ],
   },
   {

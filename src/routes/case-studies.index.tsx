@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ListingHeader } from "@/components/site/ListingHeader";
-import { listCaseStudies, type CaseStudy } from "@/lib/growth.functions";
+import { listCaseStudies } from "@/lib/growth.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
 

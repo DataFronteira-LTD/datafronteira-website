@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getCertificate, type CertificateData } from "@/lib/engage.functions";
+import { getCertificate } from "@/lib/engage.functions";
 import { longDate } from "@/lib/dates";
 
 export const Route = createFileRoute("/certificate/$token")({

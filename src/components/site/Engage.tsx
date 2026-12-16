@@ -7,6 +7,7 @@ import { CalendarPlus, CheckCircle2, Copy, Download, Loader2, MessageCircle, Quo
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { requestGatedDownload } from "@/lib/growth.functions";
 import { eventRegistrationInfo, registerForEvent, submitSignup } from "@/lib/engage.functions";
+import { subscribeNewsletter } from "@/lib/forms.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { whatsappLink } from "@/lib/site-settings";
 import { gcalUrl } from "@/lib/calendar";
@@ -199,19 +200,36 @@ export function WhatsAppButton() {
 
 // ---------------------------------------------------------------- citations
 type Citable = { title: string; authors: string | null; year: number | null; journal?: string | null; doi?: string | null; url?: string | null };
-const authorList = (a: string | null) => (a ?? "").split(/;|,(?![^()]*\))| and |&/).map((x) => x.trim()).filter(Boolean);
+// Authors are separated by ";" (preferred, allows "Obi, A."), or by commas / "and" / "&" when no ";" is used.
+const authorList = (a: string | null) => {
+  const s = (a ?? "").trim();
+  return s.split(s.includes(";") ? /;/ : /,(?![^()]*\))| and |&/).map((x) => x.trim()).filter(Boolean);
+};
+// "Ada Obi" → { last: "Obi", first: "Ada" }. Already-inverted ("Obi, A.") and one-word / organisation names are kept.
+const splitName = (n: string) => {
+  if (n.includes(",")) { const [last, ...rest] = n.split(","); return { last: last.trim(), first: rest.join(",").trim() }; }
+  const parts = n.split(/\s+/);
+  if (parts.length < 2 || parts.length > 4) return { last: n, first: "" };
+  return { last: parts[parts.length - 1], first: parts.slice(0, -1).join(" ") };
+};
+const initials = (first: string) => first.split(/[\s.]+/).filter(Boolean).map((w) => (w.length <= 2 && w === w.toUpperCase() ? w.replace(/(.)/g, "$1.") : w[0].toUpperCase() + ".")).join(" ");
+const inverted = (n: string) => { const { last, first } = splitName(n); return first ? `${last}, ${initials(first)}` : last; };
+const joinList = (xs: string[], amp: string) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")}${amp === "&" ? "," : ""} ${amp} ${xs[xs.length - 1]}`);
 
 export function citations(p: Citable) {
   const authors = authorList(p.authors);
-  const who = authors.length ? authors.join(", ") : SITE_NAME;
+  const names = authors.map(inverted);
+  const apaWho = names.length ? joinList(names, "&") : SITE_NAME;
+  const harvardWho = names.length ? joinList(names, "and") : SITE_NAME;
   const year = p.year ?? "n.d.";
   const pub = p.journal || SITE_NAME;
   const link = p.doi ? `https://doi.org/${p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}` : p.url || "";
-  const key = `${(authors[0] ?? SITE_NAME).split(/\s+/).pop()!.replace(/[^A-Za-z]/g, "").toLowerCase()}${p.year ?? ""}`;
+  const key = `${(authors[0] ? splitName(authors[0]).last : SITE_NAME.split(/\s+/).pop()!).replace(/[^A-Za-z]/g, "").toLowerCase()}${p.year ?? ""}`;
+  const bibAuthors = authors.map((n) => { const { last, first } = splitName(n); return first ? `${last}, ${first}` : `{${last}}`; }).join(" and ") || `{${SITE_NAME}}`;
   return {
-    APA: `${who} (${year}). ${p.title}. ${pub}.${link ? ` ${link}` : ""}`,
-    Harvard: `${who} (${year}) ${p.title}. ${pub}.${link ? ` Available at: ${link}` : ""}`,
-    BibTeX: `@misc{${key || "ref"},\n  title  = {${p.title}},\n  author = {${authors.join(" and ") || SITE_NAME}},\n  year   = {${p.year ?? ""}},\n  publisher = {${pub}},${p.doi ? `\n  doi    = {${p.doi}},` : ""}${link ? `\n  url    = {${link}},` : ""}\n}`,
+    APA: `${apaWho} (${year}). ${p.title}. ${pub}.${link ? ` ${link}` : ""}`,
+    Harvard: `${harvardWho} (${year}) ${p.title}. ${pub}.${link ? ` Available at: ${link}` : ""}`,
+    BibTeX: `@misc{${key || "ref"},\n  title  = {${p.title}},\n  author = {${bibAuthors}},\n  year   = {${p.year ?? ""}},\n  publisher = {${pub}},${p.doi ? `\n  doi    = {${p.doi}},` : ""}${link ? `\n  url    = {${link}},` : ""}\n}`,
   };
 }
 
@@ -239,5 +257,27 @@ export function CiteButton({ p }: { p: Citable }) {
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+// ---------------------------------------------------------------- newsletter sign-up (compact, for listing headers)
+export function SubscribeBox({ className = "" }: { className?: string }) {
+  const send = useServerFn(subscribeNewsletter);
+  const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    try { await send({ data: { email, website } }); setDone(true); } catch (err) { toast.error((err as Error).message); } finally { setBusy(false); }
+  }
+  if (done) return <p className={`flex items-center justify-center gap-2 text-sm font-medium ${className}`}><CheckCircle2 className="h-5 w-5" /> Almost done — please check your inbox and click the link to confirm.</p>;
+  return (
+    <form onSubmit={submit} className={`relative mx-auto flex max-w-md gap-2 ${className}`}>
+      <Hp value={website} onChange={setWebsite} />
+      <input type="email" required maxLength={320} aria-label="Your email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 flex-1 rounded-lg border border-input bg-background px-4 text-sm text-foreground" />
+      <button type="submit" disabled={busy} className="h-12 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground disabled:opacity-60">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}</button>
+    </form>
   );
 }

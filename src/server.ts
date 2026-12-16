@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { findRedirect } from "./server/redirects.server";
+import { EMBED_FRAME_HOSTS } from "./lib/embeds";
 import { recordServerError } from "./server/errors.server";
 
 type ServerEntry = {
@@ -95,8 +96,8 @@ const CSP = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.tawk.to wss://*.tawk.to${PROD ? "" : " ws: wss:"}`,
-  // Video players, the chat widget and online-booking calendars (see BOOKING_HOSTS in site-settings.ts).
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://player.vimeo.com https://*.tawk.to " +
+  // Embedded players (EMBED_FRAME_HOSTS), the chat widget and online-booking calendars (see BOOKING_HOSTS in site-settings.ts).
+  `frame-src 'self' ${EMBED_FRAME_HOSTS.map((h) => "https://" + h).join(" ")} https://*.tawk.to ` +
     "https://calendly.com https://*.calendly.com https://cal.com https://*.cal.com https://calendar.google.com https://outlook.office365.com https://outlook.office.com " +
     "https://tidycal.com https://zcal.co https://bookings.zoho.com https://*.zohobookings.com https://koalendar.com https://meetings.hubspot.com https://app.hubspot.com",
   "frame-ancestors 'self'",

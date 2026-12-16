@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Briefcase, MapPin, Clock } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ListingHeader } from "@/components/site/ListingHeader";
-import { listJobs, type Job } from "@/lib/growth.functions";
+import { listJobs } from "@/lib/growth.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
 import { longDate } from "@/lib/dates";

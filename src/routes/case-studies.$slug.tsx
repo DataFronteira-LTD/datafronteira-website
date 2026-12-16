@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Rich } from "@/blocks/render";
-import { getCaseStudy, type CaseStudy } from "@/lib/growth.functions";
+import { getCaseStudy } from "@/lib/growth.functions";
 import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
 import { ShareButtons } from "@/components/site/ShareButtons";
 

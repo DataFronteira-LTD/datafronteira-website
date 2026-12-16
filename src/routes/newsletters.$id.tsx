@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
-import { archivedNewsletter, type ArchivedNL } from "@/lib/engage.functions";
+import { archivedNewsletter } from "@/lib/engage.functions";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
 import { longDate } from "@/lib/dates";
 
