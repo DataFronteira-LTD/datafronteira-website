@@ -1,9 +1,10 @@
+import { DriveSetupGuide } from "@/components/admin/DriveSetupGuide";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { CheckCircle2, CloudUpload, Copy, Database, Download, FolderArchive, Mail, TriangleAlert } from "lucide-react";
+import { CheckCircle2, CloudUpload, Database, Download, FolderArchive, Mail, TriangleAlert } from "lucide-react";
 import { AdminPage } from "@/components/admin/AdminSidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -164,23 +165,7 @@ function OffServer() {
           </div>
         ) : (
           <>
-            <details className="rounded-xl border bg-muted/40 p-4 text-sm" open={!drive.client_id}>
-              <summary className="cursor-pointer font-medium">One-time setup in Google (about 5 minutes)</summary>
-              <ol className="mt-3 list-decimal space-y-2 pl-5">
-                <li>Open <a className="text-accent underline" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noreferrer">Google Cloud Console</a> while signed in to the Google account that should hold the backups, and create a project (any name, e.g. “Website backups”).</li>
-                <li>Go to <em>APIs &amp; Services → Library</em>, search for <strong>Google Drive API</strong> and click <em>Enable</em>.</li>
-                <li>Go to <em>Google Auth Platform</em> (or <em>OAuth consent screen</em>) → <em>Get started</em>. App name: your organisation’s name; audience: <strong>External</strong>; your email as contact.</li>
-                <li>Under <em>Audience</em>, click <strong>Publish app</strong> (status “In production”). Otherwise Google disconnects the backup every 7 days.</li>
-                <li>Under <em>Clients</em>, click <em>Create client</em> → type <strong>Web application</strong>. Under <em>Authorised redirect URIs</em> add exactly:
-                  <div className="mt-1 flex items-center gap-2">
-                    <code className="break-all rounded bg-background px-2 py-1 font-mono text-xs">{drive.redirect_uri}</code>
-                    <Button type="button" size="icon" variant="ghost" className="h-7 w-7" onClick={() => { navigator.clipboard.writeText(drive.redirect_uri); toast.success("Copied"); }}><Copy className="h-3.5 w-3.5" /></Button>
-                  </div>
-                </li>
-                <li>Copy the <strong>Client ID</strong> and <strong>Client secret</strong> into the boxes below and click Save, then <em>Connect Google Drive</em>.</li>
-                <li>Google may warn that the app “isn’t verified” — that’s expected for your own private app. Click <em>Advanced → Go to … (unsafe)</em> and allow access.</li>
-              </ol>
-            </details>
+            <DriveSetupGuide redirectUri={drive.redirect_uri} open={!drive.client_id} privacyPath="/privacy-policy" termsPath="/terms-of-service" />
             <form className="grid gap-3 md:grid-cols-2" onSubmit={async (e) => {
               e.preventDefault();
               try { await saveDrive({ data: { client_id: clientId.trim(), client_secret: secret.trim() || null } }); setSecret(""); toast.success("Saved"); refresh(); } catch (x) { err(x); }
