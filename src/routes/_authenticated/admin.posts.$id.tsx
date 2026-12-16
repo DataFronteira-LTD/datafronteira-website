@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { MediaLink } from "@/components/site/EmbedView";
 import { ImageField } from "@/components/admin/MediaPicker";
 import { adminGet, adminSave, listPostRevisions } from "@/lib/admin.functions";
 import { requestChanges, requestReview } from "@/lib/insights.functions";
@@ -18,8 +19,8 @@ import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/_authenticated/admin/posts/$id")({ component: PostEditor });
 
-type Post = { id?: string; title: string; slug: string; excerpt: string; content: string; cover_image: string; tags: string[]; category: string; author_name: string; published: boolean; published_at: string | null };
-const EMPTY: Post = { title: "", slug: "", excerpt: "", content: "", cover_image: "", tags: [], category: "", author_name: "", published: false, published_at: null };
+type Post = { id?: string; title: string; slug: string; excerpt: string; content: string; cover_image: string; tags: string[]; category: string; author_name: string; published: boolean; published_at: string | null; media_url: string };
+const EMPTY: Post = { title: "", slug: "", excerpt: "", content: "", cover_image: "", tags: [], category: "", author_name: "", published: false, published_at: null, media_url: "" };
 
 function toLocal(v: string | null) {
   if (!v) return "";
@@ -63,7 +64,7 @@ function PostEditor() {
       setPost({
         id: String(d.id), title: String(d.title ?? ""), slug: String(d.slug ?? ""), excerpt: String(d.excerpt ?? ""), content: String(d.content ?? ""),
         cover_image: String(d.cover_image ?? ""), tags: (d.tags as string[]) ?? [], category: String(d.category ?? ""), author_name: String(d.author_name ?? ""), published: Boolean(d.published),
-        published_at: (d.published_at as string) ?? null,
+        published_at: (d.published_at as string) ?? null, media_url: String(d.media_url ?? ""),
       });
       setReviewAt((d.review_requested_at as string) ?? null);
     }
@@ -163,6 +164,10 @@ function PostEditor() {
           <div className="space-y-3 rounded-2xl border bg-card p-4">
             <Label>Cover image</Label>
             <ImageField value={post.cover_image} onChange={(v) => set({ cover_image: v })} />
+            <Label>Featured video, podcast or news link (optional)</Label>
+            <Input value={post.media_url} onChange={(e) => set({ media_url: e.target.value })} placeholder="https://youtube.com/… or a newspaper article" />
+            <p className="text-xs text-muted-foreground">Shown under the cover image. To put videos or article cards inside the text, use the ▶ button in the editor toolbar.</p>
+            {/^https?:\/\//.test(post.media_url) && <MediaLink url={post.media_url} title={post.title} />}
           </div>
           <div className="space-y-3 rounded-2xl border bg-card p-4">
             <div><Label>Summary (shown on cards & Google)</Label><Textarea rows={3} value={post.excerpt} onChange={(e) => set({ excerpt: e.target.value })} /></div>

@@ -8,6 +8,10 @@ import { submitContactMessage, subscribeNewsletter } from "@/lib/forms.functions
 import { useSiteSettings } from "@/lib/use-site-settings";
 import type { Block } from "./schema";
 import type { BlockData, DocumentRow, EventRow, Post } from "@/lib/content.functions";
+import { embedFor } from "@/lib/embeds";
+import { validBookingUrl } from "@/lib/site-settings";
+import { EmbedView, LinkCardView } from "@/components/site/EmbedView";
+import { GatedDownload, SignupForm } from "@/components/site/Engage";
 import { dayOfMonth, monthShort, shortDate } from "@/lib/dates";
 
 // ---------------------------------------------------------------- helpers
@@ -483,13 +487,13 @@ function Cta({ p }: { p: P }) {
 }
 
 // ---------------------------------------------------------------- Media
+/** Video / podcast / social player for any supported link (YouTube, Vimeo, Facebook, Spotify…), or a link card. */
 export function VideoPlayer({ url, title }: { url: string; title?: string }) {
-  const v = videoEmbed(url);
-  if (!v) return <div className="flex aspect-video items-center justify-center rounded-2xl bg-muted text-muted-foreground"><Video className="h-8 w-8" /></div>;
-  if (v.kind === "iframe") {
-    return <iframe src={v.src} title={title || "Video"} className="aspect-video w-full rounded-2xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />;
-  }
-  return <video src={v.src} controls preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />;
+  const e = embedFor(url);
+  if (!e) return <div className="flex aspect-video items-center justify-center rounded-2xl bg-muted text-muted-foreground"><Video className="h-8 w-8" /></div>;
+  if (e.kind === "link") return <LinkCardView href={e.src} title={title || e.src} site={e.provider} />;
+  if (e.kind === "video") return <video src={e.src} controls preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />;
+  return <EmbedView embed={e} title={title} />;
 }
 
 function VideoBlock({ p }: { p: P }) {
@@ -557,7 +561,7 @@ function LatestPosts({ p }: { p: P }) {
 }
 
 export function EventItem({ e, past }: { e: EventRow; past?: boolean }) {
-  const href = past ? (e.recording_url ? `/events#${e.slug}` : e.slides_url || "/events") : e.registration_url || "/events";
+  const href = past ? (e.recording_url ? `/events#${e.slug}` : e.slides_url || "/events") : e.rsvp ? `/events#${e.slug}` : e.registration_url || "/events";
   return (
     <SmartLink to={href} className="glass group flex gap-5 rounded-2xl p-5 transition hover:border-accent/50">
       {past ? (
@@ -576,7 +580,7 @@ export function EventItem({ e, past }: { e: EventRow; past?: boolean }) {
         </p>
         {e.description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{e.description}</p>}
         {past && e.recording_url && <span className="mt-2 inline-block text-xs font-semibold text-accent">Watch the recording →</span>}
-        {!past && e.registration_url && <span className="mt-2 inline-block text-xs font-semibold text-accent">Register →</span>}
+        {!past && (e.rsvp || e.registration_url) && <span className="mt-2 inline-block text-xs font-semibold text-accent">Register →</span>}
       </div>
     </SmartLink>
   );
@@ -633,9 +637,11 @@ export function DocumentRowItem({ d }: { d: DocumentRow }) {
           </div>
         </div>
       </div>
-      <a href={d.file_url} target="_blank" rel="noreferrer" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:opacity-90">
-        <Download className="h-4 w-4" /> Download
-      </a>
+      {d.gated ? <GatedDownload id={d.id} title={d.title} /> : (
+        <a href={d.file_url} target="_blank" rel="noreferrer" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:opacity-90">
+          <Download className="h-4 w-4" /> Download
+        </a>
+      )}
     </div>
   );
 }
@@ -701,7 +707,7 @@ function ContactSection({ p }: { p: P }) {
   const st = useSiteSettings();
   const submit = useServerFn(submitContactMessage);
   const subjects = lines(p.subjects);
-  const f = useFormSubmit(submit as never, { name: "", email: "", phone: "", subject: "", message: "", website: "" }, "Message sent. We'll get back to you shortly.");
+  const f = useFormSubmit(submit as never, { name: "", email: "", phone: "", company: "", subject: "", message: "", website: "" }, "Message sent. We'll get back to you shortly.");
   const info = [
     st.contact_email && { icon: Mail, title: "Email Us", value: st.contact_email, link: `mailto:${st.contact_email}`, note: "We typically respond within 24 hours" },
     st.contact_email_2 && { icon: Mail, title: "Email Us", value: st.contact_email_2, link: `mailto:${st.contact_email_2}`, note: "Alternative contact email" },
@@ -736,6 +742,7 @@ function ContactSection({ p }: { p: P }) {
                   ) : <input maxLength={300} className={FIELD} placeholder="Subject" {...f.bind("subject")} />}
                 </label>
               </div>
+              {!!p.askCompany && <label className="block"><span className="mb-2 block text-sm font-medium">Company / organisation</span><input maxLength={200} className={FIELD} name="organization" autoComplete="organization" {...f.bind("company")} /></label>}
               <label className="block"><span className="mb-2 block text-sm font-medium">Message *</span>
                 <textarea required rows={6} maxLength={5000} className={`${FIELD} h-auto py-3`} placeholder="Tell us about your project or enquiry..." {...f.bind("message")} />
               </label>
@@ -785,11 +792,131 @@ function NewsletterSignup({ p }: { p: P }) {
   );
 }
 
+// ---------------------------------------------------------------- growth & media blocks
+function Booking({ p }: { p: P }) {
+  const st = useSiteSettings();
+  const { preview } = useContext(BlockCtx);
+  const url = validBookingUrl(s(p.url) || st.booking_url);
+  const height = Math.min(Math.max(Number(p.height) || 720, 400), 1400);
+  return (
+    <Section p={p}>
+      {(s(p.title) || s(p.text)) && <div className="mb-8 text-center"><Title p={p} />{s(p.text) && <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{s(p.text)}</p>}</div>}
+      {url ? (
+        <div className="glass card-shadow mx-auto max-w-4xl overflow-hidden rounded-2xl">
+          <iframe src={url} title="Book a time" loading="lazy" className="w-full" style={{ height }} />
+        </div>
+      ) : (
+        <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-border p-10 text-center">
+          <Calendar className="mx-auto h-8 w-8 text-accent" />
+          <p className="mt-3 text-muted-foreground">{preview ? "Add your Calendly / Google Calendar booking link in Site Settings → Contact (or in this section) and the calendar appears here." : "Online booking is coming soon — please get in touch and we'll find a time."}</p>
+          {!preview && <Link to={"/contact" as never} className={`${BTN_MAIN} mt-6`}>Contact us <ArrowRight className="h-4 w-4" /></Link>}
+        </div>
+      )}
+    </Section>
+  );
+}
+
+function SignupList({ p }: { p: P }) {
+  const { preview } = useContext(BlockCtx);
+  return (
+    <Section p={p}>
+      <div className="glass card-shadow mx-auto max-w-3xl rounded-3xl p-8 text-center md:p-12">
+        {s(p.eyebrow) && <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">{s(p.eyebrow)}</p>}
+        <Title p={p} />
+        {s(p.text) && <p className="mx-auto mb-8 mt-4 max-w-xl text-muted-foreground">{s(p.text)}</p>}
+        <SignupForm list={s(p.list) || s(p.title)} buttonLabel={s(p.buttonLabel)} askOrganization={!!p.askOrganization} successText={s(p.successText)} preview={preview} />
+      </div>
+    </Section>
+  );
+}
+
+function CaseStudiesBlock({ p }: { p: P }) {
+  const { data } = useContext(BlockCtx);
+  const items = (data.caseStudies ?? []).slice(0, Number(p.count) || 3);
+  if (!items.length) return null;
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((c) => (
+          <Link key={c.id} to={"/case-studies/$slug" as never} params={{ slug: c.slug } as never} className="glass card-shadow group reveal flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:border-accent/50">
+            {c.cover_image ? <img src={c.cover_image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" /> : <div className="aspect-[16/10] w-full bg-gradient-to-br from-primary/20 to-accent/20" />}
+            <div className="flex flex-1 flex-col p-6">
+              {(c.industry || c.client) && <p className="text-xs font-semibold uppercase tracking-wider text-accent">{[c.industry, c.client].filter(Boolean).join(" · ")}</p>}
+              <h3 className="mt-2 font-display text-lg font-semibold leading-snug group-hover:text-accent">{c.title}</h3>
+              {c.summary && <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{c.summary}</p>}
+              {c.metrics[0] && <p className="mt-4 text-sm"><span className="font-display text-2xl font-bold text-accent">{c.metrics[0].value}</span> <span className="text-muted-foreground">{c.metrics[0].label}</span></p>}
+            </div>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-10 text-center"><Link to={"/case-studies" as never} className={BTN_ALT}>All case studies <ArrowRight className="h-4 w-4" /></Link></div>
+    </Section>
+  );
+}
+
+function JobsBlock({ p }: { p: P }) {
+  const { data } = useContext(BlockCtx);
+  const jobs = data.jobs ?? [];
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className="mx-auto max-w-3xl space-y-3">
+        {jobs.map((j) => (
+          <Link key={j.id} to={"/careers/$slug" as never} params={{ slug: j.slug } as never} className="glass flex items-center justify-between gap-4 rounded-xl p-5 transition hover:border-accent/50">
+            <div><p className="font-semibold">{j.title}</p><p className="text-sm text-muted-foreground">{[j.department, j.location, j.employment_type].filter(Boolean).join(" · ")}</p></div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-accent" />
+          </Link>
+        ))}
+        {!jobs.length && <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{s(p.emptyText) || "There are no open positions right now — but we're always happy to hear from talented people."}</p>}
+      </div>
+    </Section>
+  );
+}
+
+function PressBlock({ p }: { p: P }) {
+  const { data } = useContext(BlockCtx);
+  const items = (data.press ?? []).slice(0, Number(p.count) || 6);
+  if (!items.length) return null;
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className="grid gap-5 md:grid-cols-2">
+        {items.map((x) => <LinkCardView key={x.id} href={x.url} title={x.title} site={[x.outlet, x.published_on ? fmtDate(x.published_on) : ""].filter(Boolean).join(" · ")} image={x.image} description={x.excerpt} />)}
+      </div>
+      <div className="mt-6 text-center"><Link to={"/in-the-news" as never} className={BTN_ALT}>All media coverage <ArrowRight className="h-4 w-4" /></Link></div>
+    </Section>
+  );
+}
+
+function LinksBlock({ p }: { p: P }) {
+  const items = list(p.items).filter((it) => s(it.url));
+  return (
+    <Section p={p}>
+      <Heading p={p} />
+      <div className={`grid gap-6 ${p.columns === "1" ? "mx-auto max-w-3xl" : "md:grid-cols-2"}`}>
+        {items.map((it, i) => {
+          const e = embedFor(s(it.url));
+          return (
+            <div key={i} className="reveal">
+              {e && e.kind !== "link" ? <EmbedView embed={e} title={s(it.title)} /> : (
+                <LinkCardView href={s(it.url)} title={s(it.title) || s(it.url)} site={s(it.outlet) || (e?.provider ?? "")} image={s(it.image)} description={s(it.text)} />
+              )}
+              {e && e.kind !== "link" && (s(it.title) || s(it.text)) && <div className="mt-3"><p className="font-semibold">{s(it.title)}</p>{s(it.text) && <p className="text-sm text-muted-foreground">{s(it.text)}</p>}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
 // ---------------------------------------------------------------- registry
 const RENDERERS: Record<string, React.ComponentType<{ p: P }>> = {
   heroSplit: HeroSplit, pageHero: PageHero, iconCards: IconCards, checklistSplit: ChecklistSplit, steps: Steps, stats: Stats,
   testimonials: Testimonials, faq: Faq, richText: RichTextBlock, imageText: ImageText, cta: Cta, video: VideoBlock, image: SingleImage,
   latestPosts: LatestPosts, eventsBlock: EventsBlock, documentsList: DocumentsList, partnersStrip: PartnersStrip, teamGrid: TeamGrid, contactSection: ContactSection, newsletterSignup: NewsletterSignup,
+  booking: Booking, signupList: SignupList, caseStudies: CaseStudiesBlock, jobsList: JobsBlock, pressList: PressBlock, mediaLinks: LinksBlock,
 };
 
 export function BlockRenderer({ blocks, data, preview = false, selectedId, onSelect }: {

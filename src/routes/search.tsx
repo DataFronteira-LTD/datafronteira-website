@@ -77,7 +77,7 @@ function SearchPage() {
           <Section icon={FolderOpen} title="Resources">
             {data.docs.map((d) => (
               <li key={str(d.id)} className="glass rounded-xl p-5">
-                <a href={str(d.file_url)} target="_blank" rel="noreferrer" className="font-semibold hover:text-accent">{str(d.title)}</a>
+                <a href={str(d.file_url) || "/resources"} target="_blank" rel="noreferrer" className="font-semibold hover:text-accent">{str(d.title)}</a>
                 <p className="mt-1 text-sm text-muted-foreground">{[str(d.category), str(d.description)].filter(Boolean).join(" · ")}</p>
               </li>
             ))}

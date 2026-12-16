@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/use-auth";
 import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
 import { longDate } from "@/lib/dates";
 import { AuthorBox, ShareButtons } from "@/components/site/ShareButtons";
+import { MediaLink } from "@/components/site/EmbedView";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -78,6 +79,7 @@ function BlogPost() {
         </header>
         <div className="container-narrow max-w-4xl py-12">
           {post.cover_image && <img src={post.cover_image} alt="" className="card-shadow mb-12 w-full rounded-2xl object-cover" />}
+          {post.media_url && <div className="mb-12"><MediaLink url={post.media_url} title={post.title} /></div>}
           <Rich html={post.content} className="text-lg text-foreground/90 [&_h2]:font-display [&_h3]:font-display" />
           {post.tags?.length > 0 && (
             <div className="mt-12 flex flex-wrap gap-2 border-t border-border pt-8">

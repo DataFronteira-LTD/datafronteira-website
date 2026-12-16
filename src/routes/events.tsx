@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Calendar, Download, ExternalLink, FileText, Headphones, MapPin, PlayCircle } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { VideoPlayer } from "@/blocks/render";
+import { AddToCalendar, EventRegister } from "@/components/site/Engage";
 import { ListingHeader } from "@/components/site/ListingHeader";
 import { listEvents } from "@/lib/content.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
+import type { EventRow } from "@/lib/content.functions";
 import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
 import { longDate } from "@/lib/dates";
 
@@ -28,7 +30,7 @@ function EventsPage() {
   const s = useSiteSettings();
   const events = Route.useLoaderData();
   const now = Date.now();
-  const upcoming = events.filter((e) => new Date(e.starts_at).getTime() >= now).reverse();
+  const upcoming = events.filter((e) => new Date(e.starts_at).getTime() >= now).reverse() as (EventRow & { rsvp?: boolean })[];
   const past = events.filter((e) => new Date(e.starts_at).getTime() < now);
   const [tab, setTab] = useState<"upcoming" | "past">(upcoming.length ? "upcoming" : "past");
   const shown = tab === "upcoming" ? upcoming : past;
@@ -86,10 +88,12 @@ function EventsPage() {
               {e.recording_url && !isAudio(e.recording_url) && tab === "past" && (
                 <div className="mt-5"><VideoPlayer url={e.recording_url} title={e.title} /></div>
               )}
-              <div className="mt-auto flex flex-wrap gap-4 pt-5 text-sm">
-                {tab === "upcoming" && e.registration_url && (
+              <div className="mt-auto flex flex-wrap items-center gap-4 pt-5 text-sm">
+                {tab === "upcoming" && e.rsvp && <EventRegister e={{ ...e, ends_at: e.ends_at ?? null }} label="Register" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:opacity-90" />}
+                {tab === "upcoming" && !e.rsvp && e.registration_url && (
                   <a href={e.registration_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-accent hover:underline">Register <ExternalLink className="h-3.5 w-3.5" /></a>
                 )}
+                {tab === "upcoming" && <AddToCalendar e={{ ...e, ends_at: e.ends_at ?? null }} className="text-xs" />}
                 {e.recording_url && (isAudio(e.recording_url) ? (
                   <a href={e.recording_url} download className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"><Download className="h-3.5 w-3.5" /> Download audio</a>
                 ) : (

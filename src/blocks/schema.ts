@@ -223,10 +223,10 @@ export const BLOCKS: BlockDef[] = [
   // ---------------------------------------------------------------- Media
   {
     type: "video",
-    label: "Video",
-    description: "A YouTube/Vimeo link or an uploaded video.",
+    label: "Video / podcast / social post",
+    description: "Plays a YouTube, Vimeo, Facebook, Instagram, TikTok, LinkedIn, Spotify, SoundCloud or Google Slides link — or an uploaded video.",
     category: "Media",
-    fields: [title, { name: "url", label: "Video", type: "video" }, { name: "caption", label: "Caption", type: "text" }, bg],
+    fields: [title, { name: "url", label: "Video or link", type: "video", help: "Upload a video, or paste a link (YouTube, Vimeo, Facebook, Instagram, TikTok, LinkedIn post, Spotify, SoundCloud, Google Slides/Docs/Drive…)." }, { name: "caption", label: "Caption", type: "text" }, bg],
     defaults: { url: "", background: "plain" },
   },
   {
@@ -239,7 +239,48 @@ export const BLOCKS: BlockDef[] = [
     defaults: { width: "contained" },
   },
 
+  {
+    type: "mediaLinks",
+    label: "Videos & news links",
+    description: "Several links shown together: videos and podcasts play on the page; newspaper and website articles appear as cards with a headline and picture.",
+    category: "Media",
+    fields: [eyebrow(), title, highlight, intro,
+      { name: "columns", label: "Layout", type: "select", options: [{ value: "2", label: "Two per row" }, { value: "1", label: "One per row" }] },
+      { name: "items", label: "Links", type: "list", itemLabel: "link", fields: [
+        { name: "url", label: "Link (video, podcast, social post or article)", type: "url" },
+        { name: "title", label: "Headline / title", type: "text" },
+        { name: "outlet", label: "Newspaper / website (for articles)", type: "text" },
+        { name: "image", label: "Picture (for articles, optional)", type: "image" },
+        { name: "text", label: "Short summary (optional)", type: "textarea" },
+      ] }, bg],
+    defaults: { eyebrow: "Media", title: "In the", highlight: "News", columns: "2", items: [{ url: "", title: "", outlet: "" }], background: "plain" },
+  },
+
   // ---------------------------------------------------------------- Dynamic
+  {
+    type: "pressList",
+    label: "Media coverage (In the news)",
+    description: "The newest items from Admin → In the news (newspaper, TV, radio and online coverage).",
+    category: "Dynamic",
+    fields: [eyebrow(), title, highlight, intro, { name: "count", label: "How many", type: "number" }, bg],
+    defaults: { eyebrow: "Media", title: "In the", highlight: "News", intro: "", count: 4, background: "plain" },
+  },
+  {
+    type: "caseStudies",
+    label: "Case studies",
+    description: "Cards linking to your case studies (Admin → Case Studies).",
+    category: "Dynamic",
+    fields: [eyebrow(), title, highlight, intro, { name: "count", label: "How many", type: "number" }, bg],
+    defaults: { eyebrow: "Case Studies", title: "Our Work in", highlight: "Action", intro: "", count: 3, background: "plain" },
+  },
+  {
+    type: "jobsList",
+    label: "Open positions",
+    description: "The job openings from Admin → Careers, linking to their application forms.",
+    category: "Dynamic",
+    fields: [eyebrow(), title, highlight, intro, { name: "emptyText", label: "Text when there are no openings", type: "textarea" }, bg],
+    defaults: { eyebrow: "Careers", title: "Open", highlight: "Positions", intro: "", background: "plain" },
+  },
   {
     type: "latestPosts",
     label: "Latest blog posts",
@@ -294,6 +335,7 @@ export const BLOCKS: BlockDef[] = [
       { name: "subjects", label: "Subject choices (one per line, optional)", type: "textarea" },
       { name: "infoTitle", label: "Details title", type: "text" }, { name: "infoText", label: "Details intro", type: "textarea" },
       { name: "hours", label: "Office hours", type: "textarea" },
+      { name: "askCompany", label: "Ask for the company / organisation name", type: "boolean" },
     ],
     defaults: { formTitle: "Get in Touch", formText: "Fill out the form and our team will get back to you within 24 hours.", infoTitle: "Other Ways to Reach Us", infoText: "", hours: "Monday – Friday: 9:00 AM – 5:00 PM" },
   },
@@ -306,6 +348,31 @@ export const BLOCKS: BlockDef[] = [
     defaults: { title: "Stay", highlight: "Informed", text: "Get our latest insights on data and analytics.", background: "plain" },
   },
 ];
+
+BLOCKS.push(
+  {
+    type: "booking",
+    label: "Booking calendar",
+    description: "Lets visitors pick a meeting time (Calendly, Google Calendar appointments, Cal.com, Microsoft Bookings…).",
+    category: "Forms",
+    fields: [title, highlight, { name: "text", label: "Text", type: "textarea" },
+      { name: "url", label: "Booking page link (leave empty to use the one in Site Settings → Contact)", type: "url" },
+      { name: "height", label: "Height in pixels (default 720)", type: "number" }, bg],
+    defaults: { title: "Book a", highlight: "Call", text: "Pick a time that suits you.", url: "", height: 720, background: "plain" },
+  },
+  {
+    type: "signupList",
+    label: "Sign-up list / waitlist",
+    description: "Collects names and emails for a list (e.g. an academy waitlist or interest list). See them in Admin → Sign-up lists.",
+    category: "Forms",
+    fields: [eyebrow(), title, highlight, { name: "text", label: "Text", type: "textarea" },
+      { name: "list", label: "List name (people are grouped by this name in the admin)", type: "text" },
+      { name: "buttonLabel", label: "Button text", type: "text" },
+      { name: "askOrganization", label: "Also ask for their organisation", type: "boolean" },
+      { name: "successText", label: "Message after signing up", type: "text" }, bg],
+    defaults: { eyebrow: "Coming soon", title: "Join the", highlight: "Waitlist", text: "Be the first to know when registration opens.", list: "Waitlist", buttonLabel: "Join the waitlist", askOrganization: false, successText: "", background: "tint" },
+  },
+);
 
 export const BLOCK_MAP: Record<string, BlockDef> = Object.fromEntries(BLOCKS.map((b) => [b.type, b]));
 

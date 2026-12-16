@@ -13,3 +13,12 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[], c
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+/** Saves CSV text produced on the server (already spreadsheet-safe) as a download. */
+export function saveCsv(csv: string, name: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `${name}-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

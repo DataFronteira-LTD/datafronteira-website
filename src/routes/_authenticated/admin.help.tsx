@@ -107,6 +107,67 @@ const GUIDES: Guide[] = [
       "The dashboard shows the last 7 days at a glance.",
     ],
   },
+  {
+    id: "leads", title: "Track leads and follow up", who: "Editors and admins",
+    steps: [
+      <><L to="/admin/leads">Leads</L> shows enquiries as columns: New → Contacted → Proposal sent → Won or Lost.</>,
+      "Click a card to change its stage, add the company and deal value, and set a follow-up date. Leads due for follow-up are highlighted at the top.",
+      "Export the pipeline to CSV for Excel or your CRM.",
+    ],
+  },
+  {
+    id: "case-studies", title: "Add a case study or success story", who: "Editors and admins",
+    steps: [
+      <><L to="/admin/case-studies">Case Studies</L> → Add. Enter the client name, challenge, your solution, and results with numbers if possible.</>,
+      "A pull quote from the client and their logo make the page stronger.",
+      "Published case studies appear on the Case Studies page and in any Case studies section on other pages.",
+    ],
+  },
+  {
+    id: "careers", title: "Post job openings", who: "Editors and admins",
+    steps: [
+      <><L to="/admin/jobs">Jobs</L> → Add. Fill in the title, department, location, a short summary, the full description (duties and requirements) and the closing date.</>,
+      "Candidates apply on the website and their CVs arrive in Applications.",
+      "Change an application's status (New, Shortlisted, Interview, Offer, Hired, Rejected), download the CV, and add private notes.",
+    ],
+  },
+  {
+    id: "registrations", title: "Manage webinar registrations and certificates", who: "Editors and admins",
+    steps: [
+      <>When an event's "Enable registration" is on, visitors can sign up and get calendar invites and reminders.</>,
+      <><L to="/admin/registrations">Registrations</L> lists who signed up for each event. Mark attendance after the event.</>,
+      "If certificates are enabled for the event, attendees who you tick as attended can download a certificate from their email link.",
+    ],
+  },
+  {
+    id: "gated", title: "Collect leads before a download (gated resources)", who: "Editors and admins",
+    steps: [
+      <>In <L to="/admin/documents">Resources</L>, edit a document and tick "Gated (collect contact before download)".</>,
+      "Visitors fill in their name and email before getting the file — their details go to <L to=\"/admin/leads\">Leads</L>.",
+    ],
+  },
+  {
+    id: "embed", title: "Embed YouTube, podcasts, or article links", who: "Editors and admins",
+    steps: [
+      "In the blog or page editor, click the embed icon on the toolbar.",
+      "Paste a YouTube, Vimeo, Spotify, Twitter, LinkedIn, or any article URL — the editor shows a preview.",
+      "Video/audio becomes an embedded player; other URLs become a link card with the page's image and description.",
+    ],
+  },
+  {
+    id: "whatsapp", title: "Show a WhatsApp button for quick contact", who: "Admins",
+    steps: [
+      <><L to="/admin/settings">Site Settings</L>: enter your WhatsApp number (with country code, e.g. 2347041300104) and an optional pre-filled message.</>,
+      "A floating WhatsApp button appears on every page. Leave the number blank to hide it.",
+    ],
+  },
+  {
+    id: "booking", title: "Let visitors book a meeting", who: "Admins",
+    steps: [
+      <><L to="/admin/settings">Site Settings</L>: paste your Calendly, Cal.com or Google Calendar appointments link.</>,
+      "Add a Booking calendar section to any page — visitors pick a time without leaving your site.",
+    ],
+  },
 ];
 
 /** Plain text of a React node (for searching the guides). */

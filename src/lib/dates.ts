@@ -7,3 +7,5 @@ export const longDate = (d: string | Date) => fmt(d, { dateStyle: "long" });
 export const shortDate = (d: string | Date) => fmt(d, { month: "short", day: "numeric", year: "numeric" });
 export const monthShort = (d: string | Date) => fmt(d, { month: "short" });
 export const dayOfMonth = (d: string | Date) => fmt(d, { day: "numeric" });
+/** "Tuesday, 20 January 2027 at 2:00 PM (Nigeria time)" — used in emails and event pages. */
+export const eventWhen = (d: string | Date) => `${new Intl.DateTimeFormat("en-GB", { timeZone: TZ, dateStyle: "full", timeStyle: "short" }).format(new Date(d))} (Nigeria time, WAT)`;

@@ -16,6 +16,8 @@ import { adminDelete, adminList, adminReorder, adminSave } from "@/lib/admin.fun
 import { AdminPage } from "./AdminSidebar";
 import { FileField, ImageField, type PickedMedia } from "./MediaPicker";
 import { RichTextEditor } from "./RichTextEditor";
+import { linkPreview } from "@/lib/media-links.functions";
+import { MediaLink } from "@/components/site/EmbedView";
 
 export type CrudField = {
   name: string;
@@ -31,10 +33,40 @@ export type CrudField = {
   fileKind?: "image" | "video" | "document" | "all";
   allowUrl?: boolean;
   half?: boolean;
+  /** For "url": a "Fill in from link" button that copies the page's title/summary/picture/site/date into these fields. */
+  fill?: Partial<Record<"title" | "description" | "image" | "site" | "published", string>>;
+  /** For "url": show how the link will appear (player or link card). */
+  showPreview?: boolean;
 };
 
+function LinkTools({ f, value, onChange }: { f: CrudField; value: Row; onChange: (r: Row) => void }) {
+  const preview = useServerFn(linkPreview);
+  const [busy, setBusy] = useState(false);
+  const url = String(value[f.name] ?? "").trim();
+  async function fill() {
+    setBusy(true);
+    try {
+      const p = await preview({ data: { url } });
+      const next: Row = { ...value };
+      const map = f.fill ?? {};
+      const put = (key: keyof NonNullable<CrudField["fill"]>, v: string | null) => { const col = map[key]; if (col && v) next[col] = v; };
+      put("title", p.title); put("description", p.description); put("image", p.image); put("site", p.site); put("published", p.published);
+      onChange(next);
+      toast.success("Details filled in from the page — check them before saving.");
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally { setBusy(false); }
+  }
+  return (
+    <div className="mt-2 space-y-2">
+      {f.fill && <Button type="button" size="sm" variant="outline" disabled={busy || !/^https?:\/\//.test(url)} onClick={fill}>{busy ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : null}Fill in details from the link</Button>}
+      {f.showPreview && url && /^(https?:\/\/|\/uploads\/)/.test(url) && <div className="max-w-xl"><MediaLink url={url} title={String(value.title ?? "")} /></div>}
+    </div>
+  );
+}
+
 type Row = Record<string, unknown>;
-type Table = "blog_posts" | "events" | "documents" | "publications" | "team_members" | "partners";
+type Table = "blog_posts" | "events" | "documents" | "publications" | "team_members" | "partners" | "case_studies" | "jobs" | "press_links";
 
 function toLocalInput(v: unknown): string {
   if (!v) return "";
@@ -90,7 +122,10 @@ export function CrudForm({ fields, value, onChange }: { fields: CrudField[]; val
           case "datetime": return wrap(<Input type="datetime-local" value={toLocalInput(val)} onChange={(e) => set(f.name, e.target.value ? new Date(e.target.value).toISOString() : null)} />);
           case "number": return wrap(<Input type="number" value={str} onChange={(e) => set(f.name, e.target.value === "" ? null : Number(e.target.value))} />);
           case "tags": return wrap(<Input value={Array.isArray(val) ? (val as string[]).join(", ") : str} placeholder="tag one, tag two" onChange={(e) => set(f.name, e.target.value.split(",").map((t) => t.trim()).filter(Boolean))} />);
-          default: return wrap(<Input type={f.type === "url" ? "text" : "text"} value={str} placeholder={f.placeholder ?? (f.type === "url" ? "https://…" : undefined)} onChange={(e) => set(f.name, e.target.value)} />);
+          default: return wrap(<>
+            <Input type="text" value={str} placeholder={f.placeholder ?? (f.type === "url" ? "https://…" : undefined)} onChange={(e) => set(f.name, e.target.value)} />
+            {(f.fill || f.showPreview) && <LinkTools f={f} value={value} onChange={onChange} />}
+          </>);
         }
       })}
     </div>

@@ -9,14 +9,14 @@ import { confirmSubscription, newUnsubToken, processNewsletterQueue, sendNewslet
 
 export type Campaign = {
   id: string; subject: string; html: string; status: "draft" | "sending" | "sent" | "cancelled";
-  total: number; sent: number; failed: number; created_at: string; started_at: string | null; finished_at: string | null;
+  total: number; sent: number; failed: number; created_at: string; started_at: string | null; finished_at: string | null; in_archive: boolean;
 };
 
 const origin = () => siteOrigin(new URL(getRequest().url).origin);
 
 export const listCampaigns = createServerFn({ method: "POST" }).handler(async () => {
   await requireUser("editor");
-  return (await query("SELECT * FROM newsletter_campaigns ORDER BY created_at DESC LIMIT 200")).map((r) => fromDb(r)) as Campaign[];
+  return (await query("SELECT * FROM newsletter_campaigns ORDER BY created_at DESC LIMIT 200")).map((r) => fromDb(r, ["in_archive"])) as Campaign[];
 });
 
 export const saveCampaign = createServerFn({ method: "POST" })

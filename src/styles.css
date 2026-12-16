@@ -196,6 +196,26 @@
   .rich-text img { border-radius: 0.75rem; max-width: 100%; height: auto; }
   .rich-text iframe, .rich-text div[data-youtube-video] iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 0.75rem; }
   .rich-text video { width: 100%; border-radius: 0.75rem; }
+  /* Embedded players (YouTube, Facebook, Spotify…) and article link cards. */
+  .embed-frame { width: 100%; margin-block: 1.5em; }
+  .embed-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 0.75rem; aspect-ratio: auto; background: var(--muted); }
+  .rich-text .embed-frame iframe { aspect-ratio: auto; height: 100%; }
+  .embed-frame[data-embed="16/9"] { aspect-ratio: 16 / 9; }
+  .embed-frame[data-embed="9/16"] { aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }
+  .embed-frame[data-embed="square"] { aspect-ratio: 1; max-width: 540px; margin-inline: auto; }
+  .embed-frame[data-embed="audio"] { height: 166px; }
+  .embed-frame[data-embed="audio"][data-provider="Spotify"] { height: 232px; }
+  .embed-frame[data-embed="doc"] { height: 640px; }
+  .embed-frame[data-embed="post"] { height: 640px; max-width: 540px; margin-inline: auto; }
+  .link-card { display: flex; gap: 1rem; align-items: stretch; border: 1px solid var(--border); border-radius: 0.9rem; overflow: hidden; text-decoration: none !important; color: inherit !important; background: var(--card); transition: border-color .15s, transform .15s; margin-block: 1.5em; }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .link-card .lc-img { width: 34%; max-width: 220px; min-height: 120px; object-fit: cover; border-radius: 0 !important; flex-shrink: 0; margin: 0; }
+  .link-card .lc-body { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem .9rem 0; min-width: 0; }
+  .link-card:not(:has(.lc-img)) .lc-body { padding-left: 1rem; }
+  .link-card .lc-site { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .link-card .lc-title { font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
+  .link-card .lc-desc { font-size: .9rem; line-height: 1.5; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 560px) { .link-card { flex-direction: column; } .link-card .lc-img { width: 100%; max-width: none; height: 170px; } .link-card .lc-body { padding: 0 1rem 1rem; } }
   .rich-text hr { border-color: var(--border); margin-block: 2em; }
   .rich-text pre { background: var(--muted); padding: 1em; border-radius: 0.5rem; overflow-x: auto; font-size: 0.9em; }
   .rich-text table { width: 100%; border-collapse: collapse; }

@@ -4,7 +4,9 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { ListingHeader } from "@/components/site/ListingHeader";
 import { listPublications } from "@/lib/content.functions";
 import { useSiteSettings } from "@/lib/use-site-settings";
-import { SITE_ORIGIN, SITE_NAME } from "@/lib/site-origin";
+import { SITE_ORIGIN, SITE_NAME, absUrl } from "@/lib/site-origin";
+import { CiteButton } from "@/components/site/Engage";
+import { MediaLink } from "@/components/site/EmbedView";
 
 export const Route = createFileRoute("/publications")({
   loader: () => listPublications(),
@@ -43,9 +45,11 @@ function Publications() {
               <h2 className="mt-3 font-display text-xl font-semibold">{p.title}</h2>
               {p.authors && <p className="mt-1 text-sm text-muted-foreground">{p.authors}</p>}
               {p.abstract && <p className="mt-3 line-clamp-4 text-sm text-muted-foreground">{p.abstract}</p>}
-              <div className="mt-auto flex gap-4 pt-5">
+              {p.media_url && <div className="mt-4"><MediaLink url={p.media_url} title={p.title} /></div>}
+              <div className="mt-auto flex flex-wrap gap-4 pt-5">
                 {p.file_url && <a href={p.file_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"><Download className="h-4 w-4" /> Download</a>}
                 {p.external_url && <a href={p.external_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"><ExternalLink className="h-4 w-4" /> Read online</a>}
+                <CiteButton p={{ title: p.title, authors: p.authors, year: p.year, journal: p.journal, doi: p.doi, url: p.external_url || (p.file_url ? absUrl(p.file_url) : `${SITE_ORIGIN}/publications`) }} />
               </div>
             </article>
           ))}

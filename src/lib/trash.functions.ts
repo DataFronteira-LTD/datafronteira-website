@@ -17,6 +17,9 @@ const KINDS = {
   documents: { label: "Resource", title: "title" },
   publications: { label: "Publication", title: "title" },
   partners: { label: "Client", title: "name" },
+  case_studies: { label: "Case study", title: "title" },
+  jobs: { label: "Job opening", title: "title" },
+  press_links: { label: "News coverage", title: "title" },
 } as const;
 type Kind = keyof typeof KINDS;
 const kindEnum = z.enum(Object.keys(KINDS) as [Kind, ...Kind[]]);

@@ -369,3 +369,154 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS photo VARCHAR(1000) NULL;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS job_title VARCHAR(200) NULL;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS checklist_dismissed TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS review_requested_at DATETIME NULL;
+
+-- ---------------------------------------------------------------- Growth: leads, bookings, case studies, resources, webinars, careers
+-- Leads: any message can be tracked as a sales lead through these stages.
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS lead_stage ENUM('new','contacted','proposal','won','lost') NULL;
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS company VARCHAR(200) NULL;
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS lead_value VARCHAR(60) NULL;
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS follow_up_on DATE NULL;
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS source VARCHAR(60) NULL;
+
+-- Resources that ask for a name + email before downloading.
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS gated TINYINT(1) NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS resource_leads (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  document_id CHAR(36) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  company VARCHAR(200) NULL,
+  subscribed TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY resource_leads_doc (document_id),
+  KEY resource_leads_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Webinar / event registration on the website (with reminders and attendance certificates).
+ALTER TABLE events ADD COLUMN IF NOT EXISTS rsvp TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS capacity INT NULL;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS join_url VARCHAR(1000) NULL;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS certificates TINYINT(1) NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS event_registrations (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  event_id CHAR(36) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  organization VARCHAR(200) NULL,
+  token CHAR(32) NOT NULL,
+  attended TINYINT(1) NOT NULL DEFAULT 0,
+  cancelled_at DATETIME NULL,
+  reminded_day DATETIME NULL,
+  reminded_hour DATETIME NULL,
+  certificate_sent_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY event_reg_email (event_id, email),
+  UNIQUE KEY event_reg_token (token)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Case studies (public pages at /case-studies).
+CREATE TABLE IF NOT EXISTS case_studies (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  slug VARCHAR(250) NOT NULL,
+  client VARCHAR(200) NULL,
+  industry VARCHAR(200) NULL,
+  cover_image VARCHAR(1000) NULL,
+  summary TEXT NULL,
+  challenge MEDIUMTEXT NULL,
+  solution MEDIUMTEXT NULL,
+  results MEDIUMTEXT NULL,
+  metrics TEXT NULL,
+  quote TEXT NULL,
+  quote_author VARCHAR(300) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  deleted_at DATETIME NULL,
+  UNIQUE KEY case_studies_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Careers: job openings and applications (CVs are stored privately, outside the public uploads folder).
+CREATE TABLE IF NOT EXISTS jobs (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  slug VARCHAR(250) NOT NULL,
+  department VARCHAR(200) NULL,
+  location VARCHAR(200) NULL,
+  employment_type VARCHAR(100) NULL,
+  summary TEXT NULL,
+  description MEDIUMTEXT NULL,
+  apply_by DATETIME NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  deleted_at DATETIME NULL,
+  UNIQUE KEY jobs_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS job_applications (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  job_id CHAR(36) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  phone VARCHAR(40) NULL,
+  linkedin VARCHAR(500) NULL,
+  cover_letter TEXT NULL,
+  cv_file VARCHAR(300) NULL,
+  cv_name VARCHAR(300) NULL,
+  status ENUM('new','shortlisted','interview','offer','hired','rejected') NOT NULL DEFAULT 'new',
+  notes TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY job_app_job (job_id),
+  KEY job_app_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sign-up lists (waitlists, interest lists) collected by the "Sign-up list" page section.
+CREATE TABLE IF NOT EXISTS signups (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  list VARCHAR(100) NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(320) NOT NULL,
+  organization VARCHAR(200) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY signups_list_email (list, email),
+  KEY signups_list (list)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Public newsletter archive: each sent newsletter can be shown on the website.
+ALTER TABLE newsletter_campaigns ADD COLUMN IF NOT EXISTS in_archive TINYINT(1) NOT NULL DEFAULT 0;
+
+-- Citations on publications.
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS journal VARCHAR(300) NULL;
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS doi VARCHAR(200) NULL;
+
+-- One-time: create a /book page (only once; if it is deleted later it is not recreated).
+INSERT INTO pages (id, slug, title, meta_description, blocks, published)
+SELECT UUID(), 'book', 'Book a call', 'Pick a time for a free consultation with the DataFronteira team.',
+  '[{"id":"bookhero1","type":"pageHero","props":{"badge":"Free consultation","badgeIcon":"Calendar","title":"Book a","highlight":"Call","text":"Pick a time that suits you for a free 30-minute conversation about your data.","align":"center"}},{"id":"bookcal01","type":"booking","props":{"title":"","highlight":"","text":"","url":"","height":720,"background":"plain"}}]',
+  1
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM system_state WHERE k = 'seed_book_page') AND NOT EXISTS (SELECT 1 FROM pages WHERE slug = 'book');
+INSERT IGNORE INTO system_state (k, v) VALUES ('seed_book_page', '"1"');
+
+-- Media coverage / "In the news": links to newspaper, TV, radio and online articles about the organisation.
+CREATE TABLE IF NOT EXISTS press_links (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  title VARCHAR(400) NOT NULL,
+  outlet VARCHAR(200) NULL,
+  url VARCHAR(1000) NOT NULL,
+  published_on DATETIME NULL,
+  excerpt TEXT NULL,
+  image VARCHAR(1000) NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  deleted_at DATETIME NULL,
+  KEY press_links_date (published_on)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- A video / podcast / news link shown with a publication or blog post.
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS media_url VARCHAR(1000) NULL;
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS media_url VARCHAR(1000) NULL;

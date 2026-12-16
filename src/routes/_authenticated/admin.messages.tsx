@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { deleteMessage, listMessages, markMessage } from "@/lib/admin.functions";
 import { exportMessagesCsv, messageReplies, replyToMessage, saveMessageNotes, setMessageStatus } from "@/lib/insights.functions";
 import { useAuth } from "@/lib/use-auth";
+import { updateLead } from "@/lib/growth.functions";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/admin/messages")({ component: Messages });
 
@@ -21,7 +23,7 @@ const STATUSES: { v: Status; l: string; cls: string }[] = [
   { v: "replied", l: "Replied", cls: "bg-emerald-100 text-emerald-800" },
   { v: "closed", l: "Closed", cls: "bg-muted text-muted-foreground" },
 ];
-type Msg = { id: string; name: string; email: string; subject: string | null; message: string; is_read: boolean; status: Status; notes: string | null; created_at: string };
+type Msg = { id: string; name: string; email: string; subject: string | null; message: string; is_read: boolean; status: Status; notes: string | null; created_at: string; company?: string | null; lead_stage?: string | null };
 
 function Messages() {
   const list = useServerFn(listMessages);
@@ -83,6 +85,7 @@ function MessageRow({ m, open, onToggle, refresh }: { m: Msg; open: boolean; onT
   const saveNotes = useServerFn(saveMessageNotes);
   const reply = useServerFn(replyToMessage);
   const repliesFn = useServerFn(messageReplies);
+  const trackLead = useServerFn(updateLead);
   const { isAdmin } = useAuth();
   const qc = useQueryClient();
   const { data: replies } = useQuery({ queryKey: ["replies", m.id], queryFn: () => repliesFn({ data: { id: m.id } }), enabled: open });
@@ -98,7 +101,7 @@ function MessageRow({ m, open, onToggle, refresh }: { m: Msg; open: boolean; onT
         {m.is_read ? <MailOpen className="h-4 w-4 shrink-0 text-muted-foreground" /> : <Mail className="h-4 w-4 shrink-0 text-accent" />}
         <div className="min-w-0 flex-1">
           <p className={`truncate ${m.is_read ? "" : "font-semibold"}`}>{m.name} <span className="font-normal text-muted-foreground">&lt;{m.email}&gt;</span></p>
-          <p className="truncate text-sm text-muted-foreground">{m.subject ?? "(no subject)"} — {m.message.slice(0, 120)}</p>
+          <p className="truncate text-sm text-muted-foreground">{m.company ? `${m.company} · ` : ""}{m.subject ?? "(no subject)"} — {m.message.slice(0, 120)}</p>
         </div>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${st.cls}`}>{st.l}</span>
         <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">{new Date(m.created_at).toLocaleString()}</span>
@@ -145,6 +148,14 @@ function MessageRow({ m, open, onToggle, refresh }: { m: Msg; open: boolean; onT
             <div>
               <p className="mb-1 text-xs font-medium text-muted-foreground">Private notes (only staff see these)</p>
               <Textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={async () => { if (notes !== (m.notes ?? "")) { await saveNotes({ data: { id: m.id, notes } }); toast.success("Notes saved"); refresh(); } }} placeholder="e.g. Called back on Monday, sending a proposal" />
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-medium text-muted-foreground">Sales lead</p>
+              {m.lead_stage ? (
+                <p className="text-sm">Tracked as a lead (<b>{m.lead_stage}</b>) — <Link to={"/admin/leads" as never} className="text-accent underline">open Leads</Link></p>
+              ) : (
+                <Button size="sm" variant="outline" onClick={async () => { await trackLead({ data: { id: m.id, lead_stage: "new" } }); toast.success("Added to Leads"); refresh(); }}>Track as a sales lead</Button>
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={async () => { await mark({ data: { id: m.id, read: false } }); await setStatus({ data: { id: m.id, status: "new" } }); refresh(); }}>Mark as unread</Button>

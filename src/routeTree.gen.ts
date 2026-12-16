@@ -16,20 +16,30 @@ import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PublicationsRouteImport } from './routes/publications'
+import { Route as InTheNewsRouteImport } from './routes/in-the-news'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewslettersIndexRouteImport } from './routes/newsletters.index'
+import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
+import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
+import { Route as RegistrationTokenRouteImport } from './routes/registration.$token'
+import { Route as NewslettersIdRouteImport } from './routes/newsletters.$id'
 import { Route as NewsletterConfirmRouteImport } from './routes/newsletter.confirm'
+import { Route as CertificateTokenRouteImport } from './routes/certificate.$token'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as CareersSlugRouteImport } from './routes/careers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as ApiUnsubscribeRouteImport } from './routes/api/unsubscribe'
 import { Route as ApiTrackRouteImport } from './routes/api/track'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiApplyRouteImport } from './routes/api/apply'
 import { Route as AuthenticatedPreviewFrameRouteImport } from './routes/_authenticated/preview-frame'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -41,24 +51,33 @@ import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminTrashRouteImport } from './routes/_authenticated/admin.trash'
 import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authenticated/admin.team'
 import { Route as AuthenticatedAdminStatsRouteImport } from './routes/_authenticated/admin.stats'
+import { Route as AuthenticatedAdminSignupsRouteImport } from './routes/_authenticated/admin.signups'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminRegistrationsRouteImport } from './routes/_authenticated/admin.registrations'
 import { Route as AuthenticatedAdminRedirectsRouteImport } from './routes/_authenticated/admin.redirects'
 import { Route as AuthenticatedAdminPublicationsRouteImport } from './routes/_authenticated/admin.publications'
+import { Route as AuthenticatedAdminPressRouteImport } from './routes/_authenticated/admin.press'
 import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin.partners'
 import { Route as AuthenticatedAdminNewsletterRouteImport } from './routes/_authenticated/admin.newsletter'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminMenusRouteImport } from './routes/_authenticated/admin.menus'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
+import { Route as AuthenticatedAdminLeadsRouteImport } from './routes/_authenticated/admin.leads'
+import { Route as AuthenticatedAdminJobsRouteImport } from './routes/_authenticated/admin.jobs'
 import { Route as AuthenticatedAdminHelpRouteImport } from './routes/_authenticated/admin.help'
 import { Route as AuthenticatedAdminEventsRouteImport } from './routes/_authenticated/admin.events'
 import { Route as AuthenticatedAdminDocumentsRouteImport } from './routes/_authenticated/admin.documents'
+import { Route as AuthenticatedAdminCaseStudiesRouteImport } from './routes/_authenticated/admin.case-studies'
+import { Route as AuthenticatedAdminCareersRouteImport } from './routes/_authenticated/admin.careers'
 import { Route as AuthenticatedAdminBackupsRouteImport } from './routes/_authenticated/admin.backups'
 import { Route as AuthenticatedAdminActivityRouteImport } from './routes/_authenticated/admin.activity'
 import { Route as AuthenticatedAdminAccountRouteImport } from './routes/_authenticated/admin.account'
 import { Route as AuthenticatedAdminPostsIndexRouteImport } from './routes/_authenticated/admin.posts.index'
 import { Route as AuthenticatedAdminPagesIndexRouteImport } from './routes/_authenticated/admin.pages.index'
+import { Route as ApiEventsIdIcsRouteImport } from './routes/api/events/$id/ics'
 import { Route as ApiAdminGoogleStartRouteImport } from './routes/api/admin/google/start'
 import { Route as ApiAdminGoogleCallbackRouteImport } from './routes/api/admin/google/callback'
+import { Route as ApiAdminCvIdRouteImport } from './routes/api/admin/cv/$id'
 import { Route as ApiAdminBackupNameRouteImport } from './routes/api/admin/backup/$name'
 import { Route as AuthenticatedAdminPostsIdRouteImport } from './routes/_authenticated/admin.posts.$id'
 import { Route as AuthenticatedAdminPagesIdRouteImport } from './routes/_authenticated/admin.pages.$id'
@@ -98,6 +117,11 @@ const PublicationsRoute = PublicationsRouteImport.update({
   path: '/publications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InTheNewsRoute = InTheNewsRouteImport.update({
+  id: '/in-the-news',
+  path: '/in-the-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
@@ -127,6 +151,21 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewslettersIndexRoute = NewslettersIndexRouteImport.update({
+  id: '/newsletters/',
+  path: '/newsletters/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
+  id: '/case-studies/',
+  path: '/case-studies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersIndexRoute = CareersIndexRouteImport.update({
+  id: '/careers/',
+  path: '/careers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -137,9 +176,34 @@ const UploadsSplatRoute = UploadsSplatRouteImport.update({
   path: '/uploads/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegistrationTokenRoute = RegistrationTokenRouteImport.update({
+  id: '/registration/$token',
+  path: '/registration/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewslettersIdRoute = NewslettersIdRouteImport.update({
+  id: '/newsletters/$id',
+  path: '/newsletters/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsletterConfirmRoute = NewsletterConfirmRouteImport.update({
   id: '/newsletter/confirm',
   path: '/newsletter/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificateTokenRoute = CertificateTokenRouteImport.update({
+  id: '/certificate/$token',
+  path: '/certificate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
+  id: '/case-studies/$slug',
+  path: '/case-studies/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersSlugRoute = CareersSlugRouteImport.update({
+  id: '/careers/$slug',
+  path: '/careers/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
@@ -165,6 +229,11 @@ const ApiTrackRoute = ApiTrackRouteImport.update({
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiApplyRoute = ApiApplyRouteImport.update({
+  id: '/api/apply',
+  path: '/api/apply',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedPreviewFrameRoute =
@@ -223,10 +292,22 @@ const AuthenticatedAdminStatsRoute = AuthenticatedAdminStatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminSignupsRoute =
+  AuthenticatedAdminSignupsRouteImport.update({
+    id: '/signups',
+    path: '/signups',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminSettingsRoute =
   AuthenticatedAdminSettingsRouteImport.update({
     id: '/settings',
     path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminRegistrationsRoute =
+  AuthenticatedAdminRegistrationsRouteImport.update({
+    id: '/registrations',
+    path: '/registrations',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminRedirectsRoute =
@@ -241,6 +322,11 @@ const AuthenticatedAdminPublicationsRoute =
     path: '/publications',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPressRoute = AuthenticatedAdminPressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminPartnersRoute =
   AuthenticatedAdminPartnersRouteImport.update({
     id: '/partners',
@@ -269,6 +355,16 @@ const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
   path: '/media',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminLeadsRoute = AuthenticatedAdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminJobsRoute = AuthenticatedAdminJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminHelpRoute = AuthenticatedAdminHelpRouteImport.update({
   id: '/help',
   path: '/help',
@@ -284,6 +380,18 @@ const AuthenticatedAdminDocumentsRoute =
   AuthenticatedAdminDocumentsRouteImport.update({
     id: '/documents',
     path: '/documents',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCaseStudiesRoute =
+  AuthenticatedAdminCaseStudiesRouteImport.update({
+    id: '/case-studies',
+    path: '/case-studies',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCareersRoute =
+  AuthenticatedAdminCareersRouteImport.update({
+    id: '/careers',
+    path: '/careers',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminBackupsRoute =
@@ -316,6 +424,11 @@ const AuthenticatedAdminPagesIndexRoute =
     path: '/pages/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiEventsIdIcsRoute = ApiEventsIdIcsRouteImport.update({
+  id: '/api/events/$id/ics',
+  path: '/api/events/$id/ics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminGoogleStartRoute = ApiAdminGoogleStartRouteImport.update({
   id: '/api/admin/google/start',
   path: '/api/admin/google/start',
@@ -324,6 +437,11 @@ const ApiAdminGoogleStartRoute = ApiAdminGoogleStartRouteImport.update({
 const ApiAdminGoogleCallbackRoute = ApiAdminGoogleCallbackRouteImport.update({
   id: '/api/admin/google/callback',
   path: '/api/admin/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminCvIdRoute = ApiAdminCvIdRouteImport.update({
+  id: '/api/admin/cv/$id',
+  path: '/api/admin/cv/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminBackupNameRoute = ApiAdminBackupNameRouteImport.update({
@@ -350,6 +468,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in-the-news': typeof InTheNewsRoute
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -359,28 +478,44 @@ export interface FileRoutesByFullPath {
   '/unsubscribe': typeof UnsubscribeRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/apply': typeof ApiApplyRoute
   '/api/health': typeof ApiHealthRoute
   '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/careers/$slug': typeof CareersSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/certificate/$token': typeof CertificateTokenRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletters/$id': typeof NewslettersIdRoute
+  '/registration/$token': typeof RegistrationTokenRoute
   '/uploads/$': typeof UploadsSplatRoute
   '/blog/': typeof BlogIndexRoute
+  '/careers/': typeof CareersIndexRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
+  '/newsletters/': typeof NewslettersIndexRoute
   '/admin/account': typeof AuthenticatedAdminAccountRoute
   '/admin/activity': typeof AuthenticatedAdminActivityRoute
   '/admin/backups': typeof AuthenticatedAdminBackupsRoute
+  '/admin/careers': typeof AuthenticatedAdminCareersRoute
+  '/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
   '/admin/help': typeof AuthenticatedAdminHelpRoute
+  '/admin/jobs': typeof AuthenticatedAdminJobsRoute
+  '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/admin/press': typeof AuthenticatedAdminPressRoute
   '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
+  '/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
@@ -393,8 +528,10 @@ export interface FileRoutesByFullPath {
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/cv/$id': typeof ApiAdminCvIdRoute
   '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
   '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
+  '/api/events/$id/ics': typeof ApiEventsIdIcsRoute
   '/admin/pages/': typeof AuthenticatedAdminPagesIndexRoute
   '/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -404,6 +541,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in-the-news': typeof InTheNewsRoute
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -412,28 +550,44 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/apply': typeof ApiApplyRoute
   '/api/health': typeof ApiHealthRoute
   '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/careers/$slug': typeof CareersSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/certificate/$token': typeof CertificateTokenRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletters/$id': typeof NewslettersIdRoute
+  '/registration/$token': typeof RegistrationTokenRoute
   '/uploads/$': typeof UploadsSplatRoute
   '/blog': typeof BlogIndexRoute
+  '/careers': typeof CareersIndexRoute
+  '/case-studies': typeof CaseStudiesIndexRoute
+  '/newsletters': typeof NewslettersIndexRoute
   '/admin/account': typeof AuthenticatedAdminAccountRoute
   '/admin/activity': typeof AuthenticatedAdminActivityRoute
   '/admin/backups': typeof AuthenticatedAdminBackupsRoute
+  '/admin/careers': typeof AuthenticatedAdminCareersRoute
+  '/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
   '/admin/help': typeof AuthenticatedAdminHelpRoute
+  '/admin/jobs': typeof AuthenticatedAdminJobsRoute
+  '/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/admin/press': typeof AuthenticatedAdminPressRoute
   '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
+  '/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
   '/admin/trash': typeof AuthenticatedAdminTrashRoute
@@ -446,8 +600,10 @@ export interface FileRoutesByTo {
   '/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/cv/$id': typeof ApiAdminCvIdRoute
   '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
   '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
+  '/api/events/$id/ics': typeof ApiEventsIdIcsRoute
   '/admin/pages': typeof AuthenticatedAdminPagesIndexRoute
   '/admin/posts': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -459,6 +615,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in-the-news': typeof InTheNewsRoute
   '/publications': typeof PublicationsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -468,28 +625,44 @@ export interface FileRoutesById {
   '/unsubscribe': typeof UnsubscribeRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/preview-frame': typeof AuthenticatedPreviewFrameRoute
+  '/api/apply': typeof ApiApplyRoute
   '/api/health': typeof ApiHealthRoute
   '/api/track': typeof ApiTrackRoute
   '/api/unsubscribe': typeof ApiUnsubscribeRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/careers/$slug': typeof CareersSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/certificate/$token': typeof CertificateTokenRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletters/$id': typeof NewslettersIdRoute
+  '/registration/$token': typeof RegistrationTokenRoute
   '/uploads/$': typeof UploadsSplatRoute
   '/blog/': typeof BlogIndexRoute
+  '/careers/': typeof CareersIndexRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
+  '/newsletters/': typeof NewslettersIndexRoute
   '/_authenticated/admin/account': typeof AuthenticatedAdminAccountRoute
   '/_authenticated/admin/activity': typeof AuthenticatedAdminActivityRoute
   '/_authenticated/admin/backups': typeof AuthenticatedAdminBackupsRoute
+  '/_authenticated/admin/careers': typeof AuthenticatedAdminCareersRoute
+  '/_authenticated/admin/case-studies': typeof AuthenticatedAdminCaseStudiesRoute
   '/_authenticated/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/_authenticated/admin/events': typeof AuthenticatedAdminEventsRoute
   '/_authenticated/admin/help': typeof AuthenticatedAdminHelpRoute
+  '/_authenticated/admin/jobs': typeof AuthenticatedAdminJobsRoute
+  '/_authenticated/admin/leads': typeof AuthenticatedAdminLeadsRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/menus': typeof AuthenticatedAdminMenusRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/_authenticated/admin/press': typeof AuthenticatedAdminPressRoute
   '/_authenticated/admin/publications': typeof AuthenticatedAdminPublicationsRoute
   '/_authenticated/admin/redirects': typeof AuthenticatedAdminRedirectsRoute
+  '/_authenticated/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/signups': typeof AuthenticatedAdminSignupsRoute
   '/_authenticated/admin/stats': typeof AuthenticatedAdminStatsRoute
   '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
   '/_authenticated/admin/trash': typeof AuthenticatedAdminTrashRoute
@@ -502,8 +675,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/pages/$id': typeof AuthenticatedAdminPagesIdRoute
   '/_authenticated/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/api/admin/backup/$name': typeof ApiAdminBackupNameRoute
+  '/api/admin/cv/$id': typeof ApiAdminCvIdRoute
   '/api/admin/google/callback': typeof ApiAdminGoogleCallbackRoute
   '/api/admin/google/start': typeof ApiAdminGoogleStartRoute
+  '/api/events/$id/ics': typeof ApiEventsIdIcsRoute
   '/_authenticated/admin/pages/': typeof AuthenticatedAdminPagesIndexRoute
   '/_authenticated/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
 }
@@ -515,6 +690,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/events'
     | '/forgot-password'
+    | '/in-the-news'
     | '/publications'
     | '/reset-password'
     | '/resources'
@@ -524,28 +700,44 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/admin'
     | '/preview-frame'
+    | '/api/apply'
     | '/api/health'
     | '/api/track'
     | '/api/unsubscribe'
     | '/authors/$slug'
     | '/blog/$slug'
+    | '/careers/$slug'
+    | '/case-studies/$slug'
+    | '/certificate/$token'
     | '/newsletter/confirm'
+    | '/newsletters/$id'
+    | '/registration/$token'
     | '/uploads/$'
     | '/blog/'
+    | '/careers/'
+    | '/case-studies/'
+    | '/newsletters/'
     | '/admin/account'
     | '/admin/activity'
     | '/admin/backups'
+    | '/admin/careers'
+    | '/admin/case-studies'
     | '/admin/documents'
     | '/admin/events'
     | '/admin/help'
+    | '/admin/jobs'
+    | '/admin/leads'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
     | '/admin/newsletter'
     | '/admin/partners'
+    | '/admin/press'
     | '/admin/publications'
     | '/admin/redirects'
+    | '/admin/registrations'
     | '/admin/settings'
+    | '/admin/signups'
     | '/admin/stats'
     | '/admin/team'
     | '/admin/trash'
@@ -558,8 +750,10 @@ export interface FileRouteTypes {
     | '/admin/pages/$id'
     | '/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/cv/$id'
     | '/api/admin/google/callback'
     | '/api/admin/google/start'
+    | '/api/events/$id/ics'
     | '/admin/pages/'
     | '/admin/posts/'
   fileRoutesByTo: FileRoutesByTo
@@ -569,6 +763,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/events'
     | '/forgot-password'
+    | '/in-the-news'
     | '/publications'
     | '/reset-password'
     | '/resources'
@@ -577,28 +772,44 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/unsubscribe'
     | '/preview-frame'
+    | '/api/apply'
     | '/api/health'
     | '/api/track'
     | '/api/unsubscribe'
     | '/authors/$slug'
     | '/blog/$slug'
+    | '/careers/$slug'
+    | '/case-studies/$slug'
+    | '/certificate/$token'
     | '/newsletter/confirm'
+    | '/newsletters/$id'
+    | '/registration/$token'
     | '/uploads/$'
     | '/blog'
+    | '/careers'
+    | '/case-studies'
+    | '/newsletters'
     | '/admin/account'
     | '/admin/activity'
     | '/admin/backups'
+    | '/admin/careers'
+    | '/admin/case-studies'
     | '/admin/documents'
     | '/admin/events'
     | '/admin/help'
+    | '/admin/jobs'
+    | '/admin/leads'
     | '/admin/media'
     | '/admin/menus'
     | '/admin/messages'
     | '/admin/newsletter'
     | '/admin/partners'
+    | '/admin/press'
     | '/admin/publications'
     | '/admin/redirects'
+    | '/admin/registrations'
     | '/admin/settings'
+    | '/admin/signups'
     | '/admin/stats'
     | '/admin/team'
     | '/admin/trash'
@@ -611,8 +822,10 @@ export interface FileRouteTypes {
     | '/admin/pages/$id'
     | '/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/cv/$id'
     | '/api/admin/google/callback'
     | '/api/admin/google/start'
+    | '/api/events/$id/ics'
     | '/admin/pages'
     | '/admin/posts'
   id:
@@ -623,6 +836,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/events'
     | '/forgot-password'
+    | '/in-the-news'
     | '/publications'
     | '/reset-password'
     | '/resources'
@@ -632,28 +846,44 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/_authenticated/admin'
     | '/_authenticated/preview-frame'
+    | '/api/apply'
     | '/api/health'
     | '/api/track'
     | '/api/unsubscribe'
     | '/authors/$slug'
     | '/blog/$slug'
+    | '/careers/$slug'
+    | '/case-studies/$slug'
+    | '/certificate/$token'
     | '/newsletter/confirm'
+    | '/newsletters/$id'
+    | '/registration/$token'
     | '/uploads/$'
     | '/blog/'
+    | '/careers/'
+    | '/case-studies/'
+    | '/newsletters/'
     | '/_authenticated/admin/account'
     | '/_authenticated/admin/activity'
     | '/_authenticated/admin/backups'
+    | '/_authenticated/admin/careers'
+    | '/_authenticated/admin/case-studies'
     | '/_authenticated/admin/documents'
     | '/_authenticated/admin/events'
     | '/_authenticated/admin/help'
+    | '/_authenticated/admin/jobs'
+    | '/_authenticated/admin/leads'
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/menus'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/newsletter'
     | '/_authenticated/admin/partners'
+    | '/_authenticated/admin/press'
     | '/_authenticated/admin/publications'
     | '/_authenticated/admin/redirects'
+    | '/_authenticated/admin/registrations'
     | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/signups'
     | '/_authenticated/admin/stats'
     | '/_authenticated/admin/team'
     | '/_authenticated/admin/trash'
@@ -666,8 +896,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/pages/$id'
     | '/_authenticated/admin/posts/$id'
     | '/api/admin/backup/$name'
+    | '/api/admin/cv/$id'
     | '/api/admin/google/callback'
     | '/api/admin/google/start'
+    | '/api/events/$id/ics'
     | '/_authenticated/admin/pages/'
     | '/_authenticated/admin/posts/'
   fileRoutesById: FileRoutesById
@@ -679,6 +911,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   EventsRoute: typeof EventsRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  InTheNewsRoute: typeof InTheNewsRoute
   PublicationsRoute: typeof PublicationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -686,21 +919,32 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  ApiApplyRoute: typeof ApiApplyRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiTrackRoute: typeof ApiTrackRoute
   ApiUnsubscribeRoute: typeof ApiUnsubscribeRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CareersSlugRoute: typeof CareersSlugRoute
+  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
+  CertificateTokenRoute: typeof CertificateTokenRoute
   NewsletterConfirmRoute: typeof NewsletterConfirmRoute
+  NewslettersIdRoute: typeof NewslettersIdRoute
+  RegistrationTokenRoute: typeof RegistrationTokenRoute
   UploadsSplatRoute: typeof UploadsSplatRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  CareersIndexRoute: typeof CareersIndexRoute
+  CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
+  NewslettersIndexRoute: typeof NewslettersIndexRoute
   ApiAdminUploadRoute: typeof ApiAdminUploadRoute
   ApiCronMaintenanceRoute: typeof ApiCronMaintenanceRoute
   ApiCronNewsletterRoute: typeof ApiCronNewsletterRoute
   ApiCronOffsiteRoute: typeof ApiCronOffsiteRoute
   ApiAdminBackupNameRoute: typeof ApiAdminBackupNameRoute
+  ApiAdminCvIdRoute: typeof ApiAdminCvIdRoute
   ApiAdminGoogleCallbackRoute: typeof ApiAdminGoogleCallbackRoute
   ApiAdminGoogleStartRoute: typeof ApiAdminGoogleStartRoute
+  ApiEventsIdIcsRoute: typeof ApiEventsIdIcsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -754,6 +998,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/in-the-news': {
+      id: '/in-the-news'
+      path: '/in-the-news'
+      fullPath: '/in-the-news'
+      preLoaderRoute: typeof InTheNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forgot-password': {
       id: '/forgot-password'
       path: '/forgot-password'
@@ -796,6 +1047,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletters/': {
+      id: '/newsletters/'
+      path: '/newsletters'
+      fullPath: '/newsletters/'
+      preLoaderRoute: typeof NewslettersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/': {
+      id: '/case-studies/'
+      path: '/case-studies'
+      fullPath: '/case-studies/'
+      preLoaderRoute: typeof CaseStudiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers/': {
+      id: '/careers/'
+      path: '/careers'
+      fullPath: '/careers/'
+      preLoaderRoute: typeof CareersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -810,11 +1082,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UploadsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/registration/$token': {
+      id: '/registration/$token'
+      path: '/registration/$token'
+      fullPath: '/registration/$token'
+      preLoaderRoute: typeof RegistrationTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletters/$id': {
+      id: '/newsletters/$id'
+      path: '/newsletters/$id'
+      fullPath: '/newsletters/$id'
+      preLoaderRoute: typeof NewslettersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/newsletter/confirm': {
       id: '/newsletter/confirm'
       path: '/newsletter/confirm'
       fullPath: '/newsletter/confirm'
       preLoaderRoute: typeof NewsletterConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificate/$token': {
+      id: '/certificate/$token'
+      path: '/certificate/$token'
+      fullPath: '/certificate/$token'
+      preLoaderRoute: typeof CertificateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/$slug': {
+      id: '/case-studies/$slug'
+      path: '/case-studies/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof CaseStudiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers/$slug': {
+      id: '/careers/$slug'
+      path: '/careers/$slug'
+      fullPath: '/careers/$slug'
+      preLoaderRoute: typeof CareersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
@@ -850,6 +1157,13 @@ declare module '@tanstack/react-router' {
       path: '/api/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/apply': {
+      id: '/api/apply'
+      path: '/api/apply'
+      fullPath: '/api/apply'
+      preLoaderRoute: typeof ApiApplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/preview-frame': {
@@ -929,11 +1243,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminStatsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/signups': {
+      id: '/_authenticated/admin/signups'
+      path: '/signups'
+      fullPath: '/admin/signups'
+      preLoaderRoute: typeof AuthenticatedAdminSignupsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/settings': {
       id: '/_authenticated/admin/settings'
       path: '/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/registrations': {
+      id: '/_authenticated/admin/registrations'
+      path: '/registrations'
+      fullPath: '/admin/registrations'
+      preLoaderRoute: typeof AuthenticatedAdminRegistrationsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/redirects': {
@@ -948,6 +1276,13 @@ declare module '@tanstack/react-router' {
       path: '/publications'
       fullPath: '/admin/publications'
       preLoaderRoute: typeof AuthenticatedAdminPublicationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/press': {
+      id: '/_authenticated/admin/press'
+      path: '/press'
+      fullPath: '/admin/press'
+      preLoaderRoute: typeof AuthenticatedAdminPressRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/partners': {
@@ -985,6 +1320,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/leads': {
+      id: '/_authenticated/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AuthenticatedAdminLeadsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/jobs': {
+      id: '/_authenticated/admin/jobs'
+      path: '/jobs'
+      fullPath: '/admin/jobs'
+      preLoaderRoute: typeof AuthenticatedAdminJobsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/help': {
       id: '/_authenticated/admin/help'
       path: '/help'
@@ -1004,6 +1353,20 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/admin/documents'
       preLoaderRoute: typeof AuthenticatedAdminDocumentsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/case-studies': {
+      id: '/_authenticated/admin/case-studies'
+      path: '/case-studies'
+      fullPath: '/admin/case-studies'
+      preLoaderRoute: typeof AuthenticatedAdminCaseStudiesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/careers': {
+      id: '/_authenticated/admin/careers'
+      path: '/careers'
+      fullPath: '/admin/careers'
+      preLoaderRoute: typeof AuthenticatedAdminCareersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/backups': {
@@ -1041,6 +1404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPagesIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/events/$id/ics': {
+      id: '/api/events/$id/ics'
+      path: '/api/events/$id/ics'
+      fullPath: '/api/events/$id/ics'
+      preLoaderRoute: typeof ApiEventsIdIcsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/google/start': {
       id: '/api/admin/google/start'
       path: '/api/admin/google/start'
@@ -1053,6 +1423,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/google/callback'
       fullPath: '/api/admin/google/callback'
       preLoaderRoute: typeof ApiAdminGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/cv/$id': {
+      id: '/api/admin/cv/$id'
+      path: '/api/admin/cv/$id'
+      fullPath: '/api/admin/cv/$id'
+      preLoaderRoute: typeof ApiAdminCvIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/backup/$name': {
@@ -1083,17 +1460,24 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAccountRoute: typeof AuthenticatedAdminAccountRoute
   AuthenticatedAdminActivityRoute: typeof AuthenticatedAdminActivityRoute
   AuthenticatedAdminBackupsRoute: typeof AuthenticatedAdminBackupsRoute
+  AuthenticatedAdminCareersRoute: typeof AuthenticatedAdminCareersRoute
+  AuthenticatedAdminCaseStudiesRoute: typeof AuthenticatedAdminCaseStudiesRoute
   AuthenticatedAdminDocumentsRoute: typeof AuthenticatedAdminDocumentsRoute
   AuthenticatedAdminEventsRoute: typeof AuthenticatedAdminEventsRoute
   AuthenticatedAdminHelpRoute: typeof AuthenticatedAdminHelpRoute
+  AuthenticatedAdminJobsRoute: typeof AuthenticatedAdminJobsRoute
+  AuthenticatedAdminLeadsRoute: typeof AuthenticatedAdminLeadsRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminMenusRoute: typeof AuthenticatedAdminMenusRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminNewsletterRoute: typeof AuthenticatedAdminNewsletterRoute
   AuthenticatedAdminPartnersRoute: typeof AuthenticatedAdminPartnersRoute
+  AuthenticatedAdminPressRoute: typeof AuthenticatedAdminPressRoute
   AuthenticatedAdminPublicationsRoute: typeof AuthenticatedAdminPublicationsRoute
   AuthenticatedAdminRedirectsRoute: typeof AuthenticatedAdminRedirectsRoute
+  AuthenticatedAdminRegistrationsRoute: typeof AuthenticatedAdminRegistrationsRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminSignupsRoute: typeof AuthenticatedAdminSignupsRoute
   AuthenticatedAdminStatsRoute: typeof AuthenticatedAdminStatsRoute
   AuthenticatedAdminTeamRoute: typeof AuthenticatedAdminTeamRoute
   AuthenticatedAdminTrashRoute: typeof AuthenticatedAdminTrashRoute
@@ -1109,17 +1493,24 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAccountRoute: AuthenticatedAdminAccountRoute,
   AuthenticatedAdminActivityRoute: AuthenticatedAdminActivityRoute,
   AuthenticatedAdminBackupsRoute: AuthenticatedAdminBackupsRoute,
+  AuthenticatedAdminCareersRoute: AuthenticatedAdminCareersRoute,
+  AuthenticatedAdminCaseStudiesRoute: AuthenticatedAdminCaseStudiesRoute,
   AuthenticatedAdminDocumentsRoute: AuthenticatedAdminDocumentsRoute,
   AuthenticatedAdminEventsRoute: AuthenticatedAdminEventsRoute,
   AuthenticatedAdminHelpRoute: AuthenticatedAdminHelpRoute,
+  AuthenticatedAdminJobsRoute: AuthenticatedAdminJobsRoute,
+  AuthenticatedAdminLeadsRoute: AuthenticatedAdminLeadsRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminMenusRoute: AuthenticatedAdminMenusRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminNewsletterRoute: AuthenticatedAdminNewsletterRoute,
   AuthenticatedAdminPartnersRoute: AuthenticatedAdminPartnersRoute,
+  AuthenticatedAdminPressRoute: AuthenticatedAdminPressRoute,
   AuthenticatedAdminPublicationsRoute: AuthenticatedAdminPublicationsRoute,
   AuthenticatedAdminRedirectsRoute: AuthenticatedAdminRedirectsRoute,
+  AuthenticatedAdminRegistrationsRoute: AuthenticatedAdminRegistrationsRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminSignupsRoute: AuthenticatedAdminSignupsRoute,
   AuthenticatedAdminStatsRoute: AuthenticatedAdminStatsRoute,
   AuthenticatedAdminTeamRoute: AuthenticatedAdminTeamRoute,
   AuthenticatedAdminTrashRoute: AuthenticatedAdminTrashRoute,
@@ -1155,6 +1546,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   EventsRoute: EventsRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  InTheNewsRoute: InTheNewsRoute,
   PublicationsRoute: PublicationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
@@ -1162,21 +1554,32 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  ApiApplyRoute: ApiApplyRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiTrackRoute: ApiTrackRoute,
   ApiUnsubscribeRoute: ApiUnsubscribeRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CareersSlugRoute: CareersSlugRoute,
+  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
+  CertificateTokenRoute: CertificateTokenRoute,
   NewsletterConfirmRoute: NewsletterConfirmRoute,
+  NewslettersIdRoute: NewslettersIdRoute,
+  RegistrationTokenRoute: RegistrationTokenRoute,
   UploadsSplatRoute: UploadsSplatRoute,
   BlogIndexRoute: BlogIndexRoute,
+  CareersIndexRoute: CareersIndexRoute,
+  CaseStudiesIndexRoute: CaseStudiesIndexRoute,
+  NewslettersIndexRoute: NewslettersIndexRoute,
   ApiAdminUploadRoute: ApiAdminUploadRoute,
   ApiCronMaintenanceRoute: ApiCronMaintenanceRoute,
   ApiCronNewsletterRoute: ApiCronNewsletterRoute,
   ApiCronOffsiteRoute: ApiCronOffsiteRoute,
   ApiAdminBackupNameRoute: ApiAdminBackupNameRoute,
+  ApiAdminCvIdRoute: ApiAdminCvIdRoute,
   ApiAdminGoogleCallbackRoute: ApiAdminGoogleCallbackRoute,
   ApiAdminGoogleStartRoute: ApiAdminGoogleStartRoute,
+  ApiEventsIdIcsRoute: ApiEventsIdIcsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

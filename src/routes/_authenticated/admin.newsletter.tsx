@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Copy, Download, Loader2, Mail, Pencil, Plus, Send, Square, Trash2 } from "lucide-react";
+import { Archive, Copy, Download, Loader2, Mail, Pencil, Plus, Send, Square, Trash2 } from "lucide-react";
 import { AdminPage } from "@/components/admin/AdminSidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import {
   cancelCampaign, deleteCampaign, listCampaigns, pumpNewsletter, saveCampaign, sendTestNewsletter, startCampaign, type Campaign,
 } from "@/lib/newsletter.functions";
 import { downloadCsv } from "@/components/admin/csv";
+import { setCampaignArchive } from "@/lib/engage.functions";
 import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/_authenticated/admin/newsletter")({ component: Newsletter });
@@ -43,6 +44,7 @@ function Campaigns({ activeCount }: { activeCount: number }) {
   const pump = useServerFn(pumpNewsletter);
   const cancel = useServerFn(cancelCampaign);
   const del = useServerFn(deleteCampaign);
+  const archive = useServerFn(setCampaignArchive);
   const qc = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["campaigns"], queryFn: () => list() });
   const [editing, setEditing] = useState<Partial<Campaign> | null>(null);
@@ -89,6 +91,7 @@ function Campaigns({ activeCount }: { activeCount: number }) {
             </div>
             <div className="flex shrink-0 gap-2">
               {c.status === "draft" && <Button size="sm" variant="outline" onClick={() => setEditing(c)}><Pencil className="mr-1 h-4 w-4" /> Edit</Button>}
+              {c.status === "sent" && <Button size="sm" variant="outline" title="Show this issue on the public /newsletters page" onClick={async () => { await archive({ data: { id: c.id, on: !c.in_archive } }); qc.invalidateQueries({ queryKey: ["campaigns"] }); toast.success(c.in_archive ? "Removed from the public archive" : "Now shown on /newsletters"); }}><Archive className="mr-1 h-4 w-4" /> {c.in_archive ? "In archive ✓" : "Add to archive"}</Button>}
               {c.status !== "draft" && <Button size="sm" variant="outline" onClick={() => setEditing({ subject: c.subject, html: c.html })} title="Start a new draft from this one"><Copy className="mr-1 h-4 w-4" /> Duplicate</Button>}
               {c.status === "sending" && <Button size="sm" variant="outline" onClick={async () => { if (!confirm("Stop sending? People who haven't received it yet won't get it.")) return; await cancel({ data: { id: c.id } }); qc.invalidateQueries({ queryKey: ["campaigns"] }); }}><Square className="mr-1 h-4 w-4" /> Stop</Button>}
               {c.status !== "sending" && <Button size="sm" variant="outline" onClick={async () => { if (!confirm(`Delete "${c.subject}"?`)) return; try { await del({ data: { id: c.id } }); qc.invalidateQueries({ queryKey: ["campaigns"] }); } catch (e) { toast.error((e as Error).message); } }}><Trash2 className="h-4 w-4" /></Button>}

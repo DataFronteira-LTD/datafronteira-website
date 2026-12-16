@@ -95,7 +95,10 @@ const CSP = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.tawk.to wss://*.tawk.to${PROD ? "" : " ws: wss:"}`,
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://player.vimeo.com https://*.tawk.to",
+  // Video players, the chat widget and online-booking calendars (see BOOKING_HOSTS in site-settings.ts).
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://player.vimeo.com https://*.tawk.to " +
+    "https://calendly.com https://*.calendly.com https://cal.com https://*.cal.com https://calendar.google.com https://outlook.office365.com https://outlook.office.com " +
+    "https://tidycal.com https://zcal.co https://bookings.zoho.com https://*.zohobookings.com https://koalendar.com https://meetings.hubspot.com https://app.hubspot.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   // Mailchimp sign-up form (only used when a Mailchimp URL is set in Settings).

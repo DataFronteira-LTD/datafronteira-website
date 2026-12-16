@@ -11,6 +11,8 @@ import {
   Minus, Quote, Redo2, Strikethrough, Underline as UnderlineIcon, Undo2, Unlink, Youtube as YoutubeIcon, Pilcrow,
 } from "lucide-react";
 import { MediaPickerDialog } from "./MediaPicker";
+import { EmbedFrame, LinkCard } from "./embed-nodes";
+import { EmbedDialog } from "./EmbedDialog";
 
 function Btn({ on, active, title, children, disabled }: { on: () => void; active?: boolean; title: string; children: React.ReactNode; disabled?: boolean }) {
   return (
@@ -28,7 +30,7 @@ function Btn({ on, active, title, children, disabled }: { on: () => void; active
   );
 }
 
-function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
+function Toolbar({ editor, onImage, onEmbed }: { editor: Editor; onImage: () => void; onEmbed: () => void }) {
   const [, force] = useState(0);
   useEffect(() => {
     const f = () => force((n) => n + 1);
@@ -42,10 +44,6 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
     if (url === null) return;
     if (url === "") return c().extendMarkRange("link").unsetLink().run();
     c().extendMarkRange("link").setLink({ href: url }).run();
-  }
-  function addVideo() {
-    const url = window.prompt("Paste a YouTube link:");
-    if (url) editor.commands.setYoutubeVideo({ src: url });
   }
   return (
     <div className="sticky top-0 z-10 flex flex-wrap items-center gap-0.5 border-b bg-card p-1.5">
@@ -71,7 +69,7 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
       <Btn title="Add / edit link" on={setLink} active={editor.isActive("link")}><Link2 className="h-4 w-4" /></Btn>
       <Btn title="Remove link" on={() => c().unsetLink().run()} disabled={!editor.isActive("link")}><Unlink className="h-4 w-4" /></Btn>
       <Btn title="Insert image" on={onImage}><ImageIcon className="h-4 w-4" /></Btn>
-      <Btn title="Embed YouTube video" on={addVideo}><YoutubeIcon className="h-4 w-4" /></Btn>
+      <Btn title="Embed a video, podcast, social post or news article" on={onEmbed}><YoutubeIcon className="h-4 w-4" /></Btn>
       <span className="mx-1 h-5 w-px bg-border" />
       <Btn title="Undo" on={() => c().undo().run()} disabled={!editor.can().undo()}><Undo2 className="h-4 w-4" /></Btn>
       <Btn title="Redo" on={() => c().redo().run()} disabled={!editor.can().redo()}><Redo2 className="h-4 w-4" /></Btn>
@@ -81,6 +79,7 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
 
 export function RichTextEditor({ value, onChange, placeholder = "Start writingâ€¦", minHeight = 160 }: { value: string; onChange: (html: string) => void; placeholder?: string; minHeight?: number }) {
   const [picking, setPicking] = useState(false);
+  const [embedding, setEmbedding] = useState(false);
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -88,6 +87,8 @@ export function RichTextEditor({ value, onChange, placeholder = "Start writingâ€
       Link.configure({ openOnClick: false, autolink: true }),
       Image,
       Youtube.configure({ nocookie: true, width: 640, height: 360 }),
+      EmbedFrame,
+      LinkCard,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Placeholder.configure({ placeholder }),
     ],
@@ -103,7 +104,12 @@ export function RichTextEditor({ value, onChange, placeholder = "Start writingâ€
 
   return (
     <div className="overflow-hidden rounded-lg border bg-background focus-within:ring-2 focus-within:ring-ring/30">
-      {editor && <Toolbar editor={editor} onImage={() => setPicking(true)} />}
+      {editor && <Toolbar editor={editor} onImage={() => setPicking(true)} onEmbed={() => setEmbedding(true)} />}
+      <EmbedDialog open={embedding} onOpenChange={setEmbedding} onInsert={(r) => {
+        if (!editor) return;
+        if (r.type === "frame") editor.chain().focus().insertContent({ type: "embedFrame", attrs: { src: r.src, provider: r.provider, ratio: r.ratio } }).run();
+        else editor.chain().focus().insertContent({ type: "linkCard", attrs: { href: r.href, title: r.title, site: r.site, image: r.image, description: r.description } }).run();
+      }} />
       <EditorContent editor={editor} />
       <MediaPickerDialog open={picking} onOpenChange={setPicking} kind="image" onPick={(m) => editor?.chain().focus().setImage({ src: m.url, alt: m.alt ?? "" }).run()} />
     </div>

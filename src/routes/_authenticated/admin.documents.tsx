@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { downloadCounts } from "@/lib/engage.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -75,6 +76,8 @@ function BulkUpload() {
 
 function DocumentsAdmin() {
   const [cat, setCat] = useState("all");
+  const countsFn = useServerFn(downloadCounts);
+  const { data: dl } = useQuery({ queryKey: ["download-counts"], queryFn: () => countsFn() });
   return (
     <CrudManager
       table="documents"
@@ -92,6 +95,7 @@ function DocumentsAdmin() {
         { name: "year", label: "Year", type: "number", half: true },
         { name: "description", label: "Short description", type: "textarea" },
         { name: "tags", label: "Keywords (help people find it in search)", type: "tags" },
+        { name: "gated", label: "Ask for name and email before download (collects leads — see Leads → Resource downloads)", type: "boolean" },
         { name: "published", label: "Show on website", type: "boolean" },
       ]}
       display={(r) => (
@@ -100,6 +104,8 @@ function DocumentsAdmin() {
           <p className="text-xs text-muted-foreground">
             <button type="button" className="hover:text-accent hover:underline" onClick={() => setCat(String(r.category ?? ""))}>{String(r.category ?? "Uncategorised")}</button>
             {r.year ? ` · ${r.year}` : ""} {r.file_size ? `· ${fmtBytes(Number(r.file_size))}` : ""}
+            {` · ${dl?.[String(r.file_url)] ?? 0} download${dl?.[String(r.file_url)] === 1 ? "" : "s"}`}
+            {Boolean(r.gated) && <span className="text-sky-700"> · Asks for email</span>}
             {!r.published && <span className="text-amber-600"> · Hidden</span>}
             {cat !== "all" && <> · <button type="button" className="text-accent hover:underline" onClick={() => setCat("all")}>show all categories</button></>}
           </p>

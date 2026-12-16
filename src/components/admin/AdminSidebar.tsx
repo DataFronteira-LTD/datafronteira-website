@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  BookOpen, Calendar, ExternalLink, FileText, FolderOpen, Handshake, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu as MenuIcon,
-  Palette, Pencil, Send, UserCog, Users, UserSquare, X, ListTree, Trash2, Waypoints, History, DatabaseBackup, BarChart3, LifeBuoy } from "lucide-react";
+  BookOpen, Briefcase, Calendar, ClipboardList, ExternalLink, FileText, FolderOpen, Handshake, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu as MenuIcon, Newspaper,
+  Palette, Pencil, Send, TrendingUp, UserCog, Users, UserSquare, X, ListTree, Trash2, Waypoints, History, DatabaseBackup, BarChart3, LifeBuoy, Award } from "lucide-react";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
 import { useAuth, type AppRole } from "@/lib/use-auth";
@@ -28,6 +28,9 @@ const groups: { title: string; items: Item[] }[] = [
       { to: "/admin/publications", icon: BookOpen, label: "Publications", min: "editor" },
       { to: "/admin/team", icon: UserSquare, label: "Team", min: "editor" },
       { to: "/admin/partners", icon: Handshake, label: "Clients & Partners", min: "editor" },
+      { to: "/admin/case-studies", icon: Award, label: "Case Studies", min: "editor" },
+      { to: "/admin/press", icon: Newspaper, label: "In the news", min: "editor" },
+      { to: "/admin/jobs", icon: Briefcase, label: "Careers", min: "editor" },
       { to: "/admin/trash", icon: Trash2, label: "Trash", min: "editor" },
     ],
   },
@@ -35,6 +38,8 @@ const groups: { title: string; items: Item[] }[] = [
     title: "Inbox",
     items: [
       { to: "/admin/messages", icon: Mail, label: "Messages", min: "editor" },
+      { to: "/admin/leads", icon: TrendingUp, label: "Leads", min: "editor" },
+      { to: "/admin/signups", icon: ClipboardList, label: "Sign-up lists", min: "editor" },
       { to: "/admin/newsletter", icon: Send, label: "Newsletter", min: "editor" },
     ],
   },
@@ -45,6 +50,7 @@ const groups: { title: string; items: Item[] }[] = [
       { to: "/admin/activity", icon: History, label: "Activity log", min: "admin" },
       { to: "/admin/backups", icon: DatabaseBackup, label: "Backups", min: "admin" },
       { to: "/admin/account", icon: UserCog, label: "My Account" },
+      { to: "/admin/careers", icon: Briefcase, label: "Applications", min: "editor" },
       { to: "/admin/help", icon: LifeBuoy, label: "Help & guides" },
     ],
   },

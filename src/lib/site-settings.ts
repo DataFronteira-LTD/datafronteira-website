@@ -20,6 +20,18 @@ export const DEFAULT_SETTINGS = {
   address: "No. 10 Durban Street, Wuse 2, Abuja, Nigeria",
   map_url: "https://maps.app.goo.gl/hT7xXDzTSbG61FzB9",
   notification_email: "email@datafronteira.com",
+  // Automatic reply sent to people who use the contact form ({name} is replaced with their name).
+  autoreply_on: "on",
+  autoreply_subject: "Thanks for contacting DataFronteira",
+  autoreply_text: "Hi {name},\n\nThank you for getting in touch with DataFronteira. We've received your message and a member of our team will reply within one working day.\n\nIf it's urgent, you can call us on +234 704 130 0104.",
+  // Online booking (Calendly, Google Calendar appointment page, Cal.com, Microsoft Bookings…). Used by the "Booking calendar" section.
+  booking_url: "",
+  // WhatsApp chat button (international number, digits only, e.g. 2347041300104). Empty = no button.
+  whatsapp_number: "",
+  whatsapp_message: "Hello DataFronteira, I'd like to find out more about your services.",
+  // Certificates of attendance (webinars)
+  certificate_signatory: "",
+  certificate_signatory_title: "",
 
   social_linkedin: "https://www.linkedin.com/company/datafronteira/",
   social_twitter: "https://x.com/datafronteira",
@@ -99,6 +111,15 @@ export const DEFAULT_SETTINGS = {
   publications_title: "Research & Publications",
   publications_eyebrow: "Publications",
   publications_subtitle: "White papers and research from the DataFronteira team.",
+  case_studies_eyebrow: "Case Studies",
+  case_studies_title: "Our Work in Action",
+  case_studies_subtitle: "How organisations across Africa use data with DataFronteira to make better decisions.",
+  careers_eyebrow: "Careers",
+  careers_title: "Join Our Team",
+  careers_subtitle: "Help organisations turn their data into decisions. See our open positions below.",
+  archive_eyebrow: "Newsletter",
+  archive_title: "Newsletter Archive",
+  archive_subtitle: "Past issues of our newsletter. Subscribe to get the next one in your inbox.",
 
   // Google Analytics 4 measurement ID (G-XXXXXXX). Empty = no tracking.
   ga_id: "",
@@ -159,4 +180,25 @@ export function validMailchimpUrl(v: string | undefined | null): string | null {
 export function validGaId(v: string | undefined | null): string | null {
   const id = String(v ?? "").trim().toUpperCase();
   return /^G-[A-Z0-9]{4,20}$/.test(id) ? id : null;
+}
+
+/** WhatsApp click-to-chat link, or null when no valid number is set. */
+export function whatsappLink(number: string | undefined | null, message?: string | null): string | null {
+  const digits = String(number ?? "").replace(/[^\d]/g, "");
+  if (digits.length < 8 || digits.length > 15) return null;
+  return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
+
+/** Online-booking pages that may be shown inside the site (also allowed in the security policy). */
+export const BOOKING_HOSTS = [
+  "calendly.com", "cal.com", "calendar.google.com", "outlook.office365.com", "outlook.office.com", "tidycal.com", "zcal.co", "bookings.zoho.com", "koalendar.com", "app.hubspot.com", "meetings.hubspot.com",
+];
+export function validBookingUrl(v: string | undefined | null): string | null {
+  const u = String(v ?? "").trim();
+  try {
+    const url = new URL(u);
+    if (url.protocol !== "https:") return null;
+    const host = url.hostname.toLowerCase();
+    return BOOKING_HOSTS.some((h) => host === h || host.endsWith("." + h)) ? url.toString() : null;
+  } catch { return null; }
 }

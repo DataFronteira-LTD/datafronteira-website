@@ -15,19 +15,19 @@ export type TableCfg = { cols: Record<string, ColType>; order: string; bools?: s
 
 export const TABLES = {
   blog_posts: {
-    cols: { title: "text", slug: "slug", excerpt: "text", content: "html", cover_image: "text", author_name: "text", category: "text", tags: "tags", published: "bool", published_at: "datetime" },
+    cols: { title: "text", slug: "slug", excerpt: "text", content: "html", cover_image: "text", author_name: "text", category: "text", tags: "tags", published: "bool", published_at: "datetime", media_url: "text" },
     order: "COALESCE(published_at, created_at) DESC", bools: ["published"], json: ["tags"],
   },
   events: {
-    cols: { title: "text", slug: "slug", description: "text", cover_image: "text", location: "text", starts_at: "datetime", ends_at: "datetime", registration_url: "text", recording_url: "text", slides_url: "text", published: "bool" },
-    order: "starts_at DESC", bools: ["published"],
+    cols: { title: "text", slug: "slug", description: "text", cover_image: "text", location: "text", starts_at: "datetime", ends_at: "datetime", registration_url: "text", recording_url: "text", slides_url: "text", published: "bool", rsvp: "bool", capacity: "int", join_url: "text", certificates: "bool" },
+    order: "starts_at DESC", bools: ["published", "rsvp", "certificates"],
   },
   documents: {
-    cols: { title: "text", description: "text", category: "text", file_url: "text", file_size: "int", mime_type: "text", year: "int", tags: "tags", sort_order: "int", published: "bool" },
-    order: "sort_order, created_at DESC", bools: ["published"], json: ["tags"], fileCols: ["file_url"],
+    cols: { title: "text", description: "text", category: "text", file_url: "text", file_size: "int", mime_type: "text", year: "int", tags: "tags", sort_order: "int", published: "bool", gated: "bool" },
+    order: "sort_order, created_at DESC", bools: ["published", "gated"], json: ["tags"], fileCols: ["file_url"],
   },
   publications: {
-    cols: { title: "text", authors: "text", abstract: "text", year: "int", category: "text", cover_image: "text", file_url: "text", external_url: "text", published: "bool" },
+    cols: { title: "text", authors: "text", abstract: "text", year: "int", category: "text", cover_image: "text", file_url: "text", external_url: "text", published: "bool", journal: "text", doi: "text", media_url: "text" },
     order: "year DESC, created_at DESC", bools: ["published"],
   },
   team_members: {
@@ -37,6 +37,18 @@ export const TABLES = {
   partners: {
     cols: { name: "text", logo: "text", url: "text", sort_order: "int" },
     order: "sort_order, name",
+  },
+  case_studies: {
+    cols: { title: "text", slug: "slug", client: "text", industry: "text", cover_image: "text", summary: "text", challenge: "html", solution: "html", results: "html", metrics: "text", quote: "text", quote_author: "text", sort_order: "int", published: "bool" },
+    order: "sort_order, created_at DESC", bools: ["published"],
+  },
+  press_links: {
+    cols: { title: "text", outlet: "text", url: "text", published_on: "datetime", excerpt: "text", image: "text", published: "bool" },
+    order: "COALESCE(published_on, created_at) DESC", bools: ["published"],
+  },
+  jobs: {
+    cols: { title: "text", slug: "slug", department: "text", location: "text", employment_type: "text", summary: "text", description: "html", apply_by: "datetime", sort_order: "int", published: "bool" },
+    order: "sort_order, created_at DESC", bools: ["published"],
   },
 } satisfies Record<string, TableCfg>;
 
@@ -117,6 +129,13 @@ export const adminSave = createServerFn({ method: "POST" })
       if (values.content == null) values.content = "";
     }
     if (data.table === "events" && !values.starts_at && !id) throw new Error("Please set a start date.");
+    if (data.table === "events" && typeof values.join_url === "string" && !/^https?:\/\//i.test(values.join_url)) throw new Error("The joining link should start with https://");
+    for (const c of ["url", "media_url", "external_url"]) {
+      const v = values[c];
+      if (typeof v !== "string") continue;
+      if (/^www\./i.test(v)) values[c] = "https://" + v;
+      else if (!/^(https?:\/\/|\/)/i.test(v)) throw new Error(`The link “${v.slice(0, 60)}” should start with https://`);
+    }
 
     const label = String(values.title ?? values.name ?? data.row.title ?? data.row.name ?? "");
     const wasPublished = data.table === "blog_posts" && id ? !!(await one<{ p: number }>("SELECT published AS p FROM blog_posts WHERE id = ?", [id]))?.p : false;
@@ -198,7 +217,8 @@ export const adminReorder = createServerFn({ method: "POST" })
 
 // ---------------------------------------------------------------- pages (block builder)
 const blockSchema = z.object({ id: z.string().max(40), type: z.string().max(60), hidden: z.boolean().optional(), props: z.record(z.string(), z.any()) });
-const RESERVED = ["admin", "auth", "api", "uploads", "blog", "events", "publications", "resources", "search", "newsletter", "unsubscribe", "sitemap.xml", "reset-password", "forgot-password", "robots.txt"];
+const RESERVED = ["admin", "auth", "api", "uploads", "blog", "events", "publications", "resources", "search", "newsletter", "unsubscribe", "sitemap.xml", "reset-password", "forgot-password", "robots.txt",
+  "authors", "rss.xml", "case-studies", "careers", "newsletters", "registration", "certificate"];
 
 const stripKeys = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(stripKeys)

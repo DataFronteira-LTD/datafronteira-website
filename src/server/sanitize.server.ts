@@ -1,4 +1,5 @@
 import sanitizeHtml from "sanitize-html";
+import { EMBED_FRAME_HOSTS } from "@/lib/embeds";
 
 // Rich text from the admin editor. Staff are trusted to publish content, but we still strip
 // scripts, event handlers and unknown iframes so a compromised account can't plant malware.
@@ -12,10 +13,10 @@ export function cleanHtml(html: string): string {
     allowedAttributes: {
       a: ["href", "target", "rel", "title"],
       img: ["src", "alt", "title", "width", "height", "loading"],
-      iframe: ["src", "width", "height", "allow", "allowfullscreen", "frameborder", "title"],
+      iframe: ["src", "width", "height", "allow", "allowfullscreen", "frameborder", "title", "loading", "referrerpolicy", "scrolling"],
       video: ["src", "controls", "poster", "width", "height", "preload"],
       source: ["src", "type"],
-      "*": ["style", "class", "data-youtube-video"],
+      "*": ["style", "class", "data-youtube-video", "data-embed", "data-provider", "data-link-card"],
     },
     allowedStyles: {
       "*": {
@@ -26,7 +27,8 @@ export function cleanHtml(html: string): string {
     allowedSchemes: ["http", "https", "mailto", "tel"],
     allowedSchemesAppliedToAttributes: ["href", "src"],
     allowProtocolRelative: false,
-    allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com", "youtube.com", "player.vimeo.com"],
+    // Video, podcast, social and document players (see src/lib/embeds.ts). Anything else is removed.
+    allowedIframeHostnames: EMBED_FRAME_HOSTS,
     transformTags: {
       a: (tagName, attribs) => {
         const external = /^https?:\/\//i.test(attribs.href ?? "");
